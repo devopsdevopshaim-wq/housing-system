@@ -52,6 +52,8 @@
       $("qcSub").textContent = r.price > 0
         ? "בלי תיווך · משכנתא כ־" + ils(r.loan) + " · החזר ראשון כ־" + ils(r.pay) + " לחודש · " + (r.binding === "ltv" ? "ההון העצמי הוא המגבלה" : "ההכנסה היא המגבלה")
         : "הזינו הון עצמי והכנסה";
+      try { localStorage.setItem("df-budget", JSON.stringify({ max: r.price > 0 ? Math.floor(r.price / 10000) * 10000 : 0, equity: num(eq.value), income: num(inc.value), purpose: purpose })); } catch (e) {}
+      window.dispatchEvent(new Event("df-budget"));
       return r;
     }
     [eq, inc].forEach(function (el) {

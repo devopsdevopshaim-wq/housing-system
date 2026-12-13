@@ -377,6 +377,8 @@
 <link rel="stylesheet" href="assets/mortgage.css">
 <link rel="stylesheet" href="assets/home.css">
 <link rel="stylesheet" href="assets/polish.css">
+<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="assets/decide.css">
 <noscript><style>.reveal{opacity:1;transform:none}.dwg .g1,.dwg .g2,.dwg .g3,.dwg .g4{stroke-dashoffset:0}.dwg .anno,.dwg .fill{opacity:1}</style></noscript>
 
 </head>
@@ -393,6 +395,7 @@
       <a href="#areas">אזורים</a>
       <a href="#kns">כונס נכסים</a>
       <a href="#calc">משכנתא</a>
+      <a href="#decide">עזרה בהחלטה</a>
       <a href="#guide">מדריך קנייה</a>
       <a href="#faq">שאלות נפוצות</a>
       <a href="#sources">מקורות</a>
@@ -910,6 +913,87 @@
               <div><dt>הלוואה לכל מטרה</dt><dd>הלוואה בשעבוד דירה שאינה לרכישה. הריבית גבוהה יותר ושיעור המימון נמוך יותר.</dd></div>
               <div><dt>גרייס</dt><dd>תקופה בתחילת ההלוואה שבה משלמים רק ריבית, או בכלל לא, ודוחים את החזר הקרן.</dd></div>
             </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="decide" class="decide">
+    <div class="wrap">
+      <div class="titleblock reveal">
+        <div class="l"><span class="sheet">עזרה בהחלטה</span><h2>הכלים שעוזרים להחליט נכון</h2></div>
+        <div class="r">חישוב לפי הנתונים שלכם<br>שום דבר לא נשלח לשרת<br>נשמר רק בדפדפן</div>
+      </div>
+      <div class="dtabs reveal" data-tabs>
+        <div class="dt-list" role="tablist" aria-label="כלי החלטה">
+          <button role="tab" aria-controls="dc-match">איזו שכונה מתאימה לי</button>
+          <button role="tab" aria-controls="dc-rent">לקנות או לשכור</button>
+          <button role="tab" aria-controls="dc-compare">השוואת דירות <span class="cnt" data-cnt="compare">0</span></button>
+          <button role="tab" aria-controls="dc-saved">דירות שמורות <span class="cnt" data-cnt="saved">0</span></button>
+          <button role="tab" aria-controls="dc-ready">האם אני מוכן לקנות?</button>
+        </div>
+
+        <div class="dt-panel" id="dc-match" role="tabpanel">
+          <p class="lead">ספרו לנו מה התקציב ומה חשוב לכם, ונדרג את 168 השכונות במאגר לפי ההתאמה אליכם.</p>
+          <div class="dc-grid">
+            <form class="dc-form" id="mtForm" onsubmit="return false">
+              <label class="fld"><span>תקציב מקסימלי לדירה</span><input id="mtBudget" type="text" inputmode="numeric" autocomplete="off" value="₪2,300,000"></label>
+              <div class="fld"><span>כמה חדרים</span><div class="seg" id="mtRooms" role="group" aria-label="מספר חדרים"><button type="button" data-v="3">3</button><button type="button" data-v="4" aria-pressed="true">4</button><button type="button" data-v="5">5</button></div></div>
+              <div class="fld"><span>מה הכי חשוב לכם</span><div class="seg" id="mtPrio" role="group" aria-label="עדיפות"><button type="button" data-v="balance" aria-pressed="true">איזון</button><button type="button" data-v="value">מחיר נמוך</button><button type="button" data-v="growth">עליית ערך</button></div></div>
+              <fieldset class="fld"><legend>אזורים בארץ</legend><div class="chips" id="mtRegions"></div></fieldset>
+              <p class="dc-hint">התקציב מתעדכן אוטומטית מהמחשבון המהיר בדף הבית.</p>
+            </form>
+            <div><div class="mt-sum" id="mtSum" aria-live="polite"></div><ol class="mt-list" id="mtList"></ol></div>
+          </div>
+        </div>
+
+        <div class="dt-panel" id="dc-rent" role="tabpanel" hidden>
+          <p class="lead">השוואה של העושר שלכם בעוד כמה שנים: קונים דירה עם משכנתא, או שוכרים ומשקיעים את ההון העצמי. כל ההנחות ניתנות לשינוי.</p>
+          <div class="dc-grid">
+            <form class="dc-form" id="brForm" onsubmit="return false">
+              <label class="fld"><span>מחיר הדירה</span><input id="brPrice" type="text" inputmode="numeric" autocomplete="off" value="₪2,300,000"></label>
+              <label class="fld"><span>הון עצמי</span><input id="brEq" type="text" inputmode="numeric" autocomplete="off" value="₪700,000"></label>
+              <label class="fld"><span>שכר דירה לדירה דומה (לחודש)</span><input id="brRent" type="text" inputmode="numeric" autocomplete="off" value="₪6,500"></label>
+              <label class="rng"><span>כמה שנים תגורו בדירה</span><input id="brYears" type="range" min="3" max="30" value="10"><b id="brYearsV"></b></label>
+              <details class="dc-adv"><summary>הנחות מתקדמות</summary>
+                <label class="rng"><span>עליית ערך הדירה בשנה</span><input id="brApp" type="range" min="0" max="6" step="0.5" value="3"><b id="brAppV"></b></label>
+                <label class="rng"><span>עליית שכר הדירה בשנה</span><input id="brRg" type="range" min="0" max="6" step="0.5" value="3"><b id="brRgV"></b></label>
+                <label class="rng"><span>תשואה על השקעה (אחרי מס)</span><input id="brInv" type="range" min="0" max="8" step="0.5" value="4.5"><b id="brInvV"></b></label>
+                <label class="rng"><span>אחזקה ותיקונים בשנה (מערך הדירה)</span><input id="brMnt" type="range" min="0" max="2" step="0.1" value="0.6"><b id="brMntV"></b></label>
+              </details>
+            </form>
+            <div class="br-out">
+              <div class="br-verdict" id="brVerdict" aria-live="polite"></div>
+              <div class="br-chart" id="brChart"></div>
+              <div class="br-kpis" id="brKpis"></div>
+              <p class="dc-hint">ריבית המשכנתא לקוחה מהתמהיל שבחרתם במחשבון (סל אחיד 2 כברירת מחדל), ל־30 שנה. ההשוואה כוללת מס רכישה, עלויות קנייה ומכירה, אחזקה, וריבית אבודה על ההון העצמי. זו הערכה ולא ייעוץ.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="dt-panel" id="dc-compare" role="tabpanel" hidden>
+          <div id="cmpBox"></div>
+        </div>
+
+        <div class="dt-panel" id="dc-saved" role="tabpanel" hidden>
+          <div id="savedBox"></div>
+        </div>
+
+        <div class="dt-panel" id="dc-ready" role="tabpanel" hidden>
+          <p class="lead">8 שאלות קצרות. סמנו את מה שנכון לגביכם, ותקבלו ציון ומה כדאי לסדר לפני שמתחייבים.</p>
+          <div class="dc-grid">
+            <ul class="ready" id="readyList">
+              <li><label><input type="checkbox" value="emergency"><span><b>יש לי כרית ביטחון</b>לפחות 3–6 חודשי הוצאות, מעבר להון העצמי לדירה.</span></label></li>
+              <li><label><input type="checkbox" value="income"><span><b>ההכנסה שלי יציבה</b>אותה עבודה או עסק לפחות שנה–שנתיים, בלי שינוי גדול צפוי.</span></label></li>
+              <li><label><input type="checkbox" value="pti"><span><b>ההחזר הצפוי עד שליש מההכנסה</b>כך נשאר מרווח גם אם הריבית תעלה.</span></label></li>
+              <li><label><input type="checkbox" value="costs"><span><b>אני יודע את כל העלויות</b>מס רכישה, עו״ד, תיווך, שמאי, הובלה ושיפוץ.</span></label></li>
+              <li><label><input type="checkbox" value="credit"><span><b>בדקתי את דוח האשראי שלי</b>אין פיגורים או חובות פתוחים שיפגעו בריבית.</span></label></li>
+              <li><label><input type="checkbox" value="approval"><span><b>יש לי אישור עקרוני</b>או שאני יודע מאיזה בנקים אבקש.</span></label></li>
+              <li><label><input type="checkbox" value="stay"><span><b>אגור באזור לפחות 5 שנים</b>מתחת לזה, העלויות של קנייה ומכירה אוכלות את הרווח.</span></label></li>
+              <li><label><input type="checkbox" value="team"><span><b>יש לי עו״ד מקרקעין</b>מטעמי, ולא של המוכר או של הקבלן.</span></label></li>
+            </ul>
+            <div class="ready-out" id="readyOut" aria-live="polite"></div>
           </div>
         </div>
       </div>
@@ -1472,6 +1556,7 @@
       (ppm ? '<div class="c-ppm">' + d.cur + fmt(ppm) + " למ״ר</div>" : "") +
       '<div class="c-meta">' + meta.map(function (m) { return "<span>" + m + "</span>"; }).join("") + "</div>" +
       (pt ? '<div class="posbar ' + pc + '"><i></i><b style="inset-inline-start:' + pp + '%"></b></div><div class="c-ppm">' + pt + "</div>" : "") +
+      (window.DF_DECIDE ? window.DF_DECIDE.cardBadge(d) : "") +
       '<div class="c-foot"><span>פרטים מלאים</span><span>←</span></div></button>';
   }
 
@@ -1550,6 +1635,14 @@
     });
   });
 
+  window.DF_DATA = { DATA: DATA, AREAS: AREAS, HOOD_META: HOOD_META, CITY_IMG: CITY_IMG, fmt: fmt, ils: ils,
+    open: function (i) { openDrawer(i); }, close: function () { closeDrawer(); }, refresh: function () { paintCards(); },
+    searchHood: function (city, hood) {
+      tabs.querySelector('button[data-mode="sale"]').click();
+      S.city = city; elCity.value = city; buildHoods(); S.hood = hood || ""; elHood.value = hood || "";
+      renderSearch(); id("search").scrollIntoView({ behavior: "auto" });
+    } };
+
   /* ---- drawer ---- */
   var drawer = id("drawer"), dBody = id("dBody"), dHead = id("dHead");
   function closeDrawer() { drawer.classList.remove("open"); drawer.setAttribute("aria-hidden", "true"); }
@@ -1605,6 +1698,7 @@
     html += '<div class="d-block"><h4>אימות במקור</h4><div class="d-src">' + sl + "</div></div>";
     html += '<p class="d-disc">נתוני הנכס להדגמה — נגזרים ממחיר השכונה. במערכת המלאה כל שדה ממקור מזוהה ומתוארך, וההערכות מיוצרות על ידי סוכני Claude. אינו ייעוץ.</p>';
     dBody.innerHTML = html;
+    if (window.DF_DECIDE) window.DF_DECIDE.drawer(d, dBody);
     dBody.querySelectorAll("[data-setprice]").forEach(function (a) { a.addEventListener("click", function () { setCalcPrice(+a.dataset.setprice); }); });
     dBody.querySelectorAll("[data-close]").forEach(function (e) { e.addEventListener("click", closeDrawer); });
     drawer.classList.add("open"); drawer.setAttribute("aria-hidden", "false");
@@ -1617,6 +1711,9 @@
 <script src="assets/mortgage.js" defer></script>
 <script src="assets/img/credits.js" defer></script>
 <script src="assets/home.js" defer></script>
+<script src="assets/vendor/leaflet/leaflet.js" defer></script>
+<script src="assets/data/hoods-geo.js" defer></script>
+<script src="assets/decide.js" defer></script>
 <script src="assets/views.js" defer></script>
 </body>
 </html>
