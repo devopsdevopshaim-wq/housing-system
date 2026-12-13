@@ -10,6 +10,7 @@
     { id: "areas", sections: ["areas"], title: "אזורים ושכונות" },
     { id: "kns", sections: ["kns"], title: "כונס נכסים" },
     { id: "calc", sections: ["calc"], title: "משכנתא" },
+    { id: "live", sections: ["live"], title: "נתונים חיים" },
     { id: "decide", sections: ["decide"], title: "עזרה בהחלטה" },
     { id: "guide", sections: ["guide"], title: "מדריך קנייה" },
     { id: "faq", sections: ["faq"], title: "שאלות נפוצות" },

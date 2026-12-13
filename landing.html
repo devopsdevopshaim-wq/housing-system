@@ -380,6 +380,7 @@
 <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="assets/decide.css">
 <link rel="stylesheet" href="assets/tour.css">
+<link rel="stylesheet" href="assets/live.css">
 <noscript><style>.reveal{opacity:1;transform:none}.dwg .g1,.dwg .g2,.dwg .g3,.dwg .g4{stroke-dashoffset:0}.dwg .anno,.dwg .fill{opacity:1}</style></noscript>
 
 </head>
@@ -396,6 +397,7 @@
       <a href="#areas">אזורים</a>
       <a href="#kns">כונס נכסים</a>
       <a href="#calc">משכנתא</a>
+      <a href="#live">נתונים חיים</a>
       <a href="#decide">עזרה בהחלטה</a>
       <a href="#guide">מדריך קנייה</a>
       <a href="#faq">שאלות נפוצות</a>
@@ -469,6 +471,8 @@
           <ul class="hub-sub"><li><a href="#ar-top">שכונות מובילות</a></li><li><a href="#ar-choose">איך בוחרים שכונה</a></li><li><a href="#ar-renewal">התחדשות עירונית</a></li></ul></article>
         <article class="hub-card"><a class="hub-main" href="#calc"><h3>משכנתא</h3><p>כמה אפשר לקנות, איזה תמהיל, איזה בנק, וכמה זה יעלה לאורך כל התקופה.</p></a>
           <ul class="hub-sub"><li><a href="#pane-elig">זכאות ויכולת</a></li><li><a href="#pane-banks">השוואת הצעות בנקים</a></li><li><a href="#ml-tracks">המסלולים בהרחבה</a></li><li><a href="#ml-glossary">מילון מונחים</a></li></ul></article>
+        <article class="hub-card"><a class="hub-main" href="#live"><h3>נתונים חיים <span class="lv-dot" aria-hidden="true"></span></h3><p>ריביות, מדד מחירי הדירות, הגרלות דירה בהנחה, התחדשות עירונית ודיור ציבורי. ישר ממקורות רשמיים, ומתעדכן לבד.</p></a>
+          <ul class="hub-sub"><li><a href="#lv-rates">ריביות</a></li><li><a href="#lv-prices">מחירים</a></li><li><a href="#lv-lottery">הגרלות</a></li><li><a href="#lv-renewal">התחדשות עירונית</a></li></ul></article>
         <article class="hub-card"><a class="hub-main" href="#guide"><h3>מדריך קנייה</h3><p>סדר הפעולות, המסמכים, העלויות והבדיקות, מהחיפוש ועד הרישום בטאבו.</p></a>
           <ul class="hub-sub"><li><a href="#gd-steps">סדר הפעולות</a></li><li><a href="#gd-costs">כל העלויות</a></li><li><a href="#gd-checks">בדיקות לפני חתימה</a></li></ul></article>
         <article class="hub-card"><a class="hub-main" href="#kns"><h3>כונס נכסים</h3><p>איך קונים נכס בכינוס או בהוצאה לפועל, ואילו סיכונים צריך לבדוק קודם.</p></a>
@@ -923,6 +927,40 @@
               <div><dt>הלוואה לכל מטרה</dt><dd>הלוואה בשעבוד דירה שאינה לרכישה. הריבית גבוהה יותר ושיעור המימון נמוך יותר.</dd></div>
               <div><dt>גרייס</dt><dd>תקופה בתחילת ההלוואה שבה משלמים רק ריבית, או בכלל לא, ודוחים את החזר הקרן.</dd></div>
             </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="live" class="live">
+    <div class="wrap">
+      <div class="titleblock reveal">
+        <div class="l"><span class="sheet">נתונים חיים</span><h2>מה קורה בשוק עכשיו, לפי המקורות הרשמיים</h2></div>
+        <div class="r">בנק ישראל · הלמ״ס · data.gov.il<br>מתעדכן אוטומטית כל 6 שעות<br><span id="lvUpdated">—</span></div>
+      </div>
+      <p class="lead reveal">כל מספר כאן מגיע ישירות ממאגר ממשלתי פתוח ומוצג עם החודש שאליו הוא מתייחס. מאגרים מתפרסמים בקצב שונה: ריבית בנק ישראל מתעדכנת יומית, ריביות המשכנתא ומדד המחירים פעם בחודש, ובאיחור של חודשיים־שלושה.</p>
+      <div class="lv-status" id="lvStatus" aria-live="polite"></div>
+      <div class="dtabs reveal" data-tabs>
+        <div class="dt-list" role="tablist" aria-label="נתונים חיים">
+          <button role="tab" aria-controls="lv-rates">ריביות ומשכנתאות</button>
+          <button role="tab" aria-controls="lv-prices">מחירי דירות</button>
+          <button role="tab" aria-controls="lv-lottery">דירה בהנחה</button>
+          <button role="tab" aria-controls="lv-renewal">התחדשות עירונית</button>
+          <button role="tab" aria-controls="lv-public">דיור ציבורי</button>
+          <button role="tab" aria-controls="lv-listings">מודעות בזמן אמת?</button>
+        </div>
+        <div class="dt-panel" id="lv-rates" role="tabpanel"><div id="lvRates" class="lv-box">טוען…</div></div>
+        <div class="dt-panel" id="lv-prices" role="tabpanel" hidden><div id="lvPrices" class="lv-box">טוען…</div></div>
+        <div class="dt-panel" id="lv-lottery" role="tabpanel" hidden><div id="lvLottery" class="lv-box">טוען…</div></div>
+        <div class="dt-panel" id="lv-renewal" role="tabpanel" hidden><div id="lvRenewal" class="lv-box">טוען…</div></div>
+        <div class="dt-panel" id="lv-public" role="tabpanel" hidden><div id="lvPublic" class="lv-box">טוען…</div></div>
+        <div class="dt-panel" id="lv-listings" role="tabpanel" hidden>
+          <p class="lead">התשובה הכנה: <b>מודעות דירות למכירה ולהשכרה לא מתפרסמות במאגר ממשלתי פתוח.</b> הן שייכות לאתרים (יד2, מדלן ואחרים) ולמפרסמים, ואסור להעתיק אותן אוטומטית בלי הסכם.</p>
+          <div class="dt-cards">
+            <div class="dt-card"><h3>מה כן אמיתי ומתעדכן כאן</h3><p>ריבית בנק ישראל, ממוצעי ריבית המשכנתאות בכל מסלול, מדד מחירי הדירות לפי אזור, הגרלות דירה בהנחה עם סיכויי זכייה, כ־1,000 מתחמי התחדשות עירונית ודירות פנויות בדיור הציבורי. מחשבון המשכנתא מקבל את הריביות האלה אוטומטית.</p></div>
+            <div class="dt-card"><h3>איך רואים מודעות אמיתיות עכשיו</h3><p>בלשונית החיפוש, תחת "חיפוש בכל המקורות", החיפוש שלכם נפתח ב־18 אתרים בלחיצה. אחר כך אפשר להשוות את אותו נכס בין האתרים בכלי "אותו נכס · כמה אתרים".</p><p><a href="#search">לחיפוש ←</a></p></div>
+            <div class="dt-card"><h3>מה נדרש למודעות חיות באתר עצמו</h3><p>אחת משלוש דרכים: הסכם הזנת מודעות (API/feed) מול פורטל או רשת תיווך, טופס פרסום למתווכים ולבעלי דירות שמפרסמים ישירות כאן, או שיתוף פעולה עם מערכת CRM של משרדי תיווך. כל אחת מהן דורשת שרת ומסד נתונים. את טופס הפרסום אפשר לבנות כבר עכשיו.</p></div>
           </div>
         </div>
       </div>
@@ -1894,6 +1932,7 @@
 <script src="assets/data/tour-demo.js" defer></script>
 <script src="assets/tour.js" defer></script>
 <script src="assets/xsite.js" defer></script>
+<script src="assets/live.js" defer></script>
 <script src="assets/views.js" defer></script>
 </body>
 </html>

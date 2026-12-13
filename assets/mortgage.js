@@ -597,6 +597,25 @@
     },
     blendedRate: function () { var mix = norm(presetMix("s2")), w = 0; KEYS.forEach(function (k) { w += (mix[k] || 0) * DATA.tracks[k].rate; }); return w / 100; },
     data: DATA, simulate: simulate, purchaseTax: purchaseTax,
+    // Live official data (assets/live.js): Bank of Israel policy rate + average rates on new mortgages.
+    applyLive: function (L) {
+      if (!L) return;
+      var HE = ["ינו׳", "פבר׳", "מרץ", "אפר׳", "מאי", "יוני", "יולי", "אוג׳", "ספט׳", "אוק׳", "נוב׳", "דצמ׳"];
+      function mo(ym) { return HE[+ym.slice(5, 7) - 1] + " " + ym.slice(0, 4); }
+      function dmy(d) { return +d.slice(8, 10) + "." + +d.slice(5, 7) + "." + d.slice(0, 4); }
+      var b = L.boi, m = L.mortgage, margin = DATA.tracks.prime.rate - DATA.prime;
+      if (b && b.rate != null) { if (b.rate !== DATA.boiRate && b.since) DATA.decision = dmy(b.since) + " (תחילת תוקף)"; DATA.boiRate = b.rate; DATA.prime = b.prime; }
+      if (m && m.month) {
+        [["katz", m.katz], ["kalatz", m.kalatz], ["v5tz", m.v5tz]].forEach(function (x) {
+          if (x[1] != null) { DATA.tracks[x[0]].rate = x[1]; DATA.tracks[x[0]].src = "בנק ישראל · ממוצע משכנתאות חדשות · " + mo(m.month) + " · עדכון אוטומטי"; }
+        });
+      }
+      DATA.tracks.prime.rate = +(DATA.prime + margin).toFixed(2);
+      DATA.tracks.prime.src = "פריים " + DATA.prime.toFixed(2) + "% (חי) " + (margin < 0 ? "−" : "+") + Math.abs(margin).toFixed(2) + "% מרווח ממוצע";
+      DATA.asOf = "עדכון אוטומטי · " + new Date(L.updated).toLocaleDateString("he-IL");
+      DATA.live = true;
+      if ($("calc") && $("mTabs")) { renderMarket(); update(); }
+    },
     // Quick estimate for the hero widget: 40% payment-to-income, 30 years, uniform basket 2.
     quickMax: function (equity, net, purpose) {
       var ltv = LTV[purpose] || 0.75, per1 = simulate(1e6, norm(presetMix("s2")), baseRates(), 30, { cpi: S.cpi, shock: 0 }).first / 1e6;
