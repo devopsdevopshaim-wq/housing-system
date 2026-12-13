@@ -379,6 +379,7 @@
 <link rel="stylesheet" href="assets/polish.css">
 <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="assets/decide.css">
+<link rel="stylesheet" href="assets/tour.css">
 <noscript><style>.reveal{opacity:1;transform:none}.dwg .g1,.dwg .g2,.dwg .g3,.dwg .g4{stroke-dashoffset:0}.dwg .anno,.dwg .fill{opacity:1}</style></noscript>
 
 </head>
@@ -525,6 +526,15 @@
         </div>
 
         <div class="live-strip" id="liveStrip"><span class="ls-lbl">אימות / מקור:</span></div>
+        <details class="msrc" id="msrc">
+          <summary><span class="ms-t">חיפוש בכל המקורות בבת אחת</span><span class="ms-n" id="msrcN"></span><span class="ms-hint">אותו חיפוש — בכל אתרי הנדל״ן, הממשלה והכינוס</span></summary>
+          <div class="ms-body">
+            <p class="ms-note"><b>שקיפות:</b> האתר אינו מסונכרן כרגע עם אתרים אחרים — הנכסים בתוצאות כאן הם <b>דוגמה</b> שנגזרת ממחירי השכונות. הכפתורים למטה פותחים את <b>החיפוש שלכם</b> (עיר, שכונה, חדרים, מחיר) ישירות בכל מקור, כך שרואים מודעות אמיתיות ועדכניות.</p>
+            <div class="ms-q"><span>טקסט החיפוש:</span><code id="msrcQ">—</code><button type="button" class="ms-copy" id="msrcCopy">העתקה</button></div>
+            <div class="ms-groups" id="msrcG"></div>
+            <p class="ms-foot">מקורות שמסומנים <i>דרך גוגל</i> נפתחים כחיפוש ממוקד באתר (site:) — כי מבנה הכתובות שלהם לא מתועד. סנכרון אמיתי של מודעות דורש הסכם הזנה (feed / API) מול כל אתר ושרת שמושך ומאחד — גריפת מודעות מיד2 / מדלן אסורה בתנאי השימוש שלהם.</p>
+          </div>
+        </details>
 
         <div class="kns-note" id="knsNote">
           <b>קנייה מכונס נכסים / הוצאה לפועל:</b> הנכס נמכר לרוב מתחת למחיר השוק אך <b>as-is</b> — ללא אחריות מוכר, לעיתים עם דייר מוגן או חוב, ובכפוף לאישור בית משפט / ראש ההוצל״פ. נדרשים ערבות / מקדמה, בדיקת נסח וזכויות, ותוספת שכ״ט כונס (~2% + מע״מ).
@@ -930,8 +940,10 @@
           <button role="tab" aria-controls="dc-match">איזו שכונה מתאימה לי</button>
           <button role="tab" aria-controls="dc-rent">לקנות או לשכור</button>
           <button role="tab" aria-controls="dc-compare">השוואת דירות <span class="cnt" data-cnt="compare">0</span></button>
+          <button role="tab" aria-controls="dc-xsite">אותו נכס · כמה אתרים</button>
           <button role="tab" aria-controls="dc-saved">דירות שמורות <span class="cnt" data-cnt="saved">0</span></button>
           <button role="tab" aria-controls="dc-ready">האם אני מוכן לקנות?</button>
+          <button role="tab" aria-controls="dc-tour">סיור בנכס</button>
         </div>
 
         <div class="dt-panel" id="dc-match" role="tabpanel">
@@ -996,6 +1008,32 @@
             <div class="ready-out" id="readyOut" aria-live="polite"></div>
           </div>
         </div>
+        <div class="dt-panel" id="dc-xsite" role="tabpanel" hidden>
+          <p class="lead">אותה דירה מופיעה הרבה פעמים בכמה אתרים, אצל כמה מתווכים, ובמחירים, שטחים ותאריכים שונים. כאן מוצאים אותה בכל האתרים, רושמים כל מודעה, ורואים מה זול יותר, מה לא מסתדר בין המודעות, ומי מתווך ומי בעלים.</p>
+          <div class="xs" id="xsBox"></div>
+          <p class="ms-foot">הנתונים נשמרים רק בדפדפן שלכם. פרטי הקשר של המפרסם (שם וטלפון) נמצאים במודעה המקורית: מעתיקים אותם לכאן, ומקבלים חיוג או וואטסאפ עם שאלות מוכנות. האתר לא שולף טלפונים מאתרים אחרים, כי זה אסור בתנאי השימוש שלהם ובחוק הגנת הפרטיות.</p>
+        </div>
+        <div class="dt-panel" id="dc-tour" role="tabpanel" hidden>
+          <p class="lead">סיור חדר אחר חדר: תוכנית דירה שמראה איפה אתם, מצב <b>הליכה</b> שמתקדם לבד עם תנועת מצלמה קדימה, זום וגרירה, החלקה בנייד, ותצוגת 360° לתמונות פנורמה.</p>
+          <div class="tour-cta">
+            <button type="button" class="tour-demo-card" id="tourDemoCard" data-tour-demo="סיור לדוגמה · דירת 4 חדרים">
+              <span class="tdc-flag">דוגמה · תמונות להמחשה</span>
+              <b>סיור לדוגמה בדירת 4 חדרים</b>
+              <span>ככה ייראה סיור בכל נכס שיש לו תמונות. בכל חדר כתוב גם מה כדאי לבדוק בו בביקור.</span>
+              <span class="tdc-play">▶ התחילו את הסיור</span>
+            </button>
+            <div class="tour-build">
+              <h4>בנו סיור מהתמונות שלכם</h4>
+              <p style="font-size:.86rem;margin:0 0 .7rem;color:var(--ink-soft)">צילמתם בביקור, או שמרתם תמונות ממודעה? העלו אותן, תנו שם לכל חדר וסדרו — ותקבלו סיור שאפשר לחזור אליו ולהשוות.</p>
+              <div data-tour-builder></div>
+            </div>
+          </div>
+          <div class="dt-cards" style="margin-top:1.2rem">
+            <div class="dt-card"><h3>איך לצלם בביקור כדי שהסיור יעבוד</h3><ul><li>מצלמים מהפינה של כל חדר, בגובה החזה, לרוחב.</li><li>בכל חדר: תמונה אחת כללית ותמונה אחת של החלון והנוף.</li><li>בטלפון, מצב <b>פנורמה</b> נותן תמונה רחבה שנפתחת כאן כ־360°.</li><li>הולכים בסדר קבוע: כניסה, סלון, מטבח, חדרים, רחצה, מרפסת.</li></ul></div>
+            <div class="dt-card"><h3>מה תמונות לא מראות — חייבים לבדוק בביקור</h3><ul><li>רעש מהרחוב, ריח וטחב, והאם יש שמש בשעות שונות.</li><li>לחץ המים, וכתמי רטיבות שאולי נצבעו מחדש.</li><li>מצב חדר המדרגות, המעלית והחניה.</li><li>זווית רחבה מגדילה חדרים: תמיד מודדים, או משווים לתוכנית.</li></ul></div>
+            <div class="dt-card"><h3>לסוכנים ולבעלי נכסים</h3><p>במערכת המלאה, מי שמפרסם נכס מעלה תמונות לפי חדר (וגם פנורמה), והסיור נבנה אוטומטית בכרטיס הנכס. כרגע הנכסים באתר הם דוגמה, ולכן הסיור בכרטיס הנכס הוא סיור לדוגמה, ומסומן ככזה.</p></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1010,7 +1048,10 @@
 
       <div class="dtabs reveal" data-tabs>
         <div class="dt-list" role="tablist" aria-label="מדריך הקנייה">
-          <button role="tab" aria-controls="gd-steps">סדר הפעולות</button>
+          <button role="tab" aria-controls="gd-steps">קונים דירה</button>
+          <button role="tab" aria-controls="gd-rent">שוכרים דירה</button>
+          <button role="tab" aria-controls="gd-let">משכירים דירה</button>
+          <button role="tab" aria-controls="gd-sell">מוכרים דירה</button>
           <button role="tab" aria-controls="gd-docs">מסמכים</button>
           <button role="tab" aria-controls="gd-costs">כל העלויות</button>
           <button role="tab" aria-controls="gd-checks">בדיקות לפני חתימה</button>
@@ -1023,6 +1064,9 @@
         <button role="tab" aria-selected="false" data-g="g-new"><span class="gi" aria-hidden="true">🏗️</span>דירה חדשה מקבלן</button>
         <button role="tab" aria-selected="false" data-g="g-gov"><span class="gi" aria-hidden="true">🎟️</span>דירה בהנחה</button>
         <button role="tab" aria-selected="false" data-g="g-kns"><span class="gi" aria-hidden="true">⚖️</span>כונס / הוצל״פ</button>
+        <button role="tab" aria-selected="false" data-g="g-invest"><span class="gi" aria-hidden="true">📈</span>דירה להשקעה</button>
+        <button role="tab" aria-selected="false" data-g="g-group"><span class="gi" aria-hidden="true">👥</span>קבוצת רכישה</button>
+        <button role="tab" aria-selected="false" data-g="g-renew"><span class="gi" aria-hidden="true">🏚️</span>בניין להתחדשות</button>
       </div>
 
       <div class="g-pane" id="g-second" role="tabpanel">
@@ -1066,6 +1110,76 @@
         </ol>
       </div>
 
+      <div class="g-pane" id="g-invest" role="tabpanel" hidden>
+        <ol class="steps">
+          <li><div class="st-h"><b>מחשבים תשואה אמיתית</b><em>לפני הכול</em></div><p>תשואה ברוטו היא שכר הדירה השנתי חלקי המחיר. מורידים ממנה מס רכישה (8% מהשקל הראשון בדירה נוספת), אחזקה, חודשים בלי שוכר, ניהול ומס על השכירות. התשואה נטו נמוכה בדרך כלל באחוז–שניים מהברוטו.</p></li>
+          <li><div class="st-h"><b>מימון</b><em>עד 50%</em></div><p>בדירה להשקעה הבנק מממן עד 50% מהמחיר, והריבית לרוב מעט גבוהה יותר. ההחזר החודשי צריך להיות מכוסה גם בחודשים שהדירה ריקה.</p></li>
+          <li><div class="st-h"><b>בוחרים אזור לפי ביקוש לשכירות</b><em>לא לפי מחיר בלבד</em></div><p>קרבה לאוניברסיטה, לבית חולים, לאזור תעסוקה או לרכבת שומרת על שוכרים. בודקים כמה דירות דומות מוצעות להשכרה ובכמה זמן הן מושכרות.</p></li>
+          <li><div class="st-h"><b>בדיקות רגילות ועוד אחת</b><em>עו״ד ומהנדס</em></div><p>כל הבדיקות של דירה יד שנייה, ובנוסף: האם יש שוכר קיים, מה החוזה שלו ועד מתי.</p></li>
+          <li><div class="st-h"><b>מסלול מס על השכירות</b><em>מחליטים מראש</em></div><p>יש שלושה מסלולים: פטור עד תקרה חודשית שמתעדכנת כל שנה, 10% מהשקל הראשון בלי ניכויים, או מס שולי עם ניכוי הוצאות ופחת. כדאי לבדוק עם רו״ח איזה מסלול מתאים לכם.</p></li>
+          <li><div class="st-h"><b>ניהול</b><em>לאורך השנים</em></div><p>חוזה שכירות לפי חוק שכירות הוגנת, ביטוח מבנה, קרן לתיקונים, ותכנון מראש למקרה של מכירה (מס שבח).</p></li>
+        </ol>
+      </div>
+
+      <div class="g-pane" id="g-group" role="tabpanel" hidden>
+        <ol class="steps">
+          <li><div class="st-h"><b>מבינים מה זה</b><em>אתם היזמים</em></div><p>בקבוצת רכישה הקונים רוכשים יחד קרקע ובונים עליה בעצמם, דרך מארגן. המחיר יכול להיות נמוך מקבלן, אבל אתם נושאים בסיכונים של יזם: עיכובים, חריגות תקציב ושינויי תכנון.</p></li>
+          <li><div class="st-h"><b>בודקים את המארגן</b><em>ניסיון ופרויקטים שנמסרו</em></div><p>כמה קבוצות הוא כבר הביא עד מסירה, בכמה זמן ובכמה חריגה מהתקציב. מדברים עם חברי קבוצות קודמות.</p></li>
+          <li><div class="st-h"><b>קרקע, זכויות והיתר</b><em>הסיכון הגדול</em></div><p>האם הקרקע כבר נרכשה, האם יש תכנית מאושרת, ומה הסטטוס של היתר הבנייה. קבוצה בלי היתר היא הימור על לוח זמנים לא ידוע.</p></li>
+          <li><div class="st-h"><b>ליווי בנקאי וכספי נאמנות</b><em>הגנה על הכסף</em></div><p>כספים צריכים להיות בחשבון נאמנות או בליווי בנקאי. ההגנות של חוק המכר לא תמיד חלות כמו בקנייה מקבלן, ולכן חובה עו״ד מטעמכם שמכיר קבוצות רכישה.</p></li>
+          <li><div class="st-h"><b>תקציב עם מרווח</b><em>10%–15% לפחות</em></div><p>מחשבים גם עלויות נלוות: היטלי פיתוח, מס רכישה על הקרקע, פיקוח, ושכר המארגן. מחזיקים מרווח לחריגות.</p></li>
+          <li><div class="st-h"><b>משכנתא בשלבים</b><em>כמו דירה בבנייה</em></div><p>הבנק משחרר כספים לפי התקדמות הבנייה, אחרי אישור של שמאי מפקח.</p></li>
+        </ol>
+      </div>
+
+      <div class="g-pane" id="g-renew" role="tabpanel" hidden>
+        <ol class="steps">
+          <li><div class="st-h"><b>קונים דירה בבניין שמיועד להתחדשות</b><em>מחיר של היום, דירה של מחר</em></div><p>הדירה הישנה זולה יותר, ובסוף התהליך מקבלים דירה חדשה וגדולה יותר. אבל אף אחד לא יכול להבטיח מתי זה יקרה.</p></li>
+          <li><div class="st-h"><b>בודקים את שלב הפרויקט</b><em>מסמכים, לא סיפורים</em></div><p>הסכם חתום עם יזם, כמה אחוזים מהדיירים חתמו, תכנית מאושרת או בהכנה, והאם יש היתר. בקשו את ההסכם עצמו, לא רק את הסיכום של המוכר.</p></li>
+          <li><div class="st-h"><b>מה הדירה תקבל</b><em>תמורה</em></div><p>כמה מ״ר יתווספו, ממ״ד, מרפסת, חניה, ומה מקבלים בזמן הבנייה (שכר דירה, הובלה).</p></li>
+          <li><div class="st-h"><b>ממשיכים מהמקום של המוכר</b><em>הסבת ההסכם</em></div><p>בחוזה הרכישה כותבים במפורש שההסכם עם היזם עובר אליכם. עו״ד בודק שאין התחייבויות של המוכר שנשארות פתוחות.</p></li>
+          <li><div class="st-h"><b>משכנתא ופינוי</b><em>שואלים את הבנק מראש</em></div><p>בזמן ההריסה הבטוחה של הבנק משתנה. בררו איך הבנק מטפל בזה, ואיפה תגורו ובכמה בשנים של הבנייה.</p></li>
+        </ol>
+      </div>
+
+
+          </div>
+          <div class="dt-panel" id="gd-rent" role="tabpanel" hidden>
+            <p class="lead">שוכרים דירה? אלה השלבים, והזכויות שחוק שכירות הוגנת נותן לכם.</p>
+            <ol class="steps">
+              <li><div class="st-h"><b>מחליטים על תקציב</b><em>כלל אצבע: עד שליש מההכנסה</em></div><p>שכר דירה, ארנונה, ועד בית, חשמל ומים. בדקו מה שכר הדירה הממוצע באזור, בלשונית החיפוש או בחלון של כל נכס.</p></li>
+              <li><div class="st-h"><b>מחפשים בכמה מקורות</b><em>לא רק לוח אחד</em></div><p>הרבה דירות מתפרסמות רק במקור אחד. השתמשו ב״חיפוש בכל המקורות״ בלשונית החיפוש.</p></li>
+              <li><div class="st-h"><b>בודקים את הדירה</b><em>בביקור</em></div><p>רטיבות, מים חמים, לחץ מים, חלונות, מזגנים, ממ״ד או מקלט, ורעש בשעות שונות.</p></li>
+              <li><div class="st-h"><b>בודקים מי המשכיר</b><em>נסח טאבו</em></div><p>נסח טאבו מאשר שמי שחותם מולכם הוא באמת הבעלים, או מיופה כוח שלו.</p></li>
+              <li><div class="st-h"><b>החוזה</b><em>חוק שכירות הוגנת</em></div><p>החוזה בכתב, כולל מצב הדירה, מי מתקן מה, תקופה ואופציה. המשכיר חייב למסור דירה ראויה למגורים, ולתקן ליקוי רגיל תוך 30 יום, וליקוי דחוף תוך 3 ימים.</p></li>
+              <li><div class="st-h"><b>ביטחונות</b><em>יש תקרה</em></div><p>הבטוחה לא יכולה לעלות על הנמוך מבין שכר דירה של 3 חודשים, או שליש משכר הדירה לכל התקופה. ביטוח מבנה ותיקונים יסודיים בבניין הם על המשכיר.</p></li>
+              <li><div class="st-h"><b>כניסה לדירה</b><em>מצלמים הכול</em></div><p>מצלמים כל חדר ביום הכניסה, ומצרפים לחוזה. מעבירים ארנונה, חשמל ומים על שמכם.</p></li>
+              <li><div class="st-h"><b>סיום</b><em>הודעה מראש</em></div><p>משכיר שלא רוצה להאריך צריך להודיע 90 יום לפני סוף החוזה, ושוכר 60 יום. מחזירים את הדירה במצב שקיבלתם, למעט בלאי סביר.</p></li>
+            </ol>
+          </div>
+          <div class="dt-panel" id="gd-let" role="tabpanel" hidden>
+            <p class="lead">משכירים דירה? כך עושים את זה נכון, חוקי ובלי הפתעות.</p>
+            <ol class="steps">
+              <li><div class="st-h"><b>מתמחרים נכון</b><em>לפי האזור</em></div><p>בדקו כמה מושכרות דירות דומות בשכונה. מחיר גבוה מדי עולה בחודשים בלי שוכר, ומחיר נמוך מדי עולה כל חודש.</p></li>
+              <li><div class="st-h"><b>מכינים את הדירה</b><em>ראויה למגורים</em></div><p>לפי החוק הדירה צריכה להיות ראויה למגורים: מים, חשמל, ניקוז, נעילה, ובלי ליקויים מסוכנים.</p></li>
+              <li><div class="st-h"><b>מפרסמים במקורות אחדים</b><em>יד2, פייסבוק, מתווך</em></div><p>תמונות טובות ותיאור מדויק חוסכים ביקורים מיותרים. אם עובדים עם מתווך, מי שהזמין אותו משלם לו.</p></li>
+              <li><div class="st-h"><b>בודקים את השוכר</b><em>בזהירות ובלי אפליה</em></div><p>תלושי שכר או אישור הכנסה, ערבים, והמלצה ממשכיר קודם. אסור להפלות שוכרים, למשל בגלל מוצא, דת או ילדים.</p></li>
+              <li><div class="st-h"><b>חוזה וביטחונות</b><em>לפי החוק</em></div><p>חוזה בכתב, נספח על מצב הדירה, ובטוחה עד התקרה שבחוק. ביטוח מבנה הוא באחריותכם, ומומלץ גם ביטוח צד שלישי.</p></li>
+              <li><div class="st-h"><b>מס על הכנסה משכירות</b><em>שלושה מסלולים</em></div><p>פטור עד תקרה חודשית שמתעדכנת כל שנה, 10% מהשקל הראשון, או מס שולי עם ניכוי הוצאות. רו״ח יעזור לבחור.</p></li>
+              <li><div class="st-h"><b>תיקונים לאורך התקופה</b><em>30 יום, דחוף 3 ימים</em></div><p>ליקוי שהשוכר לא גרם לו מתקנים תוך 30 יום, וליקוי דחוף תוך 3 ימים. שמרו קבלות ותיעוד.</p></li>
+            </ol>
+          </div>
+          <div class="dt-panel" id="gd-sell" role="tabpanel" hidden>
+            <p class="lead">מוכרים דירה? אלה השלבים מההחלטה ועד המפתח, והמיסים שחשוב להכיר.</p>
+            <ol class="steps">
+              <li><div class="st-h"><b>מחיר נכון</b><em>עסקאות אמת</em></div><p>בדקו ב־nadlan.gov.il בכמה נמכרו דירות דומות בבניין וברחוב. שמאי פרטי נותן הערכה מקצועית לפני שמפרסמים.</p></li>
+              <li><div class="st-h"><b>מס שבח</b><em>בודקים לפני שמפרסמים</em></div><p>על הרווח מהמכירה חל מס שבח, אבל דירת מגורים יחידה פטורה בתנאים. עו״ד או רו״ח בודקים זכאות לפטור לפני שקובעים מחיר.</p></li>
+              <li><div class="st-h"><b>מסמכים</b><em>מכינים מראש</em></div><p>נסח טאבו, תכניות והיתרים, אישורי תשלום ארנונה, וחשבונות של ועד הבית. קונה רציני יבקש אותם מיד.</p></li>
+              <li><div class="st-h"><b>שיווק</b><em>תמונות, סיור, מחיר</em></div><p>תמונות מקצועיות וסיור בדירה מביאים יותר פניות. בחרו אם לעבוד עם מתווך, ובאיזו בלעדיות.</p></li>
+              <li><div class="st-h"><b>משא ומתן וחוזה</b><em>עו״ד מטעמכם</em></div><p>החוזה קובע לוח תשלומים, מועד מסירה, ומה נשאר בדירה. אם על הדירה רובצת משכנתא, הבנק של הקונה משלם ישירות לבנק שלכם כדי לסלק אותה.</p></li>
+              <li><div class="st-h"><b>דיווח ומיסים</b><em>עו״ד מדווח</em></div><p>עו״ד מדווח על העסקה לרשות המסים. היטל השבחה, אם יש, משולם לרשות המקומית לפני הרישום.</p></li>
+              <li><div class="st-h"><b>מסירה</b><em>קריאות מונים ומפתחות</em></div><p>פרוטוקול מסירה, העברת חשבונות על שם הקונה, ותשלום אחרון שמשתחרר מהנאמנות אחרי קבלת האישורים.</p></li>
+            </ol>
           </div>
           <div class="dt-panel" id="gd-docs" role="tabpanel" hidden>
             <div class="dt-cards">
@@ -1514,6 +1628,67 @@
     add("מפת תב״ע · govmap", "https://www.govmap.gov.il/");
   }
 
+  /* ---- multi-source panel ---- */
+  function gsite(q, dom) { return "https://www.google.com/search?q=" + encodeURIComponent(q + (dom ? " site:" + dom : "")); }
+  function buildMulti() {
+    var box = id("msrcG"); if (!box) return;
+    var rent = S.deal === "rent", typ = S.types.length ? S.types.join(" / ") : "דירה";
+    var q = [typ, S.rooms ? S.rooms + " חדרים" : "", rent ? "להשכרה" : "למכירה", S.hood, S.city].filter(Boolean).join(" ");
+    if (S.pmax && S.pmax < HUGE) q += " עד " + fmt(S.pmax) + " ₪";
+    var loc = [S.hood, S.city].filter(Boolean).join(" ");
+    id("msrcQ").textContent = q;
+    var G;
+    if (S.mode === "abroad") {
+      var c = S.city ? (DATA.find(function (d) { return d.city === S.city; }) || {}).country || "ES" : "ES";
+      var en = [S.city, rent ? "rent" : "for sale", "apartment"].filter(Boolean).join(" ");
+      G = [["פורטלים במדינה", [[abroadName(c), abroadUrl(c, S), "הפורטל המוביל במדינה"], ["Google", gsite(en), "חיפוש פתוח"]]],
+           ["בדיקות לישראלים", [["מס הכנסה — נכס בחו״ל", gsite("דיווח נכס מקרקעין בחו\"ל מס הכנסה"), "דיווח ומיסוי"], ["עורכי דין ישראלים במדינה", gsite("עורך דין ישראלי נדל\"ן " + (S.city || "")), "ליווי מקומי בעברית"]]]];
+    } else {
+      var portals = [
+        ["מדלן", madlanUrl(S.deal, S.city, S.hood), "מודעות + נתוני שכונה"],
+        ["יד2", yad2Url(S), "הכי הרבה מודעות; מסונן לפי הסינון שלכם"],
+        ["הומלס", gsite(q, "homeless.co.il"), "דרך גוגל · מודעות פרטיים"],
+        ["קומו", gsite(q, "komo.co.il"), "דרך גוגל"],
+        ["WinWin", gsite(q, "winwin.co.il"), "דרך גוגל"],
+        ["OnMap", gsite(q, "onmap.co.il"), "דרך גוגל · מפה"],
+        ["Google — הכל", gsite(q), "חיפוש פתוח בכל הרשת"]
+      ];
+      var social = [
+        ["Facebook Marketplace", "https://www.facebook.com/marketplace/category/" + (rent ? "propertyrentals" : "propertyforsale"), "מודעות פרטיים"],
+        ["קבוצות פייסבוק", gsite((rent ? "דירות להשכרה " : "דירות למכירה ") + (loc || "") + " קבוצה", "facebook.com"), "דרך גוגל · קבוצות שכונתיות"]
+      ];
+      var gov = [
+        ["עסקאות אמת · nadlan.gov.il", nadlanUrl(loc), "מחירי מכירה בפועל — חובה לפני הצעה"],
+        ["דירה בהנחה / מחיר מטרה", "https://www.dira.moch.gov.il/", "הגרלות משרד הבינוי"],
+        ["מכרזי רמ״י", gsite("מכרזי רשות מקרקעי ישראל " + (S.city || "") + " מגרשים"), "דרך גוגל · מגרשים לבנייה עצמית"],
+        ["מפת תב״ע · govmap", "https://www.govmap.gov.il/", "ייעוד קרקע, גושים וחלקות"]
+      ];
+      var kns = [
+        ["רשות האכיפה והגבייה", "https://www.gov.il/he/departments/the_enforcement_and_collection_authority/govil-landing-page", "מכירות הוצל״פ"],
+        ["נכסים בכינוס", gsite("כונס נכסים למכירה " + (loc || "")), "דרך גוגל · משרדי עו״ד ובנקים"],
+        ["פשיטות רגל / פירוק", gsite("נאמן פשיטת רגל דירה למכירה " + (loc || "")), "דרך גוגל"]
+      ];
+      var neu = [["פרויקטים חדשים", gsite("פרויקט חדש דירות " + (loc || "") + " יזם"), "דרך גוגל · יזמים ושיווק מקבלן"], ["התחדשות עירונית", gsite("פינוי בינוי תמ\"א 38 " + (loc || "")), "דרך גוגל"]];
+      G = S.mode === "receiver" ? [["כינוס והוצל״פ", kns], ["פורטלים", portals.slice(0, 3)], ["נתוני אמת וממשלה", gov.slice(0, 1).concat(gov.slice(3))]]
+        : rent ? [["פורטלים", portals], ["רשתות חברתיות", social], ["דיור ציבורי ומוזל", [["דירה להשכיר (ממשלתי)", gsite("דירה להשכיר חברה ממשלתית שכירות ארוכת טווח " + (S.city || "")), "דרך גוגל · שכירות ל־5+ שנים"], gov[1]]]]
+        : [["פורטלים", portals], ["רשתות חברתיות", social], ["נתוני אמת, ממשלה ומכרזים", gov], ["חדש מקבלן והתחדשות", neu], ["כינוס והוצל״פ", kns]];
+    }
+    var n = 0;
+    box.innerHTML = G.map(function (g) {
+      return '<div class="ms-g"><h5>' + g[0] + '</h5><div class="ms-links">' + g[1].map(function (l) { n++;
+        return '<a target="_blank" rel="noopener noreferrer" href="' + l[1] + '"><b>' + l[0] + ' ↗</b><span>' + l[2] + "</span></a>"; }).join("") + "</div></div>";
+    }).join("");
+    id("msrcN").textContent = n + " מקורות";
+  }
+  (function () {
+    var b = id("msrcCopy"); if (!b) return;
+    b.addEventListener("click", function () {
+      var t = id("msrcQ").textContent;
+      function ok() { b.textContent = "הועתק ✓"; setTimeout(function () { b.textContent = "העתקה"; }, 1600); }
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, ok); else ok();
+    });
+  })();
+
   function renderAreaPanel() {
     var meta = S.city && S.hood ? HOOD_META[S.city + "|" + S.hood] : null;
     if (!meta) { elAP.classList.remove("on"); return; }
@@ -1561,7 +1736,7 @@
   }
 
   function renderSearch() {
-    buildLive(); renderAreaPanel();
+    buildLive(); buildMulti(); renderAreaPanel();
     var rows = DATA.filter(function (d) {
       if (S.mode === "abroad") { if (d.country === "IL") return false; }
       else {
@@ -1672,6 +1847,7 @@
       (gap ? '<div class="c-ppm" style="color:' + (gap < 0 ? "var(--ok)" : "var(--dim)") + '">' + (gap < 0 ? Math.round(-gap * 100) + "%− מתחת" : Math.round(gap * 100) + "%+ מעל") + " לממוצע האזור (₪" + fmt(marketRef(d)) + "/מ״ר)</div>" : "") +
       "</div>" +
       '<div class="d-block"><h4>מפרט</h4><div class="d-grid">' + rows.map(function (r) { return "<div><span>" + r[0] + "</span>" + r[1] + "</div>"; }).join("") + "</div></div>";
+    html += '<div class="d-block"><button type="button" class="d-tour" data-tour-demo="סיור לדוגמה · ' + d.kind + " ב" + d.hood + '"><i style="background-image:url(assets/img/tour/living-t.jpg)"></i><span><b>▶ סיור בנכס</b><small>סיור לדוגמה · התמונות להמחשה ולא של הנכס הזה</small></span></button></div>';
     if (single) {
       html += '<div class="d-block"><h4>מימון לנכס הזה</h4><div class="d-fin">' +
         '<div class="r"><span>הון עצמי נדרש (מימון 75% + מס ועלויות)</span><b>' + ils(eqNeed) + "</b></div>" +
@@ -1695,11 +1871,12 @@
     var sl = d.country === "IL"
       ? '<a target="_blank" rel="noopener noreferrer" href="' + madlanUrl(d.deal, d.city, d.hood) + '">מדלן ↗</a><a target="_blank" rel="noopener noreferrer" href="' + yad2Url({ deal: d.deal, rooms: Math.floor(d.rooms) }) + '">יד2 ↗</a><a target="_blank" rel="noopener noreferrer" href="' + nadlanUrl(q) + '">מחירי אזור · nadlan ↗</a>'
       : '<a target="_blank" rel="noopener noreferrer" href="' + abroadUrl(d.country, { deal: d.deal, city: d.city, types: [d.kind] }) + '">' + abroadName(d.country) + " ↗</a>";
-    html += '<div class="d-block"><h4>אימות במקור</h4><div class="d-src">' + sl + "</div></div>";
+    html += '<div class="d-block"><h4>אימות במקור</h4><div class="d-src">' + sl + "</div>" + (d.country === "IL" ? '<div class="d-src" style="margin-top:.5rem"><a href="#dc-xsite" data-close data-xsite>השוו את הנכס בין אתרים ←</a></div>' : "") + "</div>";
     html += '<p class="d-disc">נתוני הנכס להדגמה — נגזרים ממחיר השכונה. במערכת המלאה כל שדה ממקור מזוהה ומתוארך, וההערכות מיוצרות על ידי סוכני Claude. אינו ייעוץ.</p>';
     dBody.innerHTML = html;
     if (window.DF_DECIDE) window.DF_DECIDE.drawer(d, dBody);
     dBody.querySelectorAll("[data-setprice]").forEach(function (a) { a.addEventListener("click", function () { setCalcPrice(+a.dataset.setprice); }); });
+    dBody.querySelectorAll("[data-xsite]").forEach(function (a) { a.addEventListener("click", function () { if (window.DF_XSITE) window.DF_XSITE.prefill(d); }); });
     dBody.querySelectorAll("[data-close]").forEach(function (e) { e.addEventListener("click", closeDrawer); });
     drawer.classList.add("open"); drawer.setAttribute("aria-hidden", "false");
     drawer.querySelector(".drawer").scrollTop = 0;
@@ -1714,6 +1891,9 @@
 <script src="assets/vendor/leaflet/leaflet.js" defer></script>
 <script src="assets/data/hoods-geo.js" defer></script>
 <script src="assets/decide.js" defer></script>
+<script src="assets/data/tour-demo.js" defer></script>
+<script src="assets/tour.js" defer></script>
+<script src="assets/xsite.js" defer></script>
 <script src="assets/views.js" defer></script>
 </body>
 </html>

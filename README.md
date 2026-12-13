@@ -23,3 +23,10 @@ The page is split into topic views (בית, חיפוש, אזורים, כונס �
 - Area panel: Google Maps / Street View / Waze links; live nearby services from OpenStreetMap (Overpass API, called from the visitor's browser, cached 7 days in localStorage); Leaflet map (vendored in `assets/vendor/leaflet`, BSD-2) with OSM tiles.
 - `assets/data/hoods-geo.js`: neighbourhood centres geocoded once with Nominatim (© OpenStreetMap contributors, ODbL). `p: "city"` means the neighbourhood wasn't found by name and the city centre is used.
 - Saved/compared listings, the quick-calc budget and readiness answers live only in the visitor's localStorage.
+
+## V7 — מקורות, השוואה בין אתרים וסיור בנכס
+- **חיפוש בכל המקורות** (בתצוגת החיפוש): 18 מקורות שנבנים מהסינון הנוכחי — פורטלים (מדלן, יד2, הומלס, קומו, WinWin, OnMap), פייסבוק, nadlan.gov.il, דירה בהנחה, רמ״י, govmap, כינוס והוצל״פ, פרויקטים חדשים. מקורות בלי מבנה כתובת מתועד נפתחים כחיפוש `site:` בגוגל.
+- **אותו נכס · כמה אתרים** (עזרה בהחלטה): מציאת הנכס בכל אתר, רישום כל מודעה (מחיר, שטח, קומה, תאריך, מפרסם, טלפון), טבלת השוואה, התראות על פערים, ימים באוויר, פרטי מול מתווך, השוואה לממוצע השכונה, חיוג / וואטסאפ עם שאלות מוכנות. נשמר ב־localStorage (`df-xsite-v1`).
+- **סיור בנכס** (`assets/tour.js`, `assets/tour.css`): חדר אחר חדר, תוכנית סכמטית, מצב הליכה, זום / גרירה / החלקה, 360° לתמונות 2:1, ובניית סיור מתמונות של המשתמש (נשארות בדפדפן). הסיור לדוגמה משתמש בתמונות CC מ־Wikimedia Commons (`assets/data/tour-demo.js`, כולל קרדיטים) ומסומן כהמחשה.
+- **מדריך**: מסלולים חדשים — השקעה, קבוצת רכישה, התחדשות עירונית, שוכרים, משכירים, מוכרים.
+- **שקיפות**: הנכסים באתר עדיין דוגמה. סנכרון אמיתי דורש הסכמי feed/API ושרת.
