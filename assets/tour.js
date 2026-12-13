@@ -205,7 +205,7 @@
     st.rooms = rooms; st.i = -1; st.demo = opt.demo !== false;
     el.querySelector("#trTitle").textContent = opt.title || "סיור בנכס";
     var fl = el.querySelector("#trFlag");
-    fl.textContent = st.demo ? "סיור לדוגמה · תמונות להמחשה, לא של הנכס" : "התמונות שלכם · נשארות בדפדפן";
+    fl.textContent = opt.flag || (st.demo ? "סיור לדוגמה · תמונות להמחשה, לא של הנכס" : "התמונות שלכם · נשארות בדפדפן");
     fl.classList.toggle("own", !st.demo);
     frames().forEach(function (f) { f.className = "tr-frame"; f.style.backgroundImage = ""; });
     strip(); plan();

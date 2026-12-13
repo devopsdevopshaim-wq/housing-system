@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>DiraFinder · ניהול מודעות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;600&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+  :root { --live:#0d6577; --accent:#e8683a; --ok:#2f7d4f; --ink:#14212a; --soft:#4b5a63; --faint:#7d8a91; --line:#dcd8cf; --paper:#f6f4ef; --surface:#fff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "IBM Plex Sans Hebrew", system-ui, sans-serif; background: var(--paper); color: var(--ink); }
+  header { display: flex; align-items: center; gap: 1rem; padding: .9rem 1.2rem; background: var(--surface); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  header h1 { font-family: "Secular One", sans-serif; font-weight: 400; font-size: 1.3rem; margin: 0; }
+  header .sp { margin-inline-start: auto; font-size: .85rem; color: var(--soft); }
+  main { max-width: 1100px; margin: 1.2rem auto; padding: 0 1rem; }
+  .box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.2rem; }
+  input, select, textarea, button { font: inherit; }
+  input[type=email] { padding: .55rem .7rem; border: 1px solid var(--line); border-radius: 10px; min-width: 18rem; }
+  .btn { background: var(--live); color: #fff; border: 0; border-radius: 99px; padding: .5rem 1.1rem; cursor: pointer; }
+  .btn.ghost { background: none; color: var(--live); border: 1px solid var(--live); }
+  .btn.ok { background: var(--ok); } .btn.bad { background: var(--accent); }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .tabs { display: flex; gap: .4rem; margin-bottom: 1rem; flex-wrap: wrap; }
+  .tabs button { border: 1px solid var(--line); background: var(--surface); border-radius: 99px; padding: .35rem .9rem; cursor: pointer; }
+  .tabs button[aria-pressed=true] { background: var(--live); color: #fff; border-color: var(--live); }
+  .item { display: grid; grid-template-columns: 220px 1fr; gap: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1rem; margin-bottom: .8rem; }
+  @media (max-width: 700px) { .item { grid-template-columns: 1fr; } }
+  .ph { display: grid; grid-template-columns: repeat(3, 1fr); gap: .25rem; align-content: start; }
+  .ph a { aspect-ratio: 1; background: center/cover #eee; border-radius: 6px; }
+  .ph a:first-child { grid-column: span 3; aspect-ratio: 4/3; }
+  h3 { margin: 0 0 .3rem; font-size: 1.05rem; }
+  .meta { font-size: .85rem; color: var(--soft); margin: .2rem 0; }
+  .desc { font-size: .9rem; line-height: 1.6; white-space: pre-wrap; background: var(--paper); border-radius: 8px; padding: .5rem .7rem; }
+  .act { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .6rem; }
+  .flag { color: #b0471d; font-weight: 600; font-size: .82rem; }
+  .msg { padding: .6rem .8rem; border-radius: 8px; background: #fff4ec; margin: .6rem 0; font-size: .9rem; }
+  .empty { color: var(--faint); }
+  code { direction: ltr; unicode-bidi: embed; }
+</style>
+</head>
+<body>
+<header><h1>DiraFinder · ניהול מודעות</h1><span class="sp" id="who"></span></header>
+<main id="app"><div class="box">טוען…</div></main>
+<script src="assets/post-config.js"></script>
+<script>
+(function () {
+  "use strict";
+  var C = window.DF_SUPA || {}, app = document.getElementById("app"), who = document.getElementById("who");
+  var KEY = "df-admin-session", sess = null, filter = "pending";
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function fmt(n) { return Math.round(n).toLocaleString("he-IL"); }
+  function photo(p) { return C.url + "/storage/v1/object/public/listing-photos/" + p; }
+  if (!C.url || !C.anon) { app.innerHTML = '<div class="box">החיבור למסד הנתונים עוד לא הוגדר (assets/post-config.js).</div>'; return; }
+
+  // magic-link return: #access_token=…&refresh_token=…&expires_in=…
+  var h = new URLSearchParams(location.hash.slice(1));
+  if (h.get("access_token")) {
+    sess = { at: h.get("access_token"), rt: h.get("refresh_token"), exp: Date.now() + (+h.get("expires_in") || 3600) * 1000 };
+    sessionStorage.setItem(KEY, JSON.stringify(sess)); history.replaceState(null, "", location.pathname);
+  } else { try { sess = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) {} }
+
+  function api(path, opt) {
+    opt = opt || {};
+    var hd = { apikey: C.anon, Authorization: "Bearer " + (sess ? sess.at : C.anon), "Content-Type": "application/json" };
+    Object.assign(hd, opt.headers || {});
+    return fetch(C.url + path, { method: opt.method || "GET", headers: hd, body: opt.body ? JSON.stringify(opt.body) : undefined })
+      .then(function (r) { return r.text().then(function (t) { var j = t ? JSON.parse(t) : null; if (!r.ok) throw new Error((j && (j.msg || j.message || j.error_description)) || r.status); return j; }); });
+  }
+  function refresh() {
+    if (!sess || !sess.rt) return Promise.reject(new Error("no session"));
+    return api("/auth/v1/token?grant_type=refresh_token", { method: "POST", body: { refresh_token: sess.rt } }).then(function (j) {
+      sess = { at: j.access_token, rt: j.refresh_token, exp: Date.now() + j.expires_in * 1000 }; sessionStorage.setItem(KEY, JSON.stringify(sess));
+    });
+  }
+  function login(note) {
+    sess = null; sessionStorage.removeItem(KEY); who.textContent = "";
+    app.innerHTML = '<div class="box"><h3>כניסה למנהלים</h3><p class="meta">נשלח קישור כניסה לאימייל. רק כתובות שמוגדרות כמנהלים יכולות לראות ולאשר מודעות.</p>' +
+      (note ? '<div class="msg">' + esc(note) + "</div>" : "") +
+      '<form id="lf"><input type="email" id="em" required placeholder="האימייל שלכם" autocomplete="email"> <button class="btn">שליחת קישור</button></form><div id="lm"></div></div>';
+    document.getElementById("lf").onsubmit = function (e) {
+      e.preventDefault();
+      var em = document.getElementById("em").value.trim();
+      api("/auth/v1/otp?redirect_to=" + encodeURIComponent(location.origin + location.pathname), { method: "POST", body: { email: em, create_user: false } })
+        .then(function () { document.getElementById("lm").innerHTML = '<div class="msg">אם הכתובת רשומה כמנהל, נשלח אליה קישור כניסה. פתחו אותו בדפדפן הזה.</div>'; },
+              function (err) { document.getElementById("lm").innerHTML = '<div class="msg">השליחה נכשלה: ' + esc(err.message) + "</div>"; });
+    };
+  }
+  function ensure() { return sess && sess.exp - Date.now() < 60000 ? refresh() : Promise.resolve(); }
+
+  function load() {
+    if (!sess) return login();
+    ensure().then(function () { return api("/rest/v1/rpc/is_admin", { method: "POST", body: {} }); }).then(function (ok) {
+      if (!ok) return login("החשבון הזה לא מוגדר כמנהל.");
+      var payload = JSON.parse(atob(sess.at.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+      who.innerHTML = esc(payload.email || "") + ' · <a href="#" id="lo">יציאה</a>';
+      document.getElementById("lo").onclick = function (e) { e.preventDefault(); login(); };
+      return list();
+    }).catch(function (e) { login("צריך להתחבר מחדש (" + e.message + ")."); });
+  }
+  function list() {
+    var q = "/rest/v1/listings?select=*&order=created_at.desc&limit=200" + (filter === "all" ? "" : "&status=eq." + filter);
+    return ensure().then(function () { return api(q); }).then(function (rows) {
+      var T = { pending: "ממתינות", approved: "באוויר", rejected: "נדחו", sold: "נמכרו", removed: "הוסרו", all: "הכל" };
+      app.innerHTML = '<div class="tabs">' + Object.keys(T).map(function (k) { return '<button data-f="' + k + '" aria-pressed="' + (k === filter) + '">' + T[k] + "</button>"; }).join("") + "</div>" +
+        (rows.length ? rows.map(item).join("") : '<p class="empty">אין מודעות כאן.</p>');
+      app.querySelectorAll("[data-f]").forEach(function (b) { b.onclick = function () { filter = b.dataset.f; list(); }; });
+      app.querySelectorAll("[data-act]").forEach(function (b) { b.onclick = function () { act(b.dataset.id, b.dataset.act, b); }; });
+    }).catch(function (e) { app.innerHTML = '<div class="msg">שגיאה: ' + esc(e.message) + "</div>"; });
+  }
+  function flags(r) {
+    var f = [], ppm = r.sqm ? r.price / r.sqm : 0;
+    if (r.deal === "sale" && ppm && (ppm < 4000 || ppm > 120000)) f.push("מחיר למ״ר חריג (₪" + fmt(ppm) + ")");
+    if (r.deal === "rent" && ppm && (ppm < 20 || ppm > 400)) f.push("שכ״ד למ״ר חריג (₪" + fmt(ppm) + ")");
+    if (!r.photos || !r.photos.length) f.push("אין תמונות");
+    if (r.description && /https?:\/\/|www\./i.test(r.description)) f.push("קישור בתיאור");
+    if (r.description && /\b0\d{1,2}-?\d{7}\b/.test(r.description)) f.push("טלפון בתוך התיאור");
+    return f;
+  }
+  function item(r) {
+    var ph = r.photos || [], fl = flags(r);
+    return '<article class="item"><div class="ph">' + (ph.length ? ph.map(function (p) { return '<a href="' + photo(p.p) + '" target="_blank" rel="noopener" style="background-image:url(&quot;' + photo(p.t) + '&quot;)" title="' + esc(p.room) + '"></a>'; }).join("") : '<span class="empty">אין תמונות</span>') + "</div>" +
+      "<div><h3>" + esc(r.kind) + " · " + esc(r.hood) + ", " + esc(r.city) + " · ₪" + fmt(r.price) + (r.deal === "rent" ? " לחודש" : "") + "</h3>" +
+      '<p class="meta">' + [r.rooms && r.rooms + " חד׳", r.sqm && r.sqm + " מ״ר", r.floor != null && "קומה " + r.floor + (r.floors ? "/" + r.floors : ""), r.street && esc(r.street) + (r.show_street ? "" : " (מוסתר)"), r.entry && "כניסה " + esc(r.entry)].filter(Boolean).join(" · ") + "</p>" +
+      '<p class="meta">' + ({ owner: "בעלים", broker: "מתווך", developer: "קבלן" }[r.publisher_type]) + " · " + esc(r.contact_name) + ' · <a href="tel:' + esc(r.contact_phone) + '">' + esc(r.contact_phone) + "</a>" + (r.contact_email ? " · " + esc(r.contact_email) : "") +
+        (r.broker_license ? " · רישיון <b>" + esc(r.broker_license) + "</b>" + (r.agency ? " · " + esc(r.agency) : "") : "") + "</p>" +
+      '<p class="meta">נשלחה ' + new Date(r.created_at).toLocaleString("he-IL") + " · סטטוס: " + esc(r.status) + (r.status === "approved" ? " · פג ב־" + new Date(r.expires_at).toLocaleDateString("he-IL") + " · " + r.phone_views + " צפיות בטלפון" : "") + "</p>" +
+      (r.features && r.features.length ? '<p class="meta">' + r.features.map(esc).join(" · ") + "</p>" : "") +
+      (r.description ? '<div class="desc">' + esc(r.description) + "</div>" : "") +
+      (fl.length ? '<p class="flag">לבדיקה: ' + fl.join(" · ") + "</p>" : "") +
+      (r.reject_reason ? '<p class="meta">סיבת דחייה: ' + esc(r.reject_reason) + "</p>" : "") +
+      '<div class="act">' + (r.status !== "approved" ? '<button class="btn ok" data-act="approve" data-id="' + r.id + '">אישור ופרסום</button>' : "") +
+      (r.status === "pending" || r.status === "approved" ? '<button class="btn bad" data-act="reject" data-id="' + r.id + '">דחייה / הורדה</button>' : "") +
+      '<button class="btn ghost" data-act="delete" data-id="' + r.id + '">מחיקה לצמיתות</button></div></div></article>';
+  }
+  function act(id, a, b) {
+    var body;
+    if (a === "approve") body = { status: "approved", approved_at: new Date().toISOString(), expires_at: new Date(Date.now() + 60 * 864e5).toISOString(), reject_reason: null };
+    if (a === "reject") { var why = prompt("סיבה (תוצג למפרסם):", "המודעה לא עומדת בכללי הפרסום"); if (why === null) return; body = { status: "rejected", reject_reason: why.slice(0, 300) }; }
+    if (a === "delete" && !confirm("למחוק לצמיתות את המודעה ואת התמונות שלה?")) return;
+    b.disabled = true;
+    ensure().then(function () {
+      if (a !== "delete") return api("/rest/v1/listings?id=eq." + id, { method: "PATCH", body: body, headers: { Prefer: "return=minimal" } });
+      return api("/rest/v1/listings?id=eq." + id + "&select=photos").then(function (rows) {
+        var paths = []; ((rows[0] && rows[0].photos) || []).forEach(function (p) { paths.push(p.p, p.t); });
+        return (paths.length ? api("/storage/v1/object/listing-photos", { method: "DELETE", body: { prefixes: paths } }) : Promise.resolve())
+          .then(function () { return api("/rest/v1/listings?id=eq." + id, { method: "DELETE", headers: { Prefer: "return=minimal" } }); });
+      });
+    }).then(list, function (e) { alert("הפעולה נכשלה: " + e.message); b.disabled = false; });
+  }
+  load();
+})();
+</script>
+</body>
+</html>
