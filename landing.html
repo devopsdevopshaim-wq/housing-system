@@ -1,6 +1,16 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
 <meta charset="utf-8">
-<title>DiraFinder</title>
+<title>DiraFinder · חיפוש דירות, כונס נכסים ומרכז משכנתא</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="חיפוש דירות לפי שכונה, נכסי כונס והוצל״פ, ומרכז משכנתא: זכאות לפי בנק ישראל, השוואת תמהילים והצעות בנקים, לוח סילוקין ומסלול רכישה.">
+<meta name="theme-color" content="#1c3a8c">
+<meta property="og:title" content="DiraFinder · דירות ומשכנתא בדף אחד">
+<meta property="og:description" content="מחשבון משכנתא לפי הוראות בנק ישראל, השוואת הצעות בנקים ומסלול רכישה מלא.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c3a8c'/%3E%3Cpath d='M8 24V14l8-6 8 6v10h-5v-6h-6v6z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=IBM+Plex+Sans+Hebrew:wght@200;300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -35,7 +45,7 @@
     --maxw: 1240px;
     --gutter: clamp(1.1rem, 4vw, 3rem);
     --s--2: .7rem; --s--1: .8rem; --s-0: 1rem; --s-1: 1.16rem; --s-2: 1.45rem;
-    --s-3: 1.95rem; --s-4: clamp(1.9rem,1.2rem+3vw,3rem); --s-5: clamp(2.4rem,1.4rem+4.4vw,4.4rem);
+    --s-3: 1.95rem; --s-4: clamp(1.9rem, 1.2rem + 3vw, 3rem); --s-5: clamp(2.6rem, 1.4rem + 4.6vw, 4.9rem);
 
     --f-display: "Secular One", "IBM Plex Sans Hebrew", system-ui, sans-serif;
     --f-body: "IBM Plex Sans Hebrew", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -363,8 +373,13 @@
   .reveal.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce){ .reveal { opacity: 1; transform: none; transition: none; } }
 </style>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/mortgage.css">
 <noscript><style>.reveal{opacity:1;transform:none}.dwg .g1,.dwg .g2,.dwg .g3,.dwg .g4{stroke-dashoffset:0}.dwg .anno,.dwg .fill{opacity:1}</style></noscript>
 
+</head>
+<body>
+<a class="skip" href="#search">דלג לתוכן</a>
 <div class="frame" aria-hidden="true"></div>
 <nav class="rail" id="rail" aria-label="גיליונות">
   <a href="#top" data-s="top">A·01</a>
@@ -379,15 +394,19 @@
 
 <header class="top">
   <div class="wrap">
-    <div class="brand">Dira<b>Finder</b> <span>/ IL</span></div>
-    <nav>
+    <a class="brand" href="#top" aria-label="DiraFinder, לראש הדף"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8"/><path d="M8 24V14l8-6 8 6v10h-5v-6h-6v6z"/></svg></span><span class="wm" dir="ltr">Dira<b>Finder</b></span></a>
+    <nav id="topNav" aria-label="ניווט ראשי">
       <a href="#search">חיפוש</a>
       <a href="#areas">אזורים</a>
       <a href="#kns">כונס נכסים</a>
-      <a href="#calc">מימון</a>
+      <a href="#calc">משכנתא</a>
       <a href="#sources">מקורות</a>
-      <button class="icon-btn" id="themeToggle" aria-label="החלפת ערכת צבעים" title="בהיר / כהה">◐</button>
     </nav>
+    <div class="top-act">
+      <a href="#calc" class="btn sm">מחשבון משכנתא</a>
+      <button class="icon-btn" id="themeToggle" aria-label="החלפת ערכת צבעים" title="בהיר / כהה">◐</button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="תפריט" aria-expanded="false" aria-controls="topNav">☰</button>
+    </div>
   </div>
 </header>
 
@@ -395,13 +414,18 @@
   <section class="hero" id="top">
     <div class="wrap hero-grid">
       <div>
-        <span class="kicker">מערכת נדל״ן · n8n + Claude</span>
-        <h1>כל הדירות. עד רמת <span class="u">השכונה</span>. בדף אחד.</h1>
-        <p class="lede">חיפוש לפי קנייה, שכירות או כונס נכסים — בעשרות ערים ומאות שכונות. בחר אזור וקבל את המחיר למ״ר שלו, המגמה, האופי — וכל נכס נפתח <b>כאן, בתוך המערכת</b>, עם שווי, מימון ומצב תכנוני.</p>
+        <span class="kicker">נדל״ן ומשכנתא · ישראל 2026</span>
+        <h1>הדירה הנכונה.<br>ה<span class="u">משכנתא</span> הנכונה.</h1>
+        <p class="lede">חיפוש דירות לפי שכונה, נכסי כונס והוצל״פ, ו<b>מרכז משכנתא</b> שמחשב לפי הוראות בנק ישראל: כמה אתם יכולים לקנות, איזה תמהיל הכי משתלם, ואיזו הצעת בנק זולה באמת.</p>
         <div class="cta-row">
-          <a href="#search" class="btn">התחל חיפוש ↓</a>
-          <a href="#areas" class="btn ghost">עיון לפי אזור</a>
+          <a href="#calc" class="btn lg">כמה אני יכול לקנות? ←</a>
+          <a href="#search" class="btn ghost lg">חיפוש דירות</a>
         </div>
+        <ul class="hero-points">
+          <li>מגבלות בנק ישראל: מימון, יחס החזר, שליש קבועה</li>
+          <li>השוואת 3 הסלים האחידים והצעות הבנקים בשקלים</li>
+          <li>מס רכישה, עלויות נלוות ולוח סילוקין מלא</li>
+        </ul>
       </div>
 
       <aside class="dwg-card" aria-label="חתך אדריכלי">
@@ -453,13 +477,14 @@
           </g>
         </svg>
         <div class="tb">
-          <div class="k">גיליון</div><div>DiraFinder — V1</div>
-          <div class="k">עודכן</div><div class="mono">2026·08·27</div>
+          <div class="k">גיליון</div><div>DiraFinder · V2</div>
+          <div class="k">עודכן</div><div class="mono">2026·12·13</div>
           <div class="k">כיסוי</div><div id="tbCoverage">— ערים · — שכונות</div>
-          <div class="k">סטטוס</div><div><span class="pulse" aria-hidden="true"></span> חיפוש + מימון חיים בדף</div>
+          <div class="k">סטטוס</div><div><span class="pulse" aria-hidden="true"></span> חיפוש + מרכז משכנתא חיים בדף</div>
         </div>
       </aside>
     </div>
+    <div class="wrap"><div class="m-market hero-market" data-market aria-label="נתוני שוק עדכניים"></div><p class="hero-asof">נתוני בנק ישראל · עודכן <span data-asof>—</span></p></div>
   </section>
 
   <section id="search">
@@ -569,48 +594,168 @@
     </div>
   </section>
 
-  <section id="calc">
+  <section id="calc" class="m-section">
     <div class="wrap">
       <div class="titleblock reveal">
-        <div class="l"><span class="sheet">SHEET A-05</span><h2>מחשבון זכאות ותמהיל משכנתא</h2></div>
-        <div class="r">הוראות בנק ישראל<br>LTV · DTI · מבחן לחץ<br>רץ מקומית בדפדפן</div>
+        <div class="l"><span class="sheet">SHEET A-05 · מרכז משכנתא</span><h2>משכנתא: חישוב, השוואה ומסלול רכישה</h2></div>
+        <div class="r">הוראות בנק ישראל · LTV · יחס החזר<br>סלים אחידים · ריביות ממוצעות<br>עודכן: <span data-asof>—</span></div>
       </div>
-      <div class="calc">
-        <div class="panel reveal">
-          <header>קלט <span class="mono" id="termLabel">·</span></header>
-          <div class="pbody">
-            <div class="field"><div class="row"><label for="incA">הכנסה נטו · בן/בת זוג א׳</label><span class="out" id="incA_o"></span></div><input type="range" id="incA" min="0" max="40000" step="250" value="14000"></div>
-            <div class="field"><div class="row"><label for="incB">הכנסה נטו · בן/בת זוג ב׳</label><span class="out" id="incB_o"></span></div><input type="range" id="incB" min="0" max="40000" step="250" value="11000"></div>
-            <div class="field"><div class="row"><label for="other">הכנסות נוספות קבועות</label><span class="out" id="other_o"></span></div><input type="range" id="other" min="0" max="15000" step="250" value="0"></div>
-            <div class="field"><div class="row"><label for="oblig">התחייבויות חודשיות</label><span class="out" id="oblig_o"></span></div><input type="range" id="oblig" min="0" max="15000" step="100" value="1200"></div>
-            <div class="field"><div class="row"><label for="equity">הון עצמי נזיל</label><span class="out" id="equity_o"></span></div><input type="range" id="equity" min="0" max="4000000" step="25000" value="700000"></div>
-            <div class="field"><div class="row"><label for="age">גיל המבוגר מבין השניים</label><span class="out" id="age_o"></span></div><input type="range" id="age" min="25" max="65" step="1" value="37"></div>
-            <div class="field"><div class="row"><label for="price">מחיר הנכס המבוקש</label><span class="out" id="price_o"></span></div><input type="range" id="price" min="500000" max="8000000" step="50000" value="2400000"></div>
-            <div class="field"><div class="row"><label>מטרת הנכס</label></div><div class="seg" id="purpose" role="group" aria-label="מטרת הנכס"><button data-v="residence" aria-pressed="true">דירה יחידה</button><button data-v="upgrade" aria-pressed="false">משפר דיור</button><button data-v="investment" aria-pressed="false">השקעה</button></div></div>
-            <div class="field"><div class="row"><label for="rate">ריבית בסיס להערכה</label><span class="out" id="rate_o"></span></div><input type="range" id="rate" min="3" max="7" step="0.1" value="5"></div>
+      <p class="lead reveal">חישוב לפי מגבלות בנק ישראל ולפי הריביות הממוצעות שהוא מפרסם: כמה אפשר לקנות, כמה עולה כל תמהיל לאורך כל התקופה, איזו הצעת בנק זולה באמת, ומה סדר הפעולות הנכון בקנייה.</p>
+
+      <div class="m-market reveal" data-market aria-label="נתוני שוק"></div>
+
+      <div class="m-shell reveal">
+        <div class="m-tabs" id="mTabs" role="tablist" aria-label="מרכז משכנתא">
+          <button role="tab" data-p="pane-elig" aria-controls="pane-elig"><span class="no">01</span>זכאות ויכולת</button>
+          <button role="tab" data-p="pane-mix" aria-controls="pane-mix"><span class="no">02</span>תמהיל והשוואת מסלולים</button>
+          <button role="tab" data-p="pane-banks" aria-controls="pane-banks"><span class="no">03</span>השוואת הצעות בנקים</button>
+          <button role="tab" data-p="pane-sched" aria-controls="pane-sched"><span class="no">04</span>לוח סילוקין</button>
+          <button role="tab" data-p="pane-road" aria-controls="pane-road"><span class="no">05</span>מסלול הרכישה הנכון</button>
+        </div>
+
+        <!-- 01 ELIGIBILITY -->
+        <div class="m-pane" id="pane-elig" role="tabpanel">
+          <div class="m-grid">
+            <div class="m-card">
+              <h3 class="m-h">הנתונים שלכם</h3>
+              <div id="mElInputs"></div>
+              <div class="m-field"><div class="m-row"><label>סוג הרכישה</label></div>
+                <div class="m-seg" id="mPurpose" role="group" aria-label="סוג הרכישה"><button type="button" data-v="residence">דירה יחידה · 75%</button><button type="button" data-v="upgrade">משפר דיור · 70%</button><button type="button" data-v="investment">דירה נוספת · 50%</button></div>
+              </div>
+              <div class="m-field"><div class="m-row"><label>רף יחס החזר לבדיקה</label></div>
+                <div class="m-seg" id="mPti" role="group" aria-label="רף יחס החזר"><button type="button" data-v="0.3">30% · נוח</button><button type="button" data-v="0.35">35%</button><button type="button" data-v="0.4">40% · מקובל בבנקים</button><button type="button" data-v="0.5">50% · תקרה</button></div>
+              </div>
+              <div class="m-checks">
+                <label><input type="checkbox" id="mBroker"> עסקה דרך מתווך (2% + מע״מ)</label>
+                <label><input type="checkbox" id="mAdvisor"> יועץ משכנתאות</label>
+              </div>
+            </div>
+            <div class="m-card m-out">
+              <div class="m-verdict ok" id="mVerdict" role="status" aria-live="polite"><span class="dot"></span><span id="mVerdictText">—</span></div>
+              <div class="m-kpis">
+                <div class="m-kpi hero"><span class="lab">מחיר נכס מקסימלי עבורכם</span><b class="val" id="mkMaxPrice">—</b><span class="sub">כולל מס רכישה ועלויות נלוות</span></div>
+                <div class="m-kpi"><span class="lab">משכנתא נדרשת</span><b class="val" id="mkLoan">—</b><span class="sub" id="mkLoanSub"></span></div>
+                <div class="m-kpi"><span class="lab">הון עצמי נדרש</span><b class="val" id="mkEquity">—</b><span class="sub" id="mkEquitySub"></span></div>
+                <div class="m-kpi"><span class="lab">החזר חודשי ראשון</span><b class="val" id="mkPay">—</b><span class="sub" id="mkPaySub"></span></div>
+              </div>
+              <div class="m-gauge" id="mgLtv"><div class="m-row"><span>שיעור מימון (LTV)</span><span class="txt"></span></div><div class="trk"><span class="fill"></span><i class="lim"></i></div></div>
+              <div class="m-gauge" id="mgPti"><div class="m-row"><span>יחס החזר מההכנסה</span><span class="txt"></span></div><div class="trk"><span class="fill"></span><i class="lim"></i></div></div>
+              <h4 class="m-sub">עלות העסקה המלאה</h4>
+              <div class="m-costs" id="mCosts"></div>
+              <p class="m-assump">האילוץ שקובע את התקרה: <b id="mBinding">—</b> · תקופה <b id="mTermNote">—</b> · תמהיל לחישוב: <b id="mMixNote">—</b>. מס הרכישה מחושב לפי המדרגות הקפואות עד 2028. משפר דיור משלם מס כדירה יחידה בתנאי שימכור את הדירה הקודמת בתוך 24 חודשים.</p>
+            </div>
           </div>
         </div>
-        <div class="panel reveal">
-          <header>תוצאה <span class="mono">בנק ישראל · V1</span></header>
-          <div class="pbody">
-            <div class="verdict ok" id="verdict"><span class="dot"></span><span id="verdictText">—</span></div>
-            <div class="kpi-grid">
-              <div class="kpi"><div class="lab">מחיר נכס מקסימלי</div><div class="val accent mono" id="kMaxPrice">—</div></div>
-              <div class="kpi"><div class="lab">הלוואה מקסימלית</div><div class="val mono" id="kMaxLoan">—</div></div>
-              <div class="kpi"><div class="lab">הון עצמי נדרש לנכס המבוקש</div><div class="val mono" id="kEquity">—</div><div class="sub" id="kEquityGap"></div></div>
-              <div class="kpi"><div class="lab">החזר חודשי צפוי</div><div class="val mono" id="kPay">—</div><div class="sub" id="kPayStress"></div></div>
+
+        <!-- 02 MIX -->
+        <div class="m-pane" id="pane-mix" role="tabpanel" hidden>
+          <div class="m-toolbar">
+            <div class="m-tool"><label for="mLoan">סכום המשכנתא</label><input class="m-num" id="mLoan_n" type="text" inputmode="numeric" aria-label="סכום המשכנתא"><input type="range" id="mLoan" min="100000" step="10000"><button type="button" class="m-link" id="mLoanReset" hidden>סנכרון לפי הזכאות</button></div>
+            <div class="m-tool"><label for="mCpi">אינפלציה שנתית צפויה <output id="mCpi_o"></output></label><input type="range" id="mCpi" min="0" max="5" step="0.1"></div>
+            <div class="m-tool"><label for="mShock">תרחיש עליית ריבית <output id="mShock_o"></output></label><input type="range" id="mShock" min="0" max="4" step="0.25"></div>
+          </div>
+          <div class="m-presets" id="mPresets"></div>
+          <div class="m-custom" id="mCustomWrap" hidden><div id="mCustom"></div></div>
+
+          <div class="m-grid wide">
+            <div class="m-card">
+              <h3 class="m-h">התמהיל הנבחר: <span id="mSelName">—</span></h3>
+              <div id="mSelBar"></div>
+              <div class="m-tracks" id="mSelTracks"></div>
+              <div class="m-kpis four">
+                <div class="m-kpi"><span class="lab">החזר ראשון</span><b class="val" id="msFirst">—</b><span class="sub" id="msFirstSub"></span></div>
+                <div class="m-kpi"><span class="lab">החזר מרבי בתרחיש</span><b class="val" id="msMax">—</b><span class="sub" id="msMaxSub"></span></div>
+                <div class="m-kpi"><span class="lab">סה״כ תשלומים</span><b class="val" id="msPaid">—</b><span class="sub">בתרחיש שנבחר</span></div>
+                <div class="m-kpi"><span class="lab">עלות האשראי</span><b class="val" id="msCost">—</b><span class="sub" id="msCostSub"></span></div>
+              </div>
             </div>
-            <div class="gauge"><div class="row"><span>יחס מימון · LTV</span><span id="gLtvTxt">—</span></div><div class="track"><span id="gLtv" style="width:0%"></span><i id="gLtvMax" style="inset-inline-start:75%"></i></div></div>
-            <div class="gauge"><div class="row"><span>יחס החזר · DTI (במבחן לחץ)</span><span id="gDtiTxt">—</span></div><div class="track"><span id="gDti" style="width:0%"></span><i style="inset-inline-start:50%"></i></div></div>
-            <div class="mix">
-              <div class="row" style="display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:var(--s--1);margin-bottom:.4rem"><span>תמהיל מומלץ · פרופיל מאוזן</span><span id="mixTotal">—</span></div>
-              <div class="bar"><span style="flex-basis:40%">40%</span><span style="flex-basis:35%">35%</span><span style="flex-basis:25%">25%</span></div>
-              <div class="legend"><span><i style="background:var(--live)"></i>פריים <b id="lPrime">—</b></span><span><i style="background:var(--blueprint)"></i>קבועה לא צמודה <b id="lFixed">—</b></span><span><i style="background:var(--brass)"></i>משתנה כל 5 <b id="lVar">—</b></span></div>
+            <div class="m-card m-rec">
+              <h3 class="m-h">המלצה מותאמת</h3>
+              <div class="m-q"><span>ההכנסה יציבה (שכירים, קביעות)?</span><div class="m-seg sm" id="qStable"><button type="button" data-v="yes">כן</button><button type="button" data-v="no">לא</button></div></div>
+              <div class="m-q"><span>צפויה מכירה או פירעון מוקדם בתוך כ־5 שנים?</span><div class="m-seg sm" id="qEarly"><button type="button" data-v="yes">כן</button><button type="button" data-v="maybe">אולי</button><button type="button" data-v="no">לא</button></div></div>
+              <div class="m-q"><span>עד כמה קשה לכם עם החזר שמשתנה?</span><div class="m-seg sm" id="qSens"><button type="button" data-v="low">קל</button><button type="button" data-v="mid">בינוני</button><button type="button" data-v="high">קשה</button></div></div>
+              <div class="m-recbox"><span class="k">מומלץ עבורכם</span><b id="mRecName">—</b><ul id="mRecWhy"></ul><button type="button" class="btn" id="mApplyRec">החל את ההמלצה</button></div>
             </div>
-            <p class="assump">אילוץ מחייב: <b id="binding" class="mono">—</b>. הנחות: תקופה <span id="aTerm" class="mono">—</span>, מבחן לחץ +2%, יחס החזר מרבי 50%. אינדיקטיבי בלבד ואינו ייעוץ פיננסי.</p>
+          </div>
+
+          <div class="m-card">
+            <h3 class="m-h">השוואת כל התמהילים · אותה הלוואה, אותו תרחיש</h3>
+            <div class="m-chart" id="mChart"></div>
+            <div class="m-legend" id="mChartLegend"></div>
+            <div class="m-tablewrap"><table class="m-table" id="mCompare"></table></div>
+            <p class="m-assump">לחיצה על שורה בוחרת את התמהיל. החישוב בשיטת שפיצר: המסלולים הצמודים מתעדכנים לפי המדד בכל חודש, הפריים עולה בהדרגה לפי התרחיש משנה 2 עד שנה 3, ומסלול משתנה כל 5 מתעדכן בשנה 6. „בנק ישראל: תקין” פירושו שלפחות שליש מההלוואה בריבית קבועה, כפי שמחייבת הוראה 329.</p>
           </div>
         </div>
+
+        <!-- 03 BANKS -->
+        <div class="m-pane" id="pane-banks" role="tabpanel" hidden>
+          <div class="m-grid wide">
+            <div class="m-card">
+              <h3 class="m-h">הזינו את ההצעות מהאישורים העקרוניים</h3>
+              <div class="m-row m-basket"><label for="mBasket">השוואה על בסיס</label><select id="mBasket"></select></div>
+              <p class="m-hint" id="mBasketDesc"></p>
+              <div class="m-offers" id="mOffers"></div>
+              <div class="m-actions"><button type="button" class="btn ghost" id="mAddOffer">+ הצעה נוספת</button><button type="button" class="btn ghost" id="mFillAvg">מלא שדות ריקים בממוצע השוק</button></div>
+            </div>
+            <div class="m-card m-why">
+              <h3 class="m-h">איך משווים נכון</h3>
+              <ol>
+                <li><b>מבקשים אישור עקרוני מ־3 עד 4 בנקים לפחות.</b> זה חינמי או כמעט חינמי ולא מחייב.</li>
+                <li><b>משווים על סל אחיד.</b> כל בנק חייב לתמחר את 3 הסלים של בנק ישראל, וזו הדרך היחידה להשוות הצעות אחד לאחד.</li>
+                <li><b>משווים „סה״כ תשלומים”, לא החזר ראשון.</b> הצעה עם החזר נמוך עלולה להיות יקרה יותר בעשרות אלפי שקלים.</li>
+                <li><b>חוזרים לכל בנק עם הריבית הטובה ביותר בכל מסלול.</b> הבנקים מתמקחים, במיוחד על מסלול הפריים.</li>
+                <li><b>שימו לב לתוקף הריבית באישור העקרוני.</b> הוא מוגבל, ובודקים את התאריך במסמך.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="m-card">
+            <h3 class="m-h">דירוג ההצעות</h3>
+            <div class="m-offres" id="mOfferRes"></div>
+            <p class="m-tip" id="mOfferTip"></p>
+          </div>
+          <div class="m-card m-where">
+            <h3 class="m-h">איפה לקחת משכנתא, ובאיזו ריבית</h3>
+            <div class="m-where-grid">
+              <div><h4>הבנקים שנותנים משכנתאות</h4><p>מזרחי טפחות (המלווה הגדול בשוק), לאומי, הפועלים, דיסקונט ומרכנתיל, הבינלאומי ובנק ירושלים. אין בנק שזול תמיד: התמחור אישי ותלוי בפרופיל שלכם, בשיעור המימון ובתקופה. לכן משווים כל פעם מחדש.</p></div>
+              <div><h4>מהי ריבית טובה עכשיו</h4><p>הצעה <b>בממוצע</b> של בנק ישראל היא נקודת פתיחה. לפרופיל חזק (יחס החזר נמוך מ־30%, מימון של עד 50–60%, הכנסה יציבה) סביר לכוון <b>0.1% עד 0.3% מתחת לממוצע</b> בכל מסלול. מימון גבוה (מעל 60%) מייקר בדרך כלל את הריבית.</p></div>
+              <div><h4>מה עוד נכנס למחיר</h4><p>ביטוח חיים וביטוח מבנה אפשר לרכוש מחוץ לבנק, ולעתים בזול משמעותית. כדאי גם לבדוק עמלות פתיחת תיק ושמאות ולבקש לוותר עליהן. פירעון מוקדם בפריים כמעט חינמי, ובמסלולים קבועים עלולה לחול עמלת היוון.</p></div>
+            </div>
+            <ul class="m-rates-src" id="mRatesSrc"></ul>
+          </div>
+        </div>
+
+        <!-- 04 SCHEDULE -->
+        <div class="m-pane" id="pane-sched" role="tabpanel" hidden>
+          <div class="m-card">
+            <div class="m-h-row"><h3 class="m-h">לוח סילוקין שנתי · <span id="mSchedTitle">—</span></h3><div class="m-actions"><button type="button" class="btn ghost" id="mCsv">הורדת CSV</button><button type="button" class="btn ghost" id="mPrint">הדפסה / PDF</button></div></div>
+            <div class="m-chart" id="mSchedChart"></div>
+            <div class="m-legend"><span><i style="background:var(--live)"></i>קרן</span><span><i style="background:var(--brass)"></i>ריבית</span></div>
+            <div class="m-tablewrap tall"><table class="m-table" id="mSched"></table></div>
+            <p class="m-assump">הלוח מציג את התמהיל הנבחר בלשונית 02, בתרחיש הריבית והמדד שנבחרו שם.</p>
+          </div>
+        </div>
+
+        <!-- 05 ROADMAP -->
+        <div class="m-pane" id="pane-road" role="tabpanel" hidden>
+          <div class="m-card">
+            <div class="m-h-row"><h3 class="m-h">מסלול הרכישה, שלב אחר שלב</h3><div class="m-prog"><div class="trk"><span id="mRoadBar"></span></div><span id="mRoadTxt"></span></div></div>
+            <ol class="m-road" id="mRoad">
+              <li><input type="checkbox" id="rd1"><label for="rd1"><b>1 · בדיקת יכולת והון עצמי</b><span>חשבו מחיר מקסימלי כולל מס רכישה ועלויות נלוות (בלשונית 01). כדאי להשאיר כרית ביטחון של 3 עד 6 חודשי הוצאות מחוץ לעסקה.</span><em>לפני שמתחילים לחפש</em></label></li>
+              <li><input type="checkbox" id="rd2"><label for="rd2"><b>2 · אישור עקרוני מ־3 עד 4 בנקים</b><span>עם תלושים, דפי חשבון ופירוט התחייבויות. מבקשים מכל בנק את 3 הסלים האחידים ומשווים בלשונית 03.</span><em>לפני חתימה על כל מסמך</em></label></li>
+              <li><input type="checkbox" id="rd3"><label for="rd3"><b>3 · בדיקות לנכס</b><span>נסח טאבו, שעבודים והערות אזהרה, היתר בנייה מול המצב בפועל, חובות ארנונה וועד בית, ותב״ע. בכונס נכסים: דיירות מוגנת ואישור בית משפט.</span><em>עו״ד מטעמכם, לא של המוכר</em></label></li>
+              <li><input type="checkbox" id="rd4"><label for="rd4"><b>4 · שמאות</b><span>הבנק מממן לפי הנמוך מבין המחיר לשווי השמאי. שמאות נמוכה מהמחיר מגדילה את ההון העצמי הנדרש, לכן עדיף לבדוק לפני החוזה.</span><em>שמאי מרשימת הבנק</em></label></li>
+              <li><input type="checkbox" id="rd5"><label for="rd5"><b>5 · מו״מ וחתימת חוזה</b><span>לוח התשלומים בחוזה צריך להתאים למועד שבו הבנק משחרר כספים. תשלום ראשון בדרך כלל 10% עד 20% מההון העצמי. רושמים הערת אזהרה מיד.</span><em>רק אחרי אישור עקרוני</em></label></li>
+              <li><input type="checkbox" id="rd6"><label for="rd6"><b>6 · דיווח ותשלום מס רכישה</b><span>דיווח לרשות המסים בתוך 30 יום מהחתימה, ותשלום בתוך 60 יום. עו״ד מגיש את הדיווח, ובודקים זכאות לדירה יחידה.</span><em>30 / 60 יום</em></label></li>
+              <li><input type="checkbox" id="rd7"><label for="rd7"><b>7 · סגירת המשכנתא ובחירת תמהיל סופי</b><span>חוזרים לבנקים עם ההצעה הטובה ביותר, נועלים תמהיל עם שליש קבועה לפחות, ובודקים שההחזר בתרחיש לחץ עדיין נוח.</span><em>מו״מ אחרון</em></label></li>
+              <li><input type="checkbox" id="rd8"><label for="rd8"><b>8 · ביטוחים ומשיכת כספים</b><span>ביטוח חיים וביטוח מבנה (משווים מחוץ לבנק), רישום משכון לטובת הבנק, ומשיכת הכספים לפי לוח התשלומים שבחוזה.</span><em>לפני כל תשלום למוכר</em></label></li>
+              <li><input type="checkbox" id="rd9"><label for="rd9"><b>9 · אחרי הקנייה: מעקב ומחזור</b><span>אחת לשנה, או אחרי ירידת ריבית, בודקים מחזור משכנתא. פריים ומסלולים משתנים בנקודת יציאה הם הזולים למחזור.</span><em>בדיקה שנתית</em></label></li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="m-foot"><span>הנתונים נשמרים רק בדפדפן שלכם.</span><button type="button" class="m-link" id="mResetAll">איפוס מחשבון</button></div>
       </div>
+      <p class="m-disc">המחשבון הוא כלי מידע ואינו ייעוץ פיננסי או התחייבות של בנק. ריביות אמיתיות נקבעות אישית לפי הפרופיל שלכם. מקורות הריביות: פרסומי בנק ישראל על הריבית הממוצעת במשכנתאות חדשות, ומדרגות מס הרכישה של רשות המסים.</p>
     </div>
   </section>
 
@@ -628,7 +773,7 @@
         <div class="layer"><span class="tag">ZONING</span><h3>מתאר ותב״ע</h3><p>תוכנית תקפה, ייעוד, זכויות בנייה, ותוכניות בהפקדה בסביבה.</p></div>
         <div class="layer"><span class="tag">FUTURE</span><h3>בנייה עתידית</h3><p>מגרשי רמ״י, שכונות חדשות ותשתיות תחבורה ברדיוס.</p></div>
         <div class="layer"><span class="tag">RENEWAL</span><h3>תמ״א 38 / פינוי־בינוי</h3><p>זכאות הבניין, מסלול, הסתברות ואופק מול הסיכונים.</p></div>
-        <div class="layer"><span class="tag">MORTGAGE</span><h3>זכאות ותמהיל</h3><p>מחיר מקסימלי, הלוואה, מבחן לחץ ותמהיל — לפי שני בני הזוג.</p></div>
+        <div class="layer"><span class="tag">MORTGAGE</span><h3>זכאות, תמהיל והצעות</h3><p>מחיר מקסימלי כולל מס רכישה, השוואת סלים אחידים והצעות בנקים, ולוח סילוקין.</p></div>
       </div>
     </div>
   </section>
@@ -684,7 +829,7 @@
 <footer>
   <div class="wrap">
     <p class="disc">DiraFinder הוא כלי מידע. אינו ייעוץ פיננסי, משפטי, מס או שמאות, ואינו תחליף לבדיקה מול הבנק, עורך דין ושמאי מקרקעין. הערכות השווי, הזכאות, מחירי השכונות ותנאי הכינוס אינדיקטיביות ומבוססות על נתונים ציבוריים ועל הנחות שניתן לשנות.</p>
-    <p class="next">השלב הבא:<br><b>חיפוש נכסים חי</b> · מפת תב״ע אינטראקטיבית · העוזר החכם</p>
+    <p class="next">כלים:<br><a href="#calc"><b>מרכז משכנתא</b></a> · <a href="#search">חיפוש לפי שכונה</a> · <a href="#kns">כונס נכסים</a></p>
   </div>
 </footer>
 
@@ -709,6 +854,12 @@
     var n = c === "dark" ? "light" : "dark"; root.setAttribute("data-theme", n);
     try { localStorage.setItem(tk, n); } catch (e) {}
   });
+
+  (function () {
+    var mb = id("menuBtn"), nav = id("topNav"); if (!mb) return;
+    mb.addEventListener("click", function () { var o = nav.classList.toggle("open"); mb.setAttribute("aria-expanded", String(o)); });
+    nav.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { nav.classList.remove("open"); mb.setAttribute("aria-expanded", "false"); }); });
+  })();
 
   if ("IntersectionObserver" in window && !reduceMotion) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.1 });
@@ -748,58 +899,9 @@
     requestAnimationFrame(step);
   }
 
-  /* ================= MORTGAGE CALC ================= */
-  var P = { LTV: { residence: 0.75, upgrade: 0.70, investment: 0.50 }, DTI_HARD: 0.50, TERM_MAX: 30, MAX_AGE_END: 80, STRESS: 0.02 };
-  function loanFromPayment(pmt, a, y) { if (pmt <= 0) return 0; var r = a / 12, n = y * 12; return pmt * (1 - Math.pow(1 + r, -n)) / r; }
+  /* Mortgage center lives in assets/mortgage.js (window.MTG). */
   function paymentFromLoan(pr, a, y) { if (pr <= 0) return 0; var r = a / 12, n = y * 12; return pr * r / (1 - Math.pow(1 + r, -n)); }
-  var els = { incA: id("incA"), incB: id("incB"), other: id("other"), oblig: id("oblig"), equity: id("equity"), age: id("age"), price: id("price"), rate: id("rate") };
-  var purpose = "residence";
-  function v(k) { return parseFloat(els[k].value); }
-  function sliderOut() {
-    id("incA_o").textContent = ils(v("incA")); id("incB_o").textContent = ils(v("incB"));
-    id("other_o").textContent = ils(v("other")); id("oblig_o").textContent = ils(v("oblig"));
-    id("equity_o").textContent = ils(v("equity")); id("age_o").textContent = v("age") + " שנים";
-    id("price_o").textContent = ils(v("price")); id("rate_o").textContent = v("rate").toFixed(1) + "%";
-  }
-  function compute() {
-    var net = v("incA") + v("incB") + v("other"), ob = v("oblig"), eq = v("equity");
-    var price = v("price"), base = v("rate") / 100, stress = base + P.STRESS;
-    var maxLtv = P.LTV[purpose], term = Math.max(4, Math.min(P.TERM_MAX, P.MAX_AGE_END - v("age")));
-    var aff = Math.max(0, net * P.DTI_HARD - ob);
-    var byLtv = price * maxLtv, byDti = loanFromPayment(aff, stress, term), byEq = Math.max(0, price - eq);
-    var loanFinal = Math.max(0, Math.min(byLtv, byDti, byEq));
-    var cap = maxLtv < 1 ? eq / (1 - maxLtv) : Infinity;
-    var maxPrice = Math.max(0, Math.min(cap, eq + Math.min(byDti, byLtv)));
-    var reqEq = Math.max(price * (1 - maxLtv), price - loanFinal);
-    var chosen = Math.min(loanFinal, Math.max(0, price - eq));
-    var pb = paymentFromLoan(chosen, base, term), ps = paymentFromLoan(chosen, stress, term);
-    var dtiS = net > 0 ? (ps + ob) / net : 0;
-    var pass = dtiS <= P.DTI_HARD + 1e-9 && chosen > 0;
-    var ok = chosen >= (price - eq) - 1 && pass && net > 0;
-    var cons = [["הון עצמי", byEq], ["יחס מימון (LTV)", byLtv], ["יחס החזר (DTI)", byDti]].sort(function (a, b) { return a[1] - b[1]; });
-    var vd = id("verdict"), vt = id("verdictText"); vd.classList.remove("ok", "warn", "bad");
-    if (net <= 0) { vd.classList.add("bad"); vt.textContent = "הזינו הכנסה חודשית כדי לחשב."; }
-    else if (ok) { vd.classList.add("ok"); vt.textContent = "הנכס המבוקש בהישג יד — עובר את מבחן הלחץ."; }
-    else if (!pass && chosen > 0) { vd.classList.add("bad"); vt.textContent = "נכשל במבחן הלחץ — ההחזר גבוה מדי בתרחיש עליית ריבית."; }
-    else { vd.classList.add("warn"); vt.textContent = "חסר מימון או הון עצמי לנכס במחיר הזה — ראו את המחיר המקסימלי."; }
-    tween(id("kMaxPrice"), maxPrice, ils); tween(id("kMaxLoan"), loanFinal, ils); tween(id("kEquity"), reqEq, ils);
-    id("kEquityGap").textContent = reqEq > eq ? "חסר " + ils(reqEq - eq) : "ההון מספיק";
-    tween(id("kPay"), pb, ils); id("kPayStress").textContent = "במבחן לחץ: " + ils(ps);
-    var lr = price > 0 ? chosen / price : 0;
-    id("gLtv").style.width = Math.min(100, lr * 100) + "%"; id("gLtvMax").style.insetInlineStart = maxLtv * 100 + "%";
-    id("gLtvTxt").textContent = pct(lr) + " / מותר " + pct(maxLtv);
-    id("gDti").style.width = Math.min(100, dtiS * 100) + "%";
-    id("gDti").style.background = dtiS > P.DTI_HARD ? "var(--dim)" : (dtiS > 0.35 ? "var(--warn)" : "var(--live)");
-    id("gDtiTxt").textContent = pct(dtiS) + " / מרבי " + pct(P.DTI_HARD);
-    var mb = chosen > 0 ? chosen : loanFinal;
-    id("mixTotal").textContent = ils(mb); id("lPrime").textContent = ils(mb * .4); id("lFixed").textContent = ils(mb * .35); id("lVar").textContent = ils(mb * .25);
-    id("binding").textContent = net <= 0 ? "אין הכנסה" : cons[0][0];
-    id("aTerm").textContent = term + " שנים"; id("termLabel").textContent = "תקופה " + term + " ש׳";
-  }
-  Object.keys(els).forEach(function (k) { els[k].addEventListener("input", function () { sliderOut(); compute(); }); });
-  (function () { var g = id("purpose"); g.querySelectorAll("button").forEach(function (b) { b.addEventListener("click", function () { g.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", "false"); }); b.setAttribute("aria-pressed", "true"); purpose = b.dataset.v; compute(); }); }); })();
-  function setCalcPrice(p) { els.price.value = Math.max(500000, Math.min(8000000, Math.round(p / 50000) * 50000)); sliderOut(); compute(); }
-  sliderOut(); compute();
+  function setCalcPrice(p) { if (window.MTG) window.MTG.setPrice(p); }
 
   /* ================= AREAS + PROCEDURAL LISTINGS ================= */
   // city: [region, [[hood, ppmSale(thousands ₪/m²), rentPpm(₪/m²/mo), trend12m%], ...]]
@@ -1186,7 +1288,8 @@
   function openDrawer(idx) {
     var d = DATA[idx]; if (!d) return;
     var ppm = ppmOf(d), gap = gapOf(d), cur = d.cur, single = d.deal === "sale";
-    var eqNeed = d.price * 0.25, loan = d.price - eqNeed, mo = paymentFromLoan(loan, 0.05, 30);
+    var mRate = window.MTG ? window.MTG.blendedRate() : 0.045, pTax = window.MTG && d.country === "IL" ? window.MTG.purchaseTax(d.price, "residence") : 0;
+    var loan = d.price * 0.75, eqNeed = d.price - loan + pTax + d.price * 0.0059 + 5000, mo = paymentFromLoan(loan, mRate, 30);
     var yieldPct = single && d.refS && d.sqm ? (d.refR * d.sqm * 12 / d.price) : 0;
     dHead.textContent = d.kind + " · " + d.city;
     var rows = [["חדרים", d.rooms || "—"], ["שטח בנוי", d.sqm ? d.sqm + " מ״ר" : "—"], ["שטח מגרש", d.plot ? d.plot + " מ״ר" : "—"],
@@ -1199,11 +1302,12 @@
       '<div class="d-block"><h4>מפרט</h4><div class="d-grid">' + rows.map(function (r) { return "<div><span>" + r[0] + "</span>" + r[1] + "</div>"; }).join("") + "</div></div>";
     if (single) {
       html += '<div class="d-block"><h4>מימון לנכס הזה</h4><div class="d-fin">' +
-        '<div class="r"><span>הון עצמי נדרש (מימון 75%)</span><b>' + ils(eqNeed) + "</b></div>" +
+        '<div class="r"><span>הון עצמי נדרש (מימון 75% + מס ועלויות)</span><b>' + ils(eqNeed) + "</b></div>" +
+        (pTax ? '<div class="r"><span>מס רכישה · דירה יחידה</span><b>' + ils(pTax) + "</b></div>" : "") +
         '<div class="r"><span>משכנתא</span><b>' + ils(loan) + "</b></div>" +
-        '<div class="r"><span>החזר חודשי משוער (5%, 30ש׳)</span><b>' + ils(mo) + "</b></div>" +
+        '<div class="r"><span>החזר חודשי · סל אחיד 2 (' + (mRate * 100).toFixed(2) + '%, 30 ש׳)</span><b>' + ils(mo) + "</b></div>" +
         (yieldPct ? '<div class="r"><span>תשואת שכירות ברוטו משוערת</span><b>' + (yieldPct * 100).toFixed(1) + "%</b></div>" : "") +
-        '</div><div class="d-src" style="margin-top:.5rem"><a href="#calc" data-close data-setprice="' + Math.round(d.price) + '">התאמה אישית → מחשבון המימון</a></div></div>';
+        '</div><div class="d-src" style="margin-top:.5rem"><a href="#calc" data-close data-setprice="' + Math.round(d.price) + '">חישוב מלא במרכז המשכנתא ←</a></div></div>';
     }
     html += '<div class="d-block"><h4>מצב תכנוני</h4><div class="d-warn" style="background:var(--surface);border-color:var(--line);color:var(--ink-soft)">' +
       "במערכת המלאה: תב״ע תקפה, ייעוד קרקע, זכויות בנייה מול המצב הבנוי, תוכניות בהפקדה ותמ״א 38 / פינוי־בינוי — אוטומטית מול iplan / mavat." +
@@ -1231,3 +1335,6 @@
   buildCities(); buildPrices(); renderSearch();
 })();
 </script>
+<script src="assets/mortgage.js" defer></script>
+</body>
+</html>

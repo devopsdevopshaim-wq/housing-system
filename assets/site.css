@@ -1,0 +1,98 @@
+/* DiraFinder V2 — visual layer on top of the base blueprint tokens. */
+:root {
+  --r-sm: 8px; --r: 12px; --r-lg: 18px;
+  --live-2: #4f74ff;
+  --grad: linear-gradient(135deg, #2148d8 0%, #3b63f0 55%, #6a5cf5 100%);
+  --glass: color-mix(in srgb, var(--surface) 78%, transparent);
+}
+:root[data-theme="dark"] { --grad: linear-gradient(135deg, #5878f5 0%, #6d8bf7 55%, #9a85ff 100%); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --grad: linear-gradient(135deg, #5878f5 0%, #6d8bf7 55%, #9a85ff 100%); } }
+
+body { text-rendering: optimizeLegibility; }
+.skip { position: absolute; inset-inline-start: 1rem; top: -60px; z-index: 100; background: var(--live); color: var(--live-ink); padding: .6rem 1rem; border-radius: var(--r-sm); text-decoration: none; transition: top .15s; }
+.skip:focus { top: .8rem; }
+
+/* ---------- header ---------- */
+header.top { box-shadow: 0 1px 0 var(--line), 0 8px 30px -22px rgba(13,21,36,.35); }
+.top .wrap { height: 64px; }
+.brand { text-decoration: none; align-items: center; gap: .55ch; font-size: 1.25rem; color: var(--ink); }
+.brand .logo { width: 30px; height: 30px; display: inline-grid; }
+.brand .logo svg { width: 100%; height: 100%; }
+.brand .logo rect { fill: var(--live); }
+.brand .logo path { fill: var(--live-ink); }
+.top nav { gap: .25rem; }
+.top nav a { padding: .45rem .75rem; border-radius: 999px; font-size: .92rem; transition: background .15s, color .15s; }
+.top nav a:hover { background: var(--surface-2); color: var(--ink); }
+.top-act { display: flex; align-items: center; gap: .5rem; }
+.icon-btn { border-radius: 10px; }
+.menu-btn { display: none; }
+@media (max-width: 860px) {
+  .top nav a:not(.btn) { display: block; }
+  .menu-btn { display: grid; }
+  .top nav { position: absolute; top: 64px; inset-inline: 0; flex-direction: column; align-items: stretch; gap: 0; padding: .5rem var(--gutter) 1rem;
+    background: var(--paper); border-bottom: 1px solid var(--line); box-shadow: var(--shadow); display: none; }
+  .top nav.open { display: flex; }
+  .top nav a { border-radius: var(--r-sm); padding: .8rem .9rem; font-size: 1rem; }
+  .top-act .btn.sm { display: none; }
+}
+
+/* ---------- buttons ---------- */
+.btn { border-radius: 999px; font-family: var(--f-body); font-weight: 600; font-size: .92rem; padding: .62rem 1.15rem; background: var(--grad); box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--live) 70%, transparent); }
+.btn:hover { transform: translateY(-1px); box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--live) 80%, transparent); }
+.btn.ghost { background: var(--surface); box-shadow: none; }
+.btn.ghost:hover { border-color: var(--live); color: var(--live); }
+.btn.lg { padding: .9rem 1.5rem; font-size: 1rem; }
+.btn.sm { padding: .45rem .9rem; font-size: .85rem; }
+.btn:disabled { opacity: .55; cursor: default; transform: none; }
+
+/* ---------- hero ---------- */
+.hero { overflow: hidden; padding-block: clamp(2.5rem, 7vw, 5.5rem) clamp(2rem, 4vw, 3rem); }
+.hero::before { content: ""; position: absolute; inset: -20% -10% auto auto; width: 60vw; height: 60vw; max-width: 760px; max-height: 760px;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--live) 22%, transparent), transparent 70%); pointer-events: none; z-index: -1; }
+.hero::after { content: ""; position: absolute; inset: auto auto -30% -15%; width: 50vw; height: 50vw; max-width: 620px; max-height: 620px;
+  background: radial-gradient(closest-side, color-mix(in srgb, #8a6cff 16%, transparent), transparent 70%); pointer-events: none; z-index: -1; }
+.hero h1 { line-height: 1.04; letter-spacing: -.02em; }
+.hero h1 .u { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero .lede { max-width: 46ch; font-weight: 400; }
+.hero-points { list-style: none; padding: 0; margin: 1.6rem 0 0; display: grid; gap: .45rem; font-size: .95rem; color: var(--ink-soft); }
+.hero-points li { display: flex; gap: .6rem; align-items: baseline; }
+.hero-points li::before { content: "✓"; color: var(--ok); font-weight: 700; }
+.dwg-card { border-radius: var(--r-lg); overflow: hidden; }
+.hero-market { margin-top: clamp(2rem, 5vw, 3.2rem); }
+.hero-asof { font-family: var(--f-mono); font-size: .72rem; color: var(--ink-faint); margin-top: .6rem; letter-spacing: .04em; }
+
+/* ---------- sections ---------- */
+.titleblock .l h2 { max-width: 26ch; letter-spacing: -.01em; }
+.lead { font-size: 1.05rem; }
+.shell, .panel, .src-list, .note, .cards, .agrid, .layers { border-radius: var(--r); overflow: hidden; }
+.shell { box-shadow: var(--shadow-lg); }
+.tabs button { font-weight: 500; }
+.chip, .seg, .shell select, .rhead select, .src-btn, .area-panel .ap-tag { border-radius: var(--r-sm); }
+.seg { overflow: hidden; }
+.chip { border-radius: 999px; }
+.card { transition: background .14s, transform .18s; }
+.card .c-price { letter-spacing: -.01em; }
+.acard { transition: background .14s; }
+.acard:hover .a-name { color: var(--live); }
+.layer { transition: background .15s, transform .2s; }
+.layer:hover { transform: translateY(-2px); }
+.note { border-radius: var(--r); }
+.drawer { border-start-start-radius: var(--r-lg); border-end-start-radius: var(--r-lg); }
+.d-grid, .d-fin, .d-comps, .d-warn { border-radius: var(--r-sm); overflow: hidden; }
+.d-src a { border-radius: 999px; }
+footer .next a { color: inherit; text-decoration: none; }
+footer .next a:hover b, footer .next a:hover { color: var(--live); }
+
+/* RTL drawer: open from the start edge (right) */
+.drawer { right: 0; left: auto; }
+
+@media print {
+  header.top, .rail, .frame, .hero, #search, #areas, #kns, #layers, #pipeline, #sources, footer, .m-tabs, .m-foot, .m-actions, .drawer-wrap { display: none !important; }
+  body { background: #fff; }
+  .m-pane { display: block !important; }
+  .m-pane[hidden] { display: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+}
+.brand .wm { font-family: var(--f-display); font-size: 1.3rem; color: var(--ink); letter-spacing: 0; }
+.brand .wm b { color: var(--live); font-weight: inherit; }
+.hero h1 { font-size: clamp(2.5rem, 1.2rem + 3.9vw, 4.3rem); }
