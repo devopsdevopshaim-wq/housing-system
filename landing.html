@@ -1289,7 +1289,7 @@
   }
 
   /* ---- areas grid ---- */
-  var CITY_IMG = { "תל אביב יפו": "telaviv", "רמת גן": "ramatgan", "גבעתיים": "givatayim", "פתח תקווה": "petahtikva", "ירושלים": "jerusalem", "חיפה": "haifa", "רעננה": "raanana", "מודיעין מכבים רעות": "modiin", "ראשון לציון": "rishon", "אשקלון": "ashkelon", "קרית גת": "kiryatgat", "באר שבע": "beersheva", "נתניה": "netanya", "הרצליה": "herzliya" };
+  var CITY_IMG = { "תל אביב יפו": "telaviv", "רמת גן": "ramatgan", "גבעתיים": "givatayim", "פתח תקווה": "petahtikva", "ירושלים": "jerusalem", "חיפה": "haifa", "רעננה": "raanana", "מודיעין מכבים רעות": "modiin", "ראשון לציון": "rishon", "אשקלון": "ashkelon", "קרית גת": "kiryatgat", "באר שבע": "beersheva", "נתניה": "netanya", "הרצליה": "herzliya", "תל אביב יפו|הצפון הישן": "telaviv_b", "ירושלים|בקעה": "jerusalem_b" };
   var FEATURED = [
     ["תל אביב יפו","פלורנטין"],["תל אביב יפו","הצפון הישן"],["רמת גן","הבורסה"],["גבעתיים","בורוכוב"],
     ["פתח תקווה","אם המושבות"],["ירושלים","בקעה"],["ירושלים","רחביה"],["חיפה","דניה"],
@@ -1298,7 +1298,7 @@
   ];
   id("agrid").innerHTML = FEATURED.map(function (f) {
     var m = HOOD_META[f[0] + "|" + f[1]]; if (!m) return "";
-    var slug = CITY_IMG[f[0]];
+    var slug = CITY_IMG[f[0] + "|" + f[1]] || CITY_IMG[f[0]];
     return '<button class="acard" type="button" data-city="' + f[0] + '" data-hood="' + f[1] + '">' +
       (slug ? '<div class="a-img"><img loading="lazy" src="assets/img/cities/' + slug + '.jpg" alt="' + f[0] + '" onerror="this.parentNode.classList.add(\'noimg\');this.remove()"></div>' : '<div class="a-img noimg"></div>') +
       '<div class="a-body"><div class="a-city">' + f[0] + "</div><div class=\"a-name\">" + f[1] + "</div>" +
@@ -1381,6 +1381,7 @@
 })();
 </script>
 <script src="assets/mortgage.js" defer></script>
+<script src="assets/img/credits.js" defer></script>
 <script src="assets/home.js" defer></script>
 </body>
 </html>

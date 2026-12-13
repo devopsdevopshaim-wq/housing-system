@@ -186,3 +186,5 @@ section + section { border-top: 0; }
 .foot2 .disc { max-width: none; font-size: .8rem; color: rgba(255,255,255,.55); }
 .photo-credit { font-size: .72rem; color: rgba(255,255,255,.45); }
 .photo-credit a { color: inherit; }
+.foot2 .photo-credit { max-width: none; line-height: 1.9; margin-top: .6rem; }
+.photo-credit a { white-space: nowrap; }
