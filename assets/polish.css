@@ -1,0 +1,115 @@
+/* DiraFinder V4 — "ים וכורכר": one coherent palette (Mediterranean sea + kurkar sandstone),
+   the approval-slip signature, and an accessibility/finish pass. Loaded last. */
+
+/* ---------- tokens ---------- */
+:root:not([data-theme="dark"]) {
+  --paper: #f6f4ef; --surface: #ffffff; --surface-2: #efebe3; --surface-3: #faf8f4;
+  --ink: #15232a; --ink-soft: #46555c; --ink-faint: #6f7c82;
+  --line: rgba(21,35,42,.11); --line-strong: rgba(21,35,42,.2); --line-soft: rgba(21,35,42,.06);
+  --live: #0d6577; --live-2: #127c90; --live-ink: #ffffff; --blueprint: #0a4d5b;
+  --accent: #e8683a; --accent-ink: #b0471d; --sand: #e9dcc6;
+  --brass: #9a6114; --dim: #b8402c; --ok: #2f7d4f;
+  --grad: linear-gradient(180deg, #11788b 0%, #0d6577 100%);
+}
+:root[data-theme="dark"] {
+  --paper: #0a1417; --surface: #101e22; --surface-2: #16272c; --surface-3: #0d191c;
+  --ink: #e8efef; --ink-soft: #b4c3c5; --ink-faint: #8a9b9e;
+  --line: rgba(232,239,239,.1); --line-strong: rgba(232,239,239,.2); --line-soft: rgba(232,239,239,.05);
+  --live: #5cc4d4; --live-2: #7dd3e0; --live-ink: #04191d; --blueprint: #8fd3de;
+  --accent: #ff8a5c; --accent-ink: #ffab88; --sand: #3a3226; --brass: #e0ad5a;
+  --grad: linear-gradient(180deg, #6ccfdd 0%, #4fb8c9 100%);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) {
+  --paper: #0a1417; --surface: #101e22; --surface-2: #16272c; --surface-3: #0d191c;
+  --ink: #e8efef; --ink-soft: #b4c3c5; --ink-faint: #8a9b9e;
+  --line: rgba(232,239,239,.1); --line-strong: rgba(232,239,239,.2); --line-soft: rgba(232,239,239,.05);
+  --live: #5cc4d4; --live-2: #7dd3e0; --live-ink: #04191d; --blueprint: #8fd3de;
+  --accent: #ff8a5c; --accent-ink: #ffab88; --sand: #3a3226; --brass: #e0ad5a;
+  --grad: linear-gradient(180deg, #6ccfdd 0%, #4fb8c9 100%);
+} }
+html { color-scheme: light; -webkit-tap-highlight-color: transparent; }
+:root[data-theme="dark"] { color-scheme: dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) { color-scheme: dark; } }
+button, a, input, select, summary, label { touch-action: manipulation; }
+
+/* ---------- type finish ---------- */
+h1, h2, h3 { text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
+.c-price, .c-ppm, .qc-out b, .m-kpi .val, .a-ppm, table, .trust b, input { font-variant-numeric: tabular-nums; }
+[id] { scroll-margin-top: 84px; }
+
+/* ---------- buttons: solid, no violet glow ---------- */
+.btn { background: var(--grad); color: var(--live-ink); box-shadow: 0 1px 0 rgba(255,255,255,.18) inset, 0 8px 20px -12px color-mix(in srgb, var(--live) 80%, transparent);
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease; }
+.btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.btn:active { transform: translateY(0); filter: brightness(.97); }
+.btn.ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); box-shadow: none; }
+.btn.ghost:hover { border-color: var(--live); color: var(--live); filter: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+/* ---------- header ---------- */
+.brand .logo rect { fill: var(--live); }
+.brand .wm b { color: var(--accent); }
+#themeToggle { width: 38px; height: 38px; display: grid; place-items: center; color: var(--ink-soft); background: var(--surface); border: 1px solid var(--line); }
+#themeToggle:hover { color: var(--ink); border-color: var(--line-strong); }
+#themeToggle .i-sun { display: none; }
+:root[data-theme="dark"] #themeToggle .i-sun { display: block; }
+:root[data-theme="dark"] #themeToggle .i-moon { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) #themeToggle .i-sun { display: block; } :root:not([data-theme]) #themeToggle .i-moon { display: none; } }
+
+/* ---------- hero ---------- */
+.hero2-bg { background: linear-gradient(160deg, #0a2a31, #0d4a56 60%, #13687a); }
+.hero2-bg::after { background:
+  linear-gradient(270deg, rgba(6,24,29,.88) 0%, rgba(6,24,29,.6) 48%, rgba(6,24,29,.2) 100%),
+  linear-gradient(0deg, rgba(6,24,29,.6), transparent 45%); }
+.hero2-copy .eyebrow { color: #ffd9c6; background: rgba(255,255,255,.1); }
+.eyebrow, .titleblock .l .sheet { color: var(--accent-ink); background: color-mix(in srgb, var(--accent) 11%, transparent); }
+.how-n { background: var(--live); color: var(--live-ink); }
+
+/* ---------- signature: the approval slip ---------- */
+/* In Israel the first real answer you get from a bank is an "אישור עקרוני" — a slip.
+   The quick-calc answer is drawn as one: paper tone, perforated tear line, rubber stamp. */
+.qc-out { position: relative; background: var(--surface-3); border: 1px solid var(--line); border-radius: 12px;
+  padding: 1.05rem 1.1rem 1rem; margin-top: .35rem; overflow: visible; }
+.qc-out::before { content: ""; position: absolute; inset-inline: 14px; top: -1px; height: 0; border-top: 2px dashed var(--line-strong); }
+.qc-out::after { content: ""; position: absolute; top: -9px; inset-inline: -9px; height: 16px; pointer-events: none;
+  background: radial-gradient(circle at 0 50%, var(--surface) 7px, transparent 7.5px) left / 50% 100% no-repeat,
+              radial-gradient(circle at 100% 50%, var(--surface) 7px, transparent 7.5px) right / 50% 100% no-repeat; }
+.qc-out b { color: var(--live); }
+.qc-stamp { position: absolute; inset-inline-end: .75rem; top: .5rem; font-style: normal; font-family: var(--f-display); font-size: .64rem; line-height: 1.15;
+  text-align: center; color: var(--accent); border: 2px solid currentColor; border-radius: 8px; padding: .22rem .42rem; transform: rotate(-7deg);
+  opacity: .82; letter-spacing: .02em; mix-blend-mode: multiply; }
+:root[data-theme="dark"] .qc-stamp { mix-blend-mode: normal; }
+.qc-out.pop .qc-stamp { animation: stamp .42s cubic-bezier(.2,1.6,.4,1) both; }
+@keyframes stamp { from { transform: rotate(-7deg) scale(1.5); opacity: 0; } to { transform: rotate(-7deg) scale(1); opacity: .82; } }
+@media (max-width: 420px) { .qc-stamp { font-size: .62rem; } }
+@media (prefers-reduced-motion: reduce) { .qc-out.pop .qc-stamp { animation: none; } .btn:hover { transform: none; } }
+
+/* ---------- listing cards ---------- */
+.card { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--live) 35%, var(--line)); }
+.card .c-kind { color: var(--accent-ink); font-weight: 600; }
+.card .c-price { color: var(--ink); }
+.card .c-foot { color: var(--live); }
+.posbar b { background: var(--live); }
+.posbar.ok b { background: var(--ok); }
+.posbar.bad b { background: var(--dim); }
+.more-row { grid-column: 1 / -1; display: flex; justify-content: center; padding: .6rem 0 .2rem; }
+.more-btn { padding: .75rem 1.6rem; font-size: .95rem; }
+.more-left { color: var(--ink-faint); font-weight: 400; margin-inline-start: .3rem; }
+.empty { font-family: var(--f-body); font-size: .95rem; color: var(--ink-soft); border-radius: 14px; border: 1px dashed var(--line-strong); }
+.empty b { display: block; color: var(--ink); margin-bottom: .3rem; }
+
+/* ---------- area photos: designed fallback instead of an emoji ---------- */
+.a-img { background: linear-gradient(180deg, #cfe3e4 0%, #e9dcc6 100%); }
+:root[data-theme="dark"] .a-img { background: linear-gradient(180deg, #16343a 0%, #2b2a22 100%); }
+.a-img.noimg::after { content: ""; position: absolute; inset: auto 0 0 0; height: 62%; opacity: .9; font-size: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120' preserveAspectRatio='xMidYMax slice'%3E%3Cpath fill='%230d6577' fill-opacity='.55' d='M0 120V84h18V60h22v24h14V40h26v44h10V70h20V30l14-10 14 10v90H0z M152 120V50h30v-8h18v8h12v70z M226 120V66h16V20h28v46h14V54h22v66z M312 120V76h20V44h24v32h18V62h26v58z'/%3E%3Cpath fill='%230a4d5b' fill-opacity='.75' d='M0 120v-22h30V82h26v38z M60 120V92h22V74h30v46z M120 120V88h34v32z M170 120V78h26V64h20v56z M232 120V90h30V72h24v48z M300 120V86h28v34z M336 120V80h30v-8h18v48z'/%3E%3C/svg%3E") bottom / cover no-repeat; }
+
+/* ---------- misc finish ---------- */
+.foot2 { background: #081417; }
+details > summary { cursor: pointer; }
+::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+.foot2 .photo-credit { overflow-wrap: anywhere; }
+@media (max-width: 700px) { .photo-credit a { white-space: normal; } }
+html, body { overflow-x: clip; }

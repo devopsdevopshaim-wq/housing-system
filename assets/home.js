@@ -47,7 +47,8 @@
     var eq = $("qcEq"), inc = $("qcInc"), purpose = "residence"; if (!eq || !window.MTG) return;
     function calc() {
       var r = window.MTG.quickMax(num(eq.value), num(inc.value), purpose);
-      $("qcMax").textContent = r.price > 0 ? ils(Math.floor(r.price / 10000) * 10000) : "—";
+      var txt = r.price > 0 ? ils(Math.floor(r.price / 10000) * 10000) : "—", el = $("qcMax");
+      if (el.textContent !== txt) { el.textContent = txt; var o = el.parentNode; o.classList.remove("pop"); void o.offsetWidth; o.classList.add("pop"); }
       $("qcSub").textContent = r.price > 0
         ? "בלי תיווך · משכנתא כ־" + ils(r.loan) + " · החזר ראשון כ־" + ils(r.pay) + " לחודש · " + (r.binding === "ltv" ? "ההון העצמי הוא המגבלה" : "ההכנסה היא המגבלה")
         : "הזינו הון עצמי והכנסה";

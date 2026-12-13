@@ -5,7 +5,7 @@
 <title>DiraFinder · חיפוש דירות, כונס נכסים ומרכז משכנתא</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="חיפוש דירות לפי שכונה, נכסי כונס והוצל״פ, ומרכז משכנתא: זכאות לפי בנק ישראל, השוואת תמהילים והצעות בנקים, לוח סילוקין ומסלול רכישה.">
-<meta name="theme-color" content="#1c3a8c">
+<meta name="theme-color" content="#f6f4ef">
 <meta property="og:title" content="DiraFinder · דירות ומשכנתא בדף אחד">
 <meta property="og:description" content="מחשבון משכנתא לפי הוראות בנק ישראל, השוואת הצעות בנקים ומסלול רכישה מלא.">
 <meta property="og:type" content="website">
@@ -376,6 +376,7 @@
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/mortgage.css">
 <link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/polish.css">
 <noscript><style>.reveal{opacity:1;transform:none}.dwg .g1,.dwg .g2,.dwg .g3,.dwg .g4{stroke-dashoffset:0}.dwg .anno,.dwg .fill{opacity:1}</style></noscript>
 
 </head>
@@ -396,7 +397,7 @@
     </nav>
     <div class="top-act">
       <a href="#calc" class="btn sm">מחשבון משכנתא</a>
-      <button class="icon-btn" id="themeToggle" aria-label="החלפת ערכת צבעים" title="בהיר / כהה">◐</button>
+      <button class="icon-btn" id="themeToggle" aria-label="מעבר בין מצב בהיר לכהה" title="בהיר / כהה"><svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
       <button class="icon-btn menu-btn" id="menuBtn" aria-label="תפריט" aria-expanded="false" aria-controls="topNav">☰</button>
     </div>
   </div>
@@ -431,7 +432,7 @@
         <label class="qc-f"><span>הון עצמי</span><input id="qcEq" type="text" inputmode="numeric" value="₪600,000"></label>
         <label class="qc-f"><span>הכנסה נטו של משק הבית (לחודש)</span><input id="qcInc" type="text" inputmode="numeric" value="₪22,000"></label>
         <div class="qc-seg" id="qcPurpose" role="group" aria-label="סוג הרכישה"><button type="button" data-v="residence" aria-pressed="true">דירה ראשונה</button><button type="button" data-v="upgrade" aria-pressed="false">משפר דיור</button><button type="button" data-v="investment" aria-pressed="false">להשקעה</button></div>
-        <div class="qc-out" aria-live="polite"><span>אפשר לכוון לדירה עד</span><b id="qcMax">—</b><small id="qcSub">—</small></div>
+        <div class="qc-out" aria-live="polite"><i class="qc-stamp" aria-hidden="true">לפי כללי<br>בנק ישראל</i><span>אפשר לכוון לדירה עד</span><b id="qcMax">—</b><small id="qcSub">—</small></div>
         <a href="#calc" class="btn block" id="qcMore">לחישוב המלא ולהשוואת בנקים ←</a>
       </aside>
     </div>
@@ -894,6 +895,7 @@
   id("themeToggle").addEventListener("click", function () {
     var c = root.getAttribute("data-theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
     var n = c === "dark" ? "light" : "dark"; root.setAttribute("data-theme", n);
+    var tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", n === "dark" ? "#0a1417" : "#f6f4ef");
     try { localStorage.setItem(tk, n); } catch (e) {}
   });
 
@@ -1281,11 +1283,23 @@
       if (S.sort === "ppm") return ppmOf(a) - ppmOf(b);
       return gapOf(a) - gapOf(b);
     });
-    var total = rows.length, shown = rows.slice(0, 60);
-    elCount.textContent = total + " נכסים" + (total > 60 ? " · מציג 60 — צמצם סינון" : "") + (S.hood ? " · " + S.hood : S.city ? " · " + S.city : "");
-    elCards.innerHTML = shown.length ? shown.map(cardHtml).join("")
-      : '<div class="empty">אין תוצאות בדאטה לפילטר הזה — פתחו את החיפוש במקור (הפס למעלה). המערכת המלאה תחזיר כאן תוצאות אמת.</div>';
+    lastRows = rows; shownN = PAGE;
+    paintCards();
+  }
+  var PAGE = 12, shownN = PAGE, lastRows = [];
+  function paintCards() {
+    var rows = lastRows, total = rows.length, shown = rows.slice(0, shownN);
+    elCount.textContent = total + " נכסים" + (total > shown.length ? " · מוצגים " + shown.length : "") + (S.hood ? " · " + S.hood : S.city ? " · " + S.city : "");
+    var left = total - shown.length;
+    elCards.innerHTML = shown.length ? shown.map(cardHtml).join("") +
+        (left > 0 ? '<div class="more-row"><button type="button" class="btn ghost more-btn" id="moreCards">הצג עוד ' + Math.min(PAGE, left) + ' נכסים <span class="more-left">(' + left + ' נוספים)</span></button></div>' : "")
+      : '<div class="empty"><b>לא נמצאו נכסים לסינון הזה.</b> נסו להרחיב את טווח המחיר, להסיר סוג נכס או לבחור ״כל האזורים״.</div>';
     elCards.querySelectorAll(".card").forEach(function (c) { c.addEventListener("click", function () { openDrawer(+c.dataset.id); }); });
+    var mb = id("moreCards");
+    if (mb) mb.addEventListener("click", function () {
+      var first = shownN; shownN += PAGE; paintCards();
+      var nxt = elCards.querySelectorAll(".card")[first]; if (nxt) nxt.focus({ preventScroll: true });
+    });
   }
 
   /* ---- areas grid ---- */
