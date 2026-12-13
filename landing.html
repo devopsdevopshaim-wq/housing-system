@@ -375,22 +375,13 @@
 </style>
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/mortgage.css">
+<link rel="stylesheet" href="assets/home.css">
 <noscript><style>.reveal{opacity:1;transform:none}.dwg .g1,.dwg .g2,.dwg .g3,.dwg .g4{stroke-dashoffset:0}.dwg .anno,.dwg .fill{opacity:1}</style></noscript>
 
 </head>
 <body>
 <a class="skip" href="#search">דלג לתוכן</a>
-<div class="frame" aria-hidden="true"></div>
-<nav class="rail" id="rail" aria-label="גיליונות">
-  <a href="#top" data-s="top">A·01</a>
-  <a href="#search" data-s="search">A·02</a>
-  <a href="#areas" data-s="areas">A·03</a>
-  <a href="#kns" data-s="kns">A·04</a>
-  <a href="#calc" data-s="calc">A·05</a>
-  <a href="#layers" data-s="layers">A·06</a>
-  <a href="#pipeline" data-s="pipeline">A·07</a>
-  <a href="#sources" data-s="sources">A·08</a>
-</nav>
+
 
 <header class="top">
   <div class="wrap">
@@ -400,7 +391,8 @@
       <a href="#areas">אזורים</a>
       <a href="#kns">כונס נכסים</a>
       <a href="#calc">משכנתא</a>
-      <a href="#sources">מקורות</a>
+      <a href="#guide">מדריך קנייה</a>
+      <a href="#faq">שאלות נפוצות</a>
     </nav>
     <div class="top-act">
       <a href="#calc" class="btn sm">מחשבון משכנתא</a>
@@ -411,86 +403,55 @@
 </header>
 
 <main>
-  <section class="hero" id="top">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="kicker">נדל״ן ומשכנתא · ישראל 2026</span>
-        <h1>הדירה הנכונה.<br>ה<span class="u">משכנתא</span> הנכונה.</h1>
-        <p class="lede">חיפוש דירות לפי שכונה, נכסי כונס והוצל״פ, ו<b>מרכז משכנתא</b> שמחשב לפי הוראות בנק ישראל: כמה אתם יכולים לקנות, איזה תמהיל הכי משתלם, ואיזו הצעת בנק זולה באמת.</p>
-        <div class="cta-row">
-          <a href="#calc" class="btn lg">כמה אני יכול לקנות? ←</a>
-          <a href="#search" class="btn ghost lg">חיפוש דירות</a>
-        </div>
-        <ul class="hero-points">
-          <li>מגבלות בנק ישראל: מימון, יחס החזר, שליש קבועה</li>
-          <li>השוואת 3 הסלים האחידים והצעות הבנקים בשקלים</li>
-          <li>מס רכישה, עלויות נלוות ולוח סילוקין מלא</li>
+  <section class="hero2" id="top">
+    <div class="hero2-bg" aria-hidden="true"><img src="assets/img/hero.jpg" alt="" onerror="this.remove()"></div>
+    <div class="wrap hero2-grid">
+      <div class="hero2-copy">
+        <span class="eyebrow">דירות · משכנתא · ליווי עד המפתח</span>
+        <h1>הבית הבא שלכם<br>מתחיל <span class="u">בהחלטה חכמה</span></h1>
+        <p class="lede">מחפשים דירה, בודקים כמה אפשר לקנות ומשווים משכנתאות במקום אחד. בלי אותיות קטנות, לפי הכללים של בנק ישראל.</p>
+        <form class="hsearch" id="heroSearch" role="search" aria-label="חיפוש מהיר">
+          <div class="hs-tabs" role="group" aria-label="סוג עסקה">
+            <button type="button" data-mode="sale" aria-pressed="true">קנייה</button>
+            <button type="button" data-mode="rent" aria-pressed="false">שכירות</button>
+            <button type="button" data-mode="receiver" aria-pressed="false">כונס נכסים</button>
+          </div>
+          <div class="hs-row">
+            <label class="hs-field"><span>עיר</span><select id="hsCity" aria-label="עיר"></select></label>
+            <label class="hs-field"><span>עד מחיר</span><select id="hsMax" aria-label="מחיר מקסימלי"><option value="">ללא הגבלה</option><option value="1500000">₪1.5 מיליון</option><option value="2000000">₪2 מיליון</option><option value="2500000">₪2.5 מיליון</option><option value="3000000">₪3 מיליון</option><option value="4000000">₪4 מיליון</option><option value="6000000">₪6 מיליון</option></select></label>
+            <button class="btn lg" type="submit">חיפוש דירות</button>
+          </div>
+        </form>
+        <ul class="trust">
+          <li><b>50</b> ערים</li><li><b>168</b> שכונות</li><li><b>5</b> מסלולי משכנתא</li><li><b>חינם</b> וללא הרשמה</li>
         </ul>
       </div>
-
-      <aside class="dwg-card" aria-label="חתך אדריכלי">
-        <svg class="dwg" viewBox="0 0 460 300" role="img" aria-label="חתך של בניין מגורים עם מפלסים, מידות ומסגרת מגרש">
-          <defs>
-            <pattern id="hx" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--line-strong)" stroke-width="1"/></pattern>
-            <marker id="da" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8" fill="none" stroke="var(--dim)" stroke-width="1"/></marker>
-          </defs>
-          <!-- ground + foundation -->
-          <line class="g1 th" x1="30" y1="240" x2="430" y2="240"/>
-          <rect class="fill" x="120" y="240" width="220" height="26" fill="url(#hx)"/>
-          <path class="g1 st" d="M120 240 L120 266 L340 266 L340 240"/>
-          <!-- structure -->
-          <path class="g1 st" d="M120 240 L120 60 L340 60 L340 240"/>
-          <!-- floor slabs -->
-          <line class="g2 st" x1="120" y1="204" x2="340" y2="204"/>
-          <line class="g2 st" x1="120" y1="168" x2="340" y2="168"/>
-          <line class="g2 st" x1="120" y1="132" x2="340" y2="132"/>
-          <line class="g2 st" x1="120" y1="96"  x2="340" y2="96"/>
-          <!-- roof / parapet -->
-          <path class="g2 acc" d="M112 60 L348 60 L348 50 L112 50 Z"/>
-          <!-- windows -->
-          <g class="g3">
-            <rect class="win" x="140" y="212" width="26" height="18"/><rect class="win" x="190" y="212" width="26" height="18"/><rect class="win" x="244" y="212" width="26" height="18"/><rect class="win" x="294" y="212" width="26" height="18"/>
-            <rect class="win" x="140" y="176" width="26" height="18"/><rect class="win" x="190" y="176" width="26" height="18"/><rect class="win" x="244" y="176" width="26" height="18"/><rect class="win" x="294" y="176" width="26" height="18"/>
-            <rect class="win" x="140" y="140" width="26" height="18"/><rect class="win" x="190" y="140" width="26" height="18"/><rect class="win" x="244" y="140" width="26" height="18"/><rect class="win" x="294" y="140" width="26" height="18"/>
-            <rect class="win" x="140" y="104" width="26" height="18"/><rect class="win" x="190" y="104" width="26" height="18"/><rect class="win" x="244" y="104" width="26" height="18"/><rect class="win" x="294" y="104" width="26" height="18"/>
-          </g>
-          <!-- core / stair -->
-          <path class="g3 th" d="M222 240 L238 232 L222 224 L238 216 L222 208 L238 200 L222 192 L238 184 L222 176 L238 168 L222 160 L238 152 L222 144 L238 136 L222 128 L238 120 L222 112 L238 104 L222 96"/>
-          <!-- dimension strings -->
-          <g class="g4">
-            <line class="dim" x1="366" y1="60" x2="366" y2="240" marker-start="url(#da)" marker-end="url(#da)"/>
-            <line class="dim" x1="360" y1="60" x2="372" y2="60"/><line class="dim" x1="360" y1="240" x2="372" y2="240"/>
-            <line class="dim" x1="384" y1="204" x2="384" y2="240" marker-start="url(#da)" marker-end="url(#da)"/>
-            <line class="dim" x1="120" y1="284" x2="340" y2="284" marker-start="url(#da)" marker-end="url(#da)"/>
-            <line class="dim" x1="120" y1="278" x2="120" y2="290"/><line class="dim" x1="340" y1="278" x2="340" y2="290"/>
-          </g>
-          <g class="anno">
-            <text class="r" x="392" y="154" transform="rotate(90 392 154)" text-anchor="middle">גובה כולל +18.00</text>
-            <text class="r" x="404" y="226" transform="rotate(90 404 226)" text-anchor="middle">3.00</text>
-            <text class="r" x="230" y="297" text-anchor="middle">רוחב חזית 22.00</text>
-            <text x="40" y="236">מפלס ±0.00</text>
-            <text x="40" y="262">יסודות</text>
-            <text x="352" y="46">גג / מעקה</text>
-            <text x="126" y="76" fill="var(--live)">קומה טיפוסית</text>
-            <text x="30" y="26">חתך A–A · קנה מידה 1:100</text>
-            <text x="332" y="26" text-anchor="end">גוש 6941 · חלקה 84</text>
-          </g>
-        </svg>
-        <div class="tb">
-          <div class="k">גיליון</div><div>DiraFinder · V2</div>
-          <div class="k">עודכן</div><div class="mono">2026·12·13</div>
-          <div class="k">כיסוי</div><div id="tbCoverage">— ערים · — שכונות</div>
-          <div class="k">סטטוס</div><div><span class="pulse" aria-hidden="true"></span> חיפוש + מרכז משכנתא חיים בדף</div>
-        </div>
+      <aside class="qcalc" aria-label="בדיקה מהירה: כמה אפשר לקנות">
+        <div class="qc-head"><span class="qc-ico" aria-hidden="true">₪</span><div><b>כמה דירה אני יכול לקנות?</b><span>בדיקה של 10 שניות</span></div></div>
+        <label class="qc-f"><span>הון עצמי</span><input id="qcEq" type="text" inputmode="numeric" value="₪600,000"></label>
+        <label class="qc-f"><span>הכנסה נטו של משק הבית (לחודש)</span><input id="qcInc" type="text" inputmode="numeric" value="₪22,000"></label>
+        <div class="qc-seg" id="qcPurpose" role="group" aria-label="סוג הרכישה"><button type="button" data-v="residence" aria-pressed="true">דירה ראשונה</button><button type="button" data-v="upgrade" aria-pressed="false">משפר דיור</button><button type="button" data-v="investment" aria-pressed="false">להשקעה</button></div>
+        <div class="qc-out" aria-live="polite"><span>אפשר לכוון לדירה עד</span><b id="qcMax">—</b><small id="qcSub">—</small></div>
+        <a href="#calc" class="btn block" id="qcMore">לחישוב המלא ולהשוואת בנקים ←</a>
       </aside>
     </div>
-    <div class="wrap"><div class="m-market hero-market" data-market aria-label="נתוני שוק עדכניים"></div><p class="hero-asof">נתוני בנק ישראל · עודכן <span data-asof>—</span></p></div>
+  </section>
+
+  <section class="how" id="how" aria-label="איך זה עובד">
+    <div class="wrap">
+      <div class="how-grid">
+        <div class="how-i"><span class="how-n">1</span><h3>בודקים תקציב</h3><p>כמה אפשר לקנות, כולל מס רכישה ועלויות נלוות, לפי מגבלות בנק ישראל.</p><a href="#calc">למחשבון ←</a></div>
+        <div class="how-i"><span class="how-n">2</span><h3>מוצאים דירה</h3><p>לפי עיר ושכונה, עם מחיר ממוצע למ״ר ומגמה, כולל נכסי כונס והוצל״פ.</p><a href="#search">לחיפוש ←</a></div>
+        <div class="how-i"><span class="how-n">3</span><h3>משווים משכנתאות</h3><p>על אותו סל אחיד בכל בנק, בשקלים לכל התקופה, לא רק לפי החזר ראשון.</p><a href="#calc" data-goto="pane-banks">להשוואה ←</a></div>
+        <div class="how-i"><span class="how-n">4</span><h3>קונים נכון</h3><p>מדריך מלא שלב אחר שלב, עם קישורים לשירותים הרשמיים של המדינה.</p><a href="#guide">למדריך ←</a></div>
+      </div>
+    </div>
   </section>
 
   <section id="search">
     <div class="wrap">
       <div class="titleblock reveal">
-        <div class="l"><span class="sheet">SHEET A-02</span><h2>חיפוש נכסים לפי אזור</h2></div>
+        <div class="l"><span class="sheet">חיפוש דירות</span><h2>מצאו דירה, עד רמת השכונה</h2></div>
         <div class="r">קנה מידה 1:1<br>מכירה · שכירות · כונס<br>2026·08·27</div>
       </div>
       <p class="lead reveal">בחר עיר ואז שכונה — התוצאות והמחיר למ״ר מתייחסים <b>לאזור הספציפי</b>, לא לממוצע העיר. לחיצה על נכס פותחת את כל המידע עליו כאן במערכת.</p>
@@ -539,7 +500,7 @@
           <b>קנייה מכונס נכסים / הוצאה לפועל:</b> הנכס נמכר לרוב מתחת למחיר השוק אך <b>as-is</b> — ללא אחריות מוכר, לעיתים עם דייר מוגן או חוב, ובכפוף לאישור בית משפט / ראש ההוצל״פ. נדרשים ערבות / מקדמה, בדיקת נסח וזכויות, ותוספת שכ״ט כונס (~2% + מע״מ).
         </div>
 
-        <div class="preview-tag"><b>מצב תצוגה מקדימה</b> — כרטיסים מדאטה נגזרת ממחירי שכונות אמיתיים. חיפוש חי על המאגר מתחיל כשה־workflow ב־n8n רץ עם feed מורשה. כפתורי המקור (מדלן · יד2 · nadlan · הוצל״פ · Idealista) עובדים כעת.</div>
+        <div class="preview-tag"><b>שימו לב:</b> הכרטיסים כאן הם דוגמאות שמבוססות על המחיר הממוצע האמיתי בכל שכונה. למודעות אמיתיות באזור שבחרתם, לחצו על כפתורי המקור (מדלן, יד2, nadlan).</div>
 
         <div class="results">
           <div class="rhead">
@@ -564,7 +525,7 @@
   <section id="areas">
     <div class="wrap">
       <div class="titleblock reveal">
-        <div class="l"><span class="sheet">SHEET A-03</span><h2>אזורים נבחרים</h2></div>
+        <div class="l"><span class="sheet">שכונות מובילות</span><h2>שכונות שכדאי להכיר</h2></div>
         <div class="r">מחיר למ״ר · מגמה 12ח<br>מקור: הלמ״ס / nadlan<br>אינדיקטיבי</div>
       </div>
       <p class="lead reveal">כל שכונה במאגר עם מחיר למ״ר, מגמת שנה ואופי. לחיצה על אזור מזניקה את החיפוש עם הסינון הזה כבר מוגדר.</p>
@@ -575,7 +536,7 @@
   <section id="kns">
     <div class="wrap">
       <div class="titleblock reveal">
-        <div class="l"><span class="sheet">SHEET A-04</span><h2>נכסים בכינוס והוצאה לפועל</h2></div>
+        <div class="l"><span class="sheet">הזדמנויות</span><h2>נכסים בכינוס והוצאה לפועל</h2></div>
         <div class="r">רשות האכיפה והגבייה<br>כונסי נכסים · בנקים<br>מתחת למחיר שוק</div>
       </div>
       <p class="lead reveal">ערוץ נפרד לנכסים הנמכרים על ידי כונס נכסים, בהליכי הוצאה לפועל, או ישירות על ידי בנקים. המערכת שואבת גם מהמקורות הרשמיים האלה.</p>
@@ -597,7 +558,7 @@
   <section id="calc" class="m-section">
     <div class="wrap">
       <div class="titleblock reveal">
-        <div class="l"><span class="sheet">SHEET A-05 · מרכז משכנתא</span><h2>משכנתא: חישוב, השוואה ומסלול רכישה</h2></div>
+        <div class="l"><span class="sheet">מרכז המשכנתא</span><h2>משכנתא: חישוב, השוואה ומסלול רכישה</h2></div>
         <div class="r">הוראות בנק ישראל · LTV · יחס החזר<br>סלים אחידים · ריביות ממוצעות<br>עודכן: <span data-asof>—</span></div>
       </div>
       <p class="lead reveal">חישוב לפי מגבלות בנק ישראל ולפי הריביות הממוצעות שהוא מפרסם: כמה אפשר לקנות, כמה עולה כל תמהיל לאורך כל התקופה, איזו הצעת בנק זולה באמת, ומה סדר הפעולות הנכון בקנייה.</p>
@@ -759,45 +720,117 @@
     </div>
   </section>
 
-  <section id="layers">
+  <section id="guide" class="guide">
     <div class="wrap">
-      <div class="titleblock reveal">
-        <div class="l"><span class="sheet">SHEET A-06</span><h2>שמונה שכבות ניתוח על כל נכס</h2></div>
-        <div class="r">סוכן Claude לכל שכבה<br>פלט מובנה + autoFix<br>נשמר במסד</div>
+      <div class="sec-head reveal">
+        <span class="eyebrow">המדריך המלא</span>
+        <h2>איך קונים דירה בישראל, צעד אחר צעד</h2>
+        <p>מה בודקים, מה חותמים, מה משלמים ומתי. לכל סוג רכישה המסלול שלו, עם קישורים לשירותים הרשמיים.</p>
       </div>
-      <div class="layers reveal">
-        <div class="layer"><span class="tag">PRICE</span><h3>מחיר מול השוק</h3><p>הערכת שווי מול עסקאות אמת, ₪ למ״ר, ופער מהמחיר המבוקש.</p></div>
-        <div class="layer"><span class="tag">SIZE</span><h3>גודל, שטח וקרקע</h3><p>שטח בנוי מול מגרש, חדרים, קומה — והיכן שווי הקרקע דומיננטי.</p></div>
-        <div class="layer"><span class="tag">FURNISH</span><h3>ריהוט</h3><p>מרוהט / חלקי / ריק, והשפעתו על השווי ועל ההשכרה.</p></div>
-        <div class="layer"><span class="tag">USE</span><h3>מגורים או השקעה</h3><p>ניקוד לכל שימוש לפי תשואה, נזילות, גודל וקרבה לתעסוקה.</p></div>
-        <div class="layer"><span class="tag">ZONING</span><h3>מתאר ותב״ע</h3><p>תוכנית תקפה, ייעוד, זכויות בנייה, ותוכניות בהפקדה בסביבה.</p></div>
-        <div class="layer"><span class="tag">FUTURE</span><h3>בנייה עתידית</h3><p>מגרשי רמ״י, שכונות חדשות ותשתיות תחבורה ברדיוס.</p></div>
-        <div class="layer"><span class="tag">RENEWAL</span><h3>תמ״א 38 / פינוי־בינוי</h3><p>זכאות הבניין, מסלול, הסתברות ואופק מול הסיכונים.</p></div>
-        <div class="layer"><span class="tag">MORTGAGE</span><h3>זכאות, תמהיל והצעות</h3><p>מחיר מקסימלי כולל מס רכישה, השוואת סלים אחידים והצעות בנקים, ולוח סילוקין.</p></div>
+
+      <div class="g-tabs reveal" role="tablist" aria-label="סוג הרכישה" id="gTabs">
+        <button role="tab" aria-selected="true" data-g="g-second"><span class="gi" aria-hidden="true">🏠</span>דירה יד שנייה</button>
+        <button role="tab" aria-selected="false" data-g="g-new"><span class="gi" aria-hidden="true">🏗️</span>דירה חדשה מקבלן</button>
+        <button role="tab" aria-selected="false" data-g="g-gov"><span class="gi" aria-hidden="true">🎟️</span>דירה בהנחה</button>
+        <button role="tab" aria-selected="false" data-g="g-kns"><span class="gi" aria-hidden="true">⚖️</span>כונס / הוצל״פ</button>
+      </div>
+
+      <div class="g-pane" id="g-second" role="tabpanel">
+        <ol class="steps">
+          <li><div class="st-h"><b>תקציב ואישור עקרוני</b><em>לפני שמחפשים</em></div><p>מחשבים כמה אפשר לקנות כולל מס רכישה ועלויות, ומבקשים אישור עקרוני מ־3–4 בנקים. כך יודעים מראש את גובה המשכנתא, ויש לכם כוח מיקוח מול המוכר.</p></li>
+          <li><div class="st-h"><b>בדיקת מחיר מול עסקאות אמת</b><em>לפני הצעה</em></div><p>בודקים ב<a href="https://www.nadlan.gov.il/" target="_blank" rel="noopener">אתר נדל״ן הממשלתי</a> בכמה נמכרו דירות דומות בבניין וברחוב. מחיר מבוקש הוא לא מחיר עסקה.</p></li>
+          <li><div class="st-h"><b>בדיקה משפטית ותכנונית</b><em>עו״ד מטעמכם</em></div><p>מזמינים <a href="https://www.gov.il/he/service/land_registration_extract" target="_blank" rel="noopener">נסח טאבו</a> ובודקים מי הבעלים, משכנתאות, עיקולים והערות אזהרה. בתיק הבניין בעירייה בודקים היתרים וחריגות בנייה, וב<a href="https://www.govmap.gov.il/" target="_blank" rel="noopener">GovMap</a> וב<a href="https://mavat.iplan.gov.il/" target="_blank" rel="noopener">מנהל התכנון</a> את התכניות באזור. דירה שאינה רשומה בטאבו נבדקת ב<a href="https://www.gov.il/he/service/rights-approval-request" target="_blank" rel="noopener">אישור זכויות</a>.</p></li>
+          <li><div class="st-h"><b>בדק בית ושמאות</b><em>מומלץ מאוד</em></div><p>מהנדס בודק רטיבות, סדקים וחשמל, וזה חשוב במיוחד בבניין ישן. השמאי של הבנק קובע את השווי, והבנק מממן לפי הנמוך מבין המחיר לשמאות.</p></li>
+          <li><div class="st-h"><b>חוזה ותשלום ראשון</b><em>רק אחרי אישור עקרוני</em></div><p>לוח התשלומים בחוזה צריך להתאים למועד שבו הבנק משחרר כספים. התשלום הראשון ניתן כנגד רישום <b>הערת אזהרה</b> לטובתכם, ותשלום אחרון נשאר לרוב בנאמנות עד המסירה וקבלת אישורי המסים.</p></li>
+          <li><div class="st-h"><b>מס רכישה</b><em>דיווח 30 יום · תשלום 60 יום</em></div><p>עו״ד מדווח לרשות המסים. את גובה המס אפשר לבדוק ב<a href="https://www.gov.il/he/service/real_eatate_taxsimulator" target="_blank" rel="noopener">סימולטור הרשמי</a>. מס שבח משלם בדרך כלל המוכר.</p></li>
+          <li><div class="st-h"><b>מסירה ורישום</b><em>סוף התהליך</em></div><p>בודקים את הדירה לפני המסירה, מעבירים חשבונות (חשמל, מים, ארנונה) ומקבלים מפתחות. אחרי שמתקבלים אישורי מסים ואישור עירייה, עו״ד רושם את הבעלות בטאבו.</p></li>
+        </ol>
+      </div>
+
+      <div class="g-pane" id="g-new" role="tabpanel" hidden>
+        <ol class="steps">
+          <li><div class="st-h"><b>בדיקת הקבלן והפרויקט</b><em>לפני כל הרשמה</em></div><p>בודקים ניסיון ופרויקטים קודמים (מבקרים בבניין שהקבלן כבר מסר), היתר בנייה, ואם יש לפרויקט <b>ליווי בנקאי</b>. פרויקט עם בנק מלווה מוגן הרבה יותר.</p></li>
+          <li><div class="st-h"><b>ביטחונות לכל שקל</b><em>חוק המכר</em></div><p>על כל תשלום לקבלן מקבלים <b>ערבות חוק מכר</b> או פוליסת ביטוח, ומשלמים רק דרך <b>פנקס השוברים</b> של הבנק המלווה, לעולם לא בהעברה ישירה לקבלן.</p></li>
+          <li><div class="st-h"><b>מפרט, מחיר והצמדה</b><em>מו״מ</em></div><p>המפרט הטכני הוא חלק מהחוזה, ולכן בודקים אותו לפרטים (חומרים, מטבח, חניה, מחסן). התשלומים צמודים בדרך כלל למדד תשומות הבנייה, וכדאי להתמקח על היקף ההצמדה ועל לוח התשלומים.</p></li>
+          <li><div class="st-h"><b>מועד מסירה ופיצוי</b><em>כתוב בחוזה</em></div><p>החוק קובע פיצוי מוגדר על איחור במסירה. מוודאים שמועד המסירה מופיע בחוזה במפורש ולא כ״הערכה״.</p></li>
+          <li><div class="st-h"><b>משכנתא לדירה בבנייה</b><em>שחרור בשלבים</em></div><p>הבנק משחרר כספים לפי התקדמות הבנייה. מתכננים את ההון העצמי בהתאם, כי לרוב משלמים אותו ראשון.</p></li>
+          <li><div class="st-h"><b>מסירה ובדק</b><em>טופס 4</em></div><p>מקבלים מפתח רק אחרי טופס 4 (אישור אכלוס). עושים פרוטוקול מסירה עם מהנדס בדק בית, ולקבלן יש אחריות לתקן ליקויים לאורך תקופת הבדק והאחריות.</p></li>
+        </ol>
+      </div>
+
+      <div class="g-pane" id="g-gov" role="tabpanel" hidden>
+        <ol class="steps">
+          <li><div class="st-h"><b>בודקים זכאות</b><em>חסרי דירה</em></div><p>התכנית מיועדת למי שאין בבעלותו דירה: זוגות, הורים לילד מתחת לגיל 21, ויחידים מגיל 35, ועוד קבוצות זכאות. מגישים <a href="https://www.gov.il/he/service/request_for_eligibility_confirmation" target="_blank" rel="noopener">בקשה לאישור זכאות</a>.</p></li>
+          <li><div class="st-h"><b>נרשמים להגרלה</b><em>לפי מועדי ההרשמה</em></div><p>ההרשמה נעשית ב<a href="https://www.gov.il/he/service/register_for_discounted_housing_lottery" target="_blank" rel="noopener">אתר ההגרלות של משרד השיכון</a>. רק מי שמחזיק אישור זכאות בתוקף ביום ההרשמה יכול להירשם.</p></li>
+          <li><div class="st-h"><b>זכיתם? בוחרים דירה ומממנים</b><em>הון עצמי מוקדם</em></div><p>מקבלים מועד לבחירת דירה ולחתימה מול הקבלן. גם כאן ההגנות של חוק המכר חלות, והמשכנתא נלקחת כרגיל. כדאי לבדוק זכאות להלוואה של משרד השיכון.</p></li>
+          <li><div class="st-h"><b>מגבלת מכירה</b><em>חשוב לדעת</em></div><p>אסור למכור את הדירה 5 שנים מקבלת טופס 4, או 7 שנים ממועד ההגרלה, המוקדם מביניהם.</p></li>
+        </ol>
+      </div>
+
+      <div class="g-pane" id="g-kns" role="tabpanel" hidden>
+        <ol class="steps">
+          <li><div class="st-h"><b>מאתרים נכס</b><em>מודעות כונס ובנקים</em></div><p>נכסים נמכרים בידי כונסי נכסים שמונו בבית משפט, בהוצאה לפועל, או ישירות על ידי בנקים. המחיר לרוב נמוך מהשוק, אבל הנכס נמכר <b>as-is</b>.</p></li>
+          <li><div class="st-h"><b>בדיקות מוגברות</b><em>אין חובת גילוי</em></div><p>נסח טאבו ושעבודים, בדיקה אם יש דייר מוגן או מחזיק בנכס, חובות על הנכס, ומצב פיזי (לעתים אי אפשר להיכנס לנכס לפני ההצעה).</p></li>
+          <li><div class="st-h"><b>הגשת הצעה</b><em>עם ערבות</em></div><p>מגישים הצעה בכתב בצירוף ערבות בנקאית או המחאה, לפי תנאי המכר. לעתים מתקיימת התמחרות בין המציעים.</p></li>
+          <li><div class="st-h"><b>אישור בית משפט ותשלום</b><em>לוחות זמנים קצרים</em></div><p>המכירה כפופה לאישור בית המשפט או ראש ההוצאה לפועל. אחרי האישור לוחות הזמנים לתשלום קצרים, ולכן מגיעים עם אישור עקרוני למשכנתא מראש. לזה מתווסף שכר טרחת הכונס.</p></li>
+        </ol>
+      </div>
+
+      <div class="g-extra">
+        <div class="g-card reveal">
+          <h3>📄 מסמכים לבנק</h3>
+          <ul class="ticks">
+            <li>תעודות זהות וספח</li>
+            <li>3 תלושי שכר אחרונים (עצמאים: שומות של שנתיים ואישור רו״ח)</li>
+            <li>דפי עו״ש של 3 חודשים</li>
+            <li>אישור על ההון העצמי (חסכונות, קופות, מתנה מהורים)</li>
+            <li>טיוטת חוזה או חוזה חתום ונסח טאבו</li>
+            <li>דו״ח שמאי מטעם הבנק</li>
+          </ul>
+        </div>
+        <div class="g-card reveal">
+          <h3>💸 העלויות שאנשים שוכחים</h3>
+          <ul class="ticks">
+            <li>מס רכישה: 0% עד ₪1,978,745 בדירה יחידה, ואז במדרגות</li>
+            <li>עו״ד: כ־0.5%–1% + מע״מ</li>
+            <li>תיווך: עד 2% + מע״מ (אפשר להתמקח)</li>
+            <li>שמאי, בדק בית ופתיחת תיק: כמה אלפי שקלים</li>
+            <li>ביטוח חיים ומבנה למשכנתא, כל חודש</li>
+            <li>שיפוץ, הובלה וריהוט</li>
+          </ul>
+        </div>
+        <div class="g-card reveal">
+          <h3>🔗 שירותים רשמיים</h3>
+          <ul class="links">
+            <li><a href="https://www.gov.il/he/service/land_registration_extract" target="_blank" rel="noopener">הזמנת נסח טאבו ↗</a></li>
+            <li><a href="https://www.gov.il/he/service/real_eatate_taxsimulator" target="_blank" rel="noopener">סימולטור מס רכישה ↗</a></li>
+            <li><a href="https://www.nadlan.gov.il/" target="_blank" rel="noopener">מחירי עסקאות אמת ↗</a></li>
+            <li><a href="https://www.govmap.gov.il/" target="_blank" rel="noopener">GovMap: מפות ותכניות ↗</a></li>
+            <li><a href="https://www.gov.il/he/service/register_for_discounted_housing_lottery" target="_blank" rel="noopener">הרשמה לדירה בהנחה ↗</a></li>
+            <li><a href="https://boi.org.il/information/bank-paymnts/financial-education/competition-in-mortgages/" target="_blank" rel="noopener">בנק ישראל: הסלים האחידים ↗</a></li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="pipeline">
-    <div class="wrap">
-      <div class="titleblock reveal">
-        <div class="l"><span class="sheet">SHEET A-07</span><h2>מהמקור ועד הכרטיס באתר</h2></div>
-        <div class="r">n8n · workflow יחיד<br>Ingest → Claude → Score<br>Postgres → API</div>
+  <section id="faq" class="faq">
+    <div class="wrap faq-grid">
+      <div class="sec-head reveal">
+        <span class="eyebrow">שאלות נפוצות</span>
+        <h2>שאלות שכולם שואלים לפני שקונים</h2>
+        <p>לא מצאתם תשובה? המחשבון מכסה את רוב החישובים, והמדריך את סדר הפעולות.</p>
+        <a href="#calc" class="btn">לבדיקה אישית ←</a>
       </div>
-      <div class="pipe-scroll reveal">
-        <svg class="pipe" viewBox="0 0 760 200" role="img" aria-label="תרשים זרימה: מקורות, נרמול, ניתוח Claude, ניקוד, מסד ואתר">
-          <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--blueprint)"></path></marker></defs>
-          <g><rect class="box" x="620" y="60" width="120" height="70"></rect><text class="lab" x="680" y="52" text-anchor="middle">01</text><text class="ttl" x="680" y="90" text-anchor="middle">מקורות</text><text class="lab" x="680" y="110" text-anchor="middle">יד2 · nadlan · הוצל״פ</text></g>
-          <line class="arrow" x1="618" y1="95" x2="512" y2="95"></line>
-          <g><rect class="box" x="480" y="60" width="120" height="70"></rect><text class="lab" x="540" y="52" text-anchor="middle">02</text><text class="ttl" x="540" y="90" text-anchor="middle">נרמול</text><text class="lab" x="540" y="110" text-anchor="middle">סכימה אחידה + ₪</text></g>
-          <line class="arrow" x1="478" y1="95" x2="372" y2="95"></line>
-          <g><rect class="box" x="340" y="60" width="120" height="70" stroke="var(--live)"></rect><text class="lab accent" x="400" y="52" text-anchor="middle">03</text><text class="ttl" x="400" y="88" text-anchor="middle">ניתוח Claude</text><text class="lab" x="400" y="108" text-anchor="middle">פלט מובנה + autoFix</text></g>
-          <line class="arrow" x1="338" y1="95" x2="232" y2="95"></line>
-          <g><rect class="box" x="200" y="60" width="120" height="70"></rect><text class="lab" x="260" y="52" text-anchor="middle">04</text><text class="ttl" x="260" y="90" text-anchor="middle">ניקוד</text><text class="lab" x="260" y="110" text-anchor="middle">0–100 משוקלל</text></g>
-          <line class="arrow" x1="198" y1="95" x2="92" y2="95"></line>
-          <g><rect class="box" x="20" y="60" width="120" height="70"></rect><text class="lab" x="80" y="52" text-anchor="middle">05</text><text class="ttl" x="80" y="90" text-anchor="middle">מסד + אתר</text><text class="lab" x="80" y="110" text-anchor="middle">Postgres → API</text></g>
-          <text class="lab" x="400" y="165" text-anchor="middle">ענף שגיאות נפרד · כל שכבה נכשלת בנפרד ומדווחת פערי מידע</text>
-        </svg>
+      <div class="faq-list reveal">
+        <details><summary>כמה הון עצמי צריך כדי לקנות דירה?</summary><p>בדירה ראשונה הבנק יכול לממן עד 75% ממחיר הדירה, כלומר לפחות 25% מהון עצמי. משפרי דיור צריכים לפחות 30%, ודירה להשקעה לפחות 50%. בנוסף ההון העצמי צריך לכסות מס רכישה ועלויות של עו״ד, תיווך ושמאי. לכן בפועל צריך יותר מ־25%.</p></details>
+        <details><summary>מה זה אישור עקרוני, והאם הוא מחייב?</summary><p>זו הצעה ראשונית של הבנק: כמה הוא מוכן להלוות ובאיזו ריבית. היא לא מחייבת אתכם, והריבית בה מובטחת לתקופה מוגבלת שכתובה במסמך. כדאי להוציא אישור מכמה בנקים ולהשוות.</p></details>
+        <details><summary>מה ההבדל בין מסלול צמוד ללא צמוד?</summary><p>במסלול צמוד, יתרת ההלוואה עולה עם מדד המחירים לצרכן, כך שגם ההחזר עולה עם האינפלציה. הריבית בו נמוכה יותר בדרך כלל. במסלול לא צמוד הקרן לא מתעדכנת לפי המדד, אבל הריבית גבוהה יותר.</p></details>
+        <details><summary>מה זה מסלול פריים, ולמה הוא פופולרי?</summary><p>פריים הוא ריבית בנק ישראל ועוד 1.5%. ההחזר משתנה כשבנק ישראל משנה את הריבית. היתרון: אפשר לפרוע אותו מוקדם כמעט בלי עמלות. לפי הכללים, עד שני שלישים מהמשכנתא יכולים להיות בריבית משתנה, ולפחות שליש חייב להיות בריבית קבועה.</p></details>
+        <details><summary>האם כדאי לקחת יועץ משכנתאות?</summary><p>יועץ טוב יכול לחסוך הרבה, בעיקר בהלוואה גדולה או בפרופיל מורכב (עצמאים, הכנסה משתנה, דירה מקבלן). אם תוציאו אישורים עקרוניים מכמה בנקים ותשוו על סל אחיד, כמו במחשבון שלנו, תגיעו לחלק גדול מהחיסכון גם בלעדיו.</p></details>
+        <details><summary>אני משפר דיור. מתי צריך למכור את הדירה הקודמת?</summary><p>כדי לשלם מס רכישה לפי מדרגות דירה יחידה, צריך למכור את הדירה הקודמת בתוך 24 חודשים מרכישת החדשה. אם לא מוכרים בזמן, יש לשלם את המס לפי מדרגות דירה נוספת. בדקו את פרטי ההקלה מול עו״ד או מול הסימולטור הרשמי.</p></details>
+        <details><summary>אפשר לפרוע את המשכנתא מוקדם?</summary><p>כן. בפריים כמעט אין עמלה. במסלולים קבועים עלולה לחול עמלת היוון אם הריבית בשוק ירדה מאז שלקחתם את ההלוואה. משתנה כל 5 שנים זול לפירעון בנקודות היציאה. אחת לשנה כדאי לבדוק אם משתלם למחזר.</p></details>
+        <details><summary>האם הדירות שמופיעות בחיפוש הן מודעות אמיתיות?</summary><p>עדיין לא. הכרטיסים בחיפוש הם דוגמאות שנגזרות ממחירים ממוצעים אמיתיים בכל שכונה, כדי להמחיש מחירים ואת הכלים. מודעות אמיתיות יוצגו אחרי חיבור למקור נתונים מורשה. כפתורי המקור (מדלן, יד2, nadlan) מובילים כבר עכשיו לחיפוש אמיתי באזור שבחרתם.</p></details>
       </div>
     </div>
   </section>
@@ -805,7 +838,7 @@
   <section id="sources">
     <div class="wrap">
       <div class="titleblock reveal">
-        <div class="l"><span class="sheet">SHEET A-08</span><h2>מקורות נתונים מורשים</h2></div>
+        <div class="l"><span class="sheet">שקיפות</span><h2>מאיפה הנתונים מגיעים</h2></div>
         <div class="r">ממשלתי + פתוח כברירת מחדל<br>סגור → feed שותפים<br>לא scraping ישיר</div>
       </div>
       <div class="src-grid reveal">
@@ -826,10 +859,19 @@
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <p class="disc">DiraFinder הוא כלי מידע. אינו ייעוץ פיננסי, משפטי, מס או שמאות, ואינו תחליף לבדיקה מול הבנק, עורך דין ושמאי מקרקעין. הערכות השווי, הזכאות, מחירי השכונות ותנאי הכינוס אינדיקטיביות ומבוססות על נתונים ציבוריים ועל הנחות שניתן לשנות.</p>
-    <p class="next">כלים:<br><a href="#calc"><b>מרכז משכנתא</b></a> · <a href="#search">חיפוש לפי שכונה</a> · <a href="#kns">כונס נכסים</a></p>
+<footer class="foot2">
+  <div class="wrap foot2-grid">
+    <div>
+      <a class="brand" href="#top"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8"/><path d="M8 24V14l8-6 8 6v10h-5v-6h-6v6z"/></svg></span><span class="wm" dir="ltr">Dira<b>Finder</b></span></a>
+      <p>כלים חינמיים לקניית דירה בישראל: חיפוש לפי שכונה, מחשבון משכנתא לפי בנק ישראל, השוואת הצעות בנקים ומדריך רכישה מלא.</p>
+    </div>
+    <nav aria-label="קישורי תחתית"><h4>כלים</h4><a href="#search">חיפוש דירות</a><a href="#calc">מחשבון משכנתא</a><a href="#calc" data-goto="pane-banks">השוואת הצעות בנקים</a><a href="#kns">כונס נכסים</a></nav>
+    <nav aria-label="מדריכים"><h4>מדריכים</h4><a href="#guide">איך קונים דירה</a><a href="#calc" data-goto="pane-road">מסלול הרכישה</a><a href="#faq">שאלות נפוצות</a><a href="#sources">מקורות המידע</a></nav>
+    <nav aria-label="שירותים רשמיים"><h4>שירותים רשמיים</h4><a href="https://www.gov.il/he/service/land_registration_extract" target="_blank" rel="noopener">נסח טאבו ↗</a><a href="https://www.gov.il/he/service/real_eatate_taxsimulator" target="_blank" rel="noopener">סימולטור מס רכישה ↗</a><a href="https://www.nadlan.gov.il/" target="_blank" rel="noopener">עסקאות נדל״ן ↗</a></nav>
+  </div>
+  <div class="wrap foot2-bottom">
+    <p class="disc">DiraFinder הוא כלי מידע. הוא אינו ייעוץ פיננסי, משפטי, מס או שמאות, ואינו תחליף לבדיקה מול הבנק, עורך דין ושמאי מקרקעין. הערכות השווי, הזכאות ומחירי השכונות הן אינדיקציה בלבד, והן מבוססות על נתונים ציבוריים. הנכסים בחיפוש הם דוגמאות להמחשה.</p>
+    <p class="photo-credit" id="photoCredit"></p>
   </div>
 </footer>
 
@@ -1019,7 +1061,7 @@
   });
 
   var cityCount = Object.keys(AREAS).length, hoodCount = Object.keys(HOOD_META).length;
-  id("tbCoverage").textContent = cityCount + " ערים · " + hoodCount + " שכונות";
+  if (id("tbCoverage")) id("tbCoverage").textContent = cityCount + " ערים · " + hoodCount + " שכונות";
 
   function marketRef(d) { if (d.country !== "IL") return 0; return d.deal === "rent" ? d.refR : d.refS; }
   function ppmOf(d) { return d.sqm ? d.price / d.sqm : (d.plot ? d.price / d.plot : d.price); }
@@ -1247,6 +1289,7 @@
   }
 
   /* ---- areas grid ---- */
+  var CITY_IMG = { "תל אביב יפו": "telaviv", "רמת גן": "ramatgan", "גבעתיים": "givatayim", "פתח תקווה": "petahtikva", "ירושלים": "jerusalem", "חיפה": "haifa", "רעננה": "raanana", "מודיעין מכבים רעות": "modiin", "ראשון לציון": "rishon", "אשקלון": "ashkelon", "קרית גת": "kiryatgat", "באר שבע": "beersheva", "נתניה": "netanya", "הרצליה": "herzliya" };
   var FEATURED = [
     ["תל אביב יפו","פלורנטין"],["תל אביב יפו","הצפון הישן"],["רמת גן","הבורסה"],["גבעתיים","בורוכוב"],
     ["פתח תקווה","אם המושבות"],["ירושלים","בקעה"],["ירושלים","רחביה"],["חיפה","דניה"],
@@ -1255,11 +1298,13 @@
   ];
   id("agrid").innerHTML = FEATURED.map(function (f) {
     var m = HOOD_META[f[0] + "|" + f[1]]; if (!m) return "";
+    var slug = CITY_IMG[f[0]];
     return '<button class="acard" type="button" data-city="' + f[0] + '" data-hood="' + f[1] + '">' +
-      '<div class="a-city">' + f[0] + "</div><div class=\"a-name\">" + f[1] + "</div>" +
+      (slug ? '<div class="a-img"><img loading="lazy" src="assets/img/cities/' + slug + '.jpg" alt="' + f[0] + '" onerror="this.parentNode.classList.add(\'noimg\');this.remove()"></div>' : '<div class="a-img noimg"></div>') +
+      '<div class="a-body"><div class="a-city">' + f[0] + "</div><div class=\"a-name\">" + f[1] + "</div>" +
       '<div class="a-ppm">₪' + fmt(m.ppmS) + " למ״ר</div>" +
       '<div class="a-trend">+' + m.trend + "% ב־12 חודשים</div>" +
-      '<div class="a-tags">' + hoodTags(m.ppmK, m.trend).map(function (t) { return "<span>" + t + "</span>"; }).join("") + "</div></button>";
+      '<div class="a-tags">' + hoodTags(m.ppmK, m.trend).map(function (t) { return "<span>" + t + "</span>"; }).join("") + "</div></div></button>";
   }).join("");
   id("agrid").querySelectorAll(".acard").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -1336,5 +1381,6 @@
 })();
 </script>
 <script src="assets/mortgage.js" defer></script>
+<script src="assets/home.js" defer></script>
 </body>
 </html>

@@ -596,7 +596,24 @@
       var t = document.querySelector('#mTabs [data-p="pane-elig"]'); if (t) t.click();
     },
     blendedRate: function () { var mix = norm(presetMix("s2")), w = 0; KEYS.forEach(function (k) { w += (mix[k] || 0) * DATA.tracks[k].rate; }); return w / 100; },
-    data: DATA, simulate: simulate, purchaseTax: purchaseTax
+    data: DATA, simulate: simulate, purchaseTax: purchaseTax,
+    // Quick estimate for the hero widget: 40% payment-to-income, 30 years, uniform basket 2.
+    quickMax: function (equity, net, purpose) {
+      var ltv = LTV[purpose] || 0.75, per1 = simulate(1e6, norm(presetMix("s2")), baseRates(), 30, { cpi: S.cpi, shock: 0 }).first / 1e6;
+      var byPti = per1 > 0 ? Math.max(0, net * 0.4) / per1 : 0, opts = { broker: false, advisor: false };
+      function feasible(p) { var L = Math.max(0, p + purchaseTax(p, purpose) + closingCosts(p, opts).total - equity); return L <= ltv * p + 1 && L <= byPti + 1; }
+      var lo = 0, hi = 40e6; for (var i = 0; i < 60; i++) { var mid = (lo + hi) / 2; if (feasible(mid)) lo = mid; else hi = mid; }
+      var loan = Math.max(0, lo + purchaseTax(lo, purpose) + closingCosts(lo, opts).total - equity);
+      return { price: lo, loan: loan, pay: loan * per1, binding: loan >= ltv * lo - 1000 ? "ltv" : "pti" };
+    },
+    applyProfile: function (o) {
+      Object.keys(o).forEach(function (k) { S[k] = o[k]; var r = $("m_" + k), n = $("m_" + k + "_n"); if (r) r.value = o[k]; if (n) n.value = ils(o[k]); });
+      S.loanOverride = null;
+      document.querySelectorAll("#mPurpose button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === S.purpose)); });
+      document.querySelectorAll("#mPti button").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.v === S.ptiCap)); });
+      if ($("mBroker")) $("mBroker").checked = !!S.broker; if ($("mAdvisor")) $("mAdvisor").checked = !!S.advisor;
+      update();
+    }
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
