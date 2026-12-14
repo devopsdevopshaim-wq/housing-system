@@ -96,3 +96,17 @@ footer .next a:hover b, footer .next a:hover { color: var(--live); }
 .brand .wm { font-family: var(--f-display); font-size: 1.3rem; color: var(--ink); letter-spacing: 0; }
 .brand .wm b { color: var(--live); font-weight: inherit; }
 .hero h1 { font-size: clamp(2.5rem, 1.2rem + 3.9vw, 4.3rem); }
+
+/* V11 · link into the 3D project viewer */
+.nav-3d { white-space: nowrap; }
+.nav-3d b { font-family: var(--f-display); font-size: 1.05rem; font-weight: 700; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hub-3d { grid-column: span 2; background: radial-gradient(120% 140% at 85% 0%, #6a5cf5 0%, #2c3cb8 45%, #121735 100%) !important; border-color: transparent !important; color: #fff; overflow: hidden; position: relative; }
+.hub-3d .hub-main { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto 1fr auto; column-gap: 1.2rem; color: #fff; min-height: 190px; }
+.hub-3d .h3d-art { grid-column: 2; grid-row: 1 / span 4; width: 120px; height: 120px; align-self: center; filter: drop-shadow(0 12px 24px rgba(0,0,0,.35)); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.hub-3d:hover .h3d-art { transform: rotate(-4deg) translateY(-4px); }
+.hub-card.hub-3d .hub-main h3 { color: #fff; font-size: 1.45rem; margin: .2rem 0 .3rem; }
+.hub-card.hub-3d .hub-main h3::after { content: none; }
+.hub-card.hub-3d .hub-main p { color: rgba(255,255,255,.84); }
+.hub-3d .h3d-badge { justify-self: start; font-size: .72rem; font-weight: 700; letter-spacing: .04em; padding: .15rem .6rem; border-radius: 999px; background: rgba(255,255,255,.16); color: #cfe9ff; }
+.hub-3d .h3d-go { font-weight: 600; color: #cfe9ff; margin-top: .6rem; }
+@media (max-width: 720px) { .hub-3d { grid-column: auto; } .hub-3d .h3d-art { width: 78px; height: 78px; } }

@@ -1,0 +1,12 @@
+{
+  "name": "dirafinder",
+  "private": true,
+  "description": "Build tooling for the 3D project viewer (the rest of the site is plain static files).",
+  "scripts": {
+    "build:p3d": "esbuild src/p3d/main.js --bundle --minify --format=esm --target=es2020 --legal-comments=eof --outfile=assets/p3d/p3d.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "three": "0.187.0"
+  }
+}

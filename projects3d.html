@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DiraFinder 3D · פרויקטים בתלת־ממד</title>
+<meta name="description" content="תצוגת פרויקטים חדשים בתלת־ממד: בוחרים קומה ודירה, רואים זמינות, מחיר, תוכנית, ואת הנוף מהדירה בכל שעה ביום.">
+<meta name="theme-color" content="#121735">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="assets/p3d/p3d.css">
+</head>
+<body>
+<div id="p3Load" class="p3-load" role="status"><div class="p3-mark"><span>DiraFinder</span><b>3D</b></div><div class="p3-spin" aria-hidden="true"></div><p>בונים את הפרויקט…</p></div>
+
+<header class="p3-top">
+  <a class="p3-brand" href="landing.html" aria-label="DiraFinder, חזרה לאתר"><span>DiraFinder</span><b>3D</b></a>
+  <nav class="p3-projects" id="p3Projects" aria-label="פרויקטים"></nav>
+  <div class="p3-topact">
+    <a class="p3-ghostlink" href="landing.html">חזרה לאתר</a>
+    <button type="button" class="p3-ico" id="p3Full" aria-label="מסך מלא" title="מסך מלא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </div>
+</header>
+
+<main id="p3Stage" class="p3-stage" aria-label="תצוגת הפרויקט בתלת־ממד"></main>
+<div id="p3Labels" class="p3-labels" aria-hidden="true"></div>
+<div id="p3Tip" class="p3-tip" hidden></div>
+
+<button type="button" id="p3Compass" class="p3-compass" aria-label="סיבוב המבט לצפון" title="צפון למעלה"><span id="p3Needle"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="n" d="M20 5 L25 20 L15 20Z"/><path class="s" d="M20 35 L25 20 L15 20Z"/><text x="20" y="4.5">צ</text></svg></span></button>
+
+<aside class="p3-panel" aria-label="פרטי הפרויקט">
+  <button type="button" class="p3-handle" id="p3Sheet" aria-label="הרחבת הפאנל"><i></i></button>
+  <div class="p3-phead">
+    <p class="p3-demo">פרויקט הדגמה</p>
+    <h1 id="p3Name">—</h1>
+    <p id="p3Tag" class="p3-tag"></p>
+  </div>
+  <div class="p3-tabs" id="p3Tabs" role="tablist"></div>
+  <div class="p3-panes" id="p3Panes"></div>
+</aside>
+
+<div class="p3-stack" id="p3Stack" aria-label="בחירת קומה"></div>
+<article class="p3-card" id="p3Card" hidden aria-live="polite"></article>
+
+<div class="p3-dock" role="toolbar" aria-label="שליטה בתצוגה">
+  <div class="p3-time">
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+    <b id="p3Clock">16:30</b>
+    <input type="range" id="p3Time" min="5" max="20.5" step="0.25" aria-label="שעה ביום">
+    <span id="p3SunTxt" class="p3-suntxt"></span>
+  </div>
+  <div class="p3-seg" id="p3Season" role="group" aria-label="עונה">
+    <button type="button" data-s="winter" aria-pressed="false">חורף</button><button type="button" data-s="spring" aria-pressed="true">אביב</button><button type="button" data-s="summer" aria-pressed="false">קיץ</button>
+  </div>
+  <div class="p3-tools">
+    <button type="button" id="p3Avail" title="צביעת הדירות לפי זמינות"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M4 9h16M4 15h16M12 3v18"/></svg><span>זמינות</span></button>
+    <button type="button" id="p3Pois" title="נקודות עניין בסביבה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>בסביבה</span></button>
+    <button type="button" id="p3Rot" title="סיבוב אוטומטי"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg><span>סיבוב</span></button>
+    <button type="button" id="p3Street" aria-pressed="false" title="מבט מהרחוב"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><path d="M12 8v7M8.5 21l3.5-6 3.5 6M8 11.5h8"/></svg><span>מהרחוב</span></button>
+    <button type="button" id="p3Home" aria-pressed="false" title="חזרה למבט הכללי"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9.5V20h12V9.5"/></svg><span>מבט כללי</span></button>
+  </div>
+</div>
+
+<div class="p3-viewbar" role="status"><span id="p3ViewTxt"></span><button type="button" id="p3ExitView">חזרה לבניין</button></div>
+
+
+<script>window.DF_INBOX = window.DF_INBOX || {};</script>
+<script src="assets/post-config.js"></script>
+<script type="module" src="assets/p3d/p3d.js"></script>
+</body>
+</html>

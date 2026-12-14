@@ -54,3 +54,16 @@ Publishing works without Supabase (which stays optional, see V9):
 - **My listings:** requests to renew, change the price, mark as sold or take down are sent with a management code. Only its SHA-256 hash is stored on the site.
 - **admin.html:** opens listing files, flags anything odd, and on approval commits the photos (`assets/listings/<id>/`) and `assets/data/listings.json` to the repository in one commit through the GitHub API, using a fine-grained token kept only in the admin's browser. It also verifies publisher requests by their code. "Sold" deletes the photos and the phone number.
 - The site reads `assets/data/listings.json` and shows approved, unexpired listings in search.
+
+## V11 — 3D project viewer (projects3d.html)
+
+An interactive display of new-build projects in WebGL (three.js, bundled with esbuild):
+
+- **The building is built from data** (`src/p3d/projects.js`): every floor and every apartment is a separate volume you can click. Setbacks become penthouses, the ground floor becomes garden apartments, and a project can have several buildings around a courtyard.
+- **Availability:** apartments are coloured by status (available, reserved, sold). The **floor column** at the side shows every floor as a strip of its apartments. Clicking a floor gives a floor plan with the apartments marked.
+- **Apartment card:** price, price per m², facing directions, balcony or yard, a schematic plan, and an estimated monthly repayment from the Bank of Israel average rates (`live.json`). It also has an enquiry form that opens WhatsApp to `DF_INBOX`.
+- **View from the apartment:** the camera moves to the balcony at the apartment's real height, and you drag to look around.
+- **Real sun:** a physical sky and shadows from the sun's path at 32°N for any hour and season. At night the windows light up.
+- **Filters** (rooms, budget, floor, sea view) highlight matches in the building. There are also points of interest, a compass, a street-level view, and deep links `#p=<id>&u=<unit>`.
+- Build: `npm install && npm run build:p3d` → `assets/p3d/p3d.js`.
+- The demo projects are invented (buildings, prices, availability). The location, sun and rates are real. Adding a real project means one more entry in `projects.js`.
