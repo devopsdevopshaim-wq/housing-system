@@ -7,6 +7,8 @@
   },
   "devDependencies": {
     "esbuild": "^0.25.0",
-    "three": "0.187.0"
-  }
+    "three": "0.187.0",
+    "pngjs": "^7.0.0"
+  },
+  "type": "module"
 }
