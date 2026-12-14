@@ -38,12 +38,19 @@
   .msg { padding: .6rem .8rem; border-radius: 8px; background: #fff4ec; margin: .6rem 0; font-size: .9rem; }
   .empty { color: var(--faint); }
   code { direction: ltr; unicode-bidi: embed; }
+  input[type=password] { padding: .55rem .7rem; border: 1px solid var(--line); border-radius: 10px; min-width: min(22rem, 100%); }
+  .steps { line-height: 1.9; padding-inline-start: 1.3rem; }
+  .steps a { color: var(--live); font-weight: 600; }
+  .drop { display: grid; gap: .2rem; place-items: center; text-align: center; padding: 1.4rem; border: 2px dashed var(--line); border-radius: 14px; background: var(--surface); cursor: pointer; margin-bottom: 1rem; }
+  .drop.over, .drop:hover { border-color: var(--live); }
+  .drop span { font-size: .85rem; color: var(--soft); }
 </style>
 </head>
 <body>
 <header><h1>DiraFinder · ניהול מודעות</h1><span class="sp" id="who"></span></header>
 <main id="app"><div class="box">טוען…</div></main>
 <script src="assets/post-config.js"></script>
+<script src="assets/admin-static.js"></script>
 <script>
 (function () {
   "use strict";
@@ -52,7 +59,7 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function fmt(n) { return Math.round(n).toLocaleString("he-IL"); }
   function photo(p) { return C.url + "/storage/v1/object/public/listing-photos/" + p; }
-  if (!C.url || !C.anon) { app.innerHTML = '<div class="box">החיבור למסד הנתונים עוד לא הוגדר (assets/post-config.js).</div>'; return; }
+  if (!C.url || !C.anon) return window.DF_ADMIN_STATIC();
 
   // magic-link return: #access_token=…&refresh_token=…&expires_in=…
   var h = new URLSearchParams(location.hash.slice(1));

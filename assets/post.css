@@ -86,3 +86,8 @@
 .dr-contact{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
 .dr-contact .pf-small{flex-basis:100%}
 .hub-post{border-color:color-mix(in srgb,var(--ok) 40%,var(--line))}
+.pf-steps{display:grid;gap:.7rem;padding-inline-start:1.3rem;margin:.8rem 0}
+.pf-steps li{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.pf-steps small{color:var(--soft)}
+.pm-req .pm-act{margin-top:.3rem}
+.pf-done .btn{text-decoration:none}

@@ -45,3 +45,12 @@ The page is split into topic views (בית, חיפוש, אזורים, כונס �
 - `admin.html`: אישור, דחייה ומחיקה, עם כניסה בקישור לאימייל (Supabase Auth) ודגלים אוטומטיים לחריגות.
 - `supabase/schema.sql`: טבלה, תצוגה ציבורית בלי פרטי קשר, פונקציות RPC, הגבלת קצב (8 ליום לכל IP, 5 ליום לכל טלפון), honeypot, אחסון תמונות. נבדק מול Postgres 16.
 - חיבור: ממלאים את `assets/post-config.js` (URL ומפתח anon של הפרויקט).
+
+## V10 — listings without a server
+
+Publishing works without Supabase (which stays optional, see V9):
+
+- **Form (landing.html#ps-new):** builds a listing file `dirafinder-<id>.json` with the details and resized photos. The publisher sends it to the site's WhatsApp or email (`DF_INBOX` in `assets/post-config.js`). On phones it is a single "send" button (Web Share).
+- **My listings:** requests to renew, change the price, mark as sold or take down are sent with a management code. Only its SHA-256 hash is stored on the site.
+- **admin.html:** opens listing files, flags anything odd, and on approval commits the photos (`assets/listings/<id>/`) and `assets/data/listings.json` to the repository in one commit through the GitHub API, using a fine-grained token kept only in the admin's browser. It also verifies publisher requests by their code. "Sold" deletes the photos and the phone number.
+- The site reads `assets/data/listings.json` and shows approved, unexpired listings in search.

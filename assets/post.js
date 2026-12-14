@@ -7,6 +7,10 @@
 (function () {
   "use strict";
   var CFG = window.DF_SUPA || {}, READY = !!(CFG.url && CFG.anon);
+  /* Without Supabase the site runs in "static" mode: the form builds a listing
+     file (details + resized photos) that the publisher sends to the site's
+     inbox; the admin page approves it and commits it to the repository. */
+  var INBOX = window.DF_INBOX || {}, LIST_URL = "assets/data/listings.json";
   var D = window.DF_DATA || {}, AREAS = D.AREAS || {};
   var MAX_PHOTOS = 15, MY = "df-my-listings";
   var KINDS = ["דירה", "דירת גן", "פנטהאוז", "מיני פנטהאוז", "דופלקס", "בית פרטי", "וילה", "קוטג׳", "דו משפחתי", "מגרש", "משק/נחלה", "מסחרי"];
@@ -35,7 +39,18 @@
   }
   function rpc(fn, body) { return call("/rest/v1/rpc/" + fn, { body: body || {} }); }
   function upload(path, blob) { return call("/storage/v1/object/listing-photos/" + path, { body: blob, headers: { "Content-Type": "image/jpeg", "x-upsert": "false" } }); }
-  function photoUrl(path) { return CFG.url + "/storage/v1/object/public/listing-photos/" + path; }
+  function photoUrl(path) { return READY ? CFG.url + "/storage/v1/object/public/listing-photos/" + path : path; }
+  function getContact(r) { return READY ? rpc("get_contact", { p_id: r.id }) : Promise.resolve(r.phone ? { phone: r.phone, whatsapp: r.whatsapp, email: null } : null); }
+  function hex(buf) { return [].map.call(new Uint8Array(buf), function (b) { return (b + 256).toString(16).slice(1); }).join(""); }
+  function sha(t) { return crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)).then(hex); }
+  function blobUrl(b) { return new Promise(function (res) { var fr = new FileReader(); fr.onload = function () { res(fr.result); }; fr.readAsDataURL(b); }); }
+  function waNum(n) { return String(n || "").replace(/[^\d]/g, "").replace(/^0/, "972"); }
+  function inboxLinks(text, subject) {
+    var h = "";
+    if (INBOX.whatsapp) h += '<a class="btn" target="_blank" rel="noopener noreferrer" href="https://wa.me/' + waNum(INBOX.whatsapp) + "?text=" + encodeURIComponent(text) + '">פתיחת וואטסאפ</a>';
+    if (INBOX.email) h += '<a class="btn ghost" href="mailto:' + esc(INBOX.email) + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text) + '">פתיחת אימייל</a>';
+    return h;
+  }
 
   /* ---------- image resize (keeps EXIF orientation) ---------- */
   function resize(file, max, q) {
@@ -210,8 +225,8 @@
       var first = f.querySelector(".pf-f.bad input, .pf-f.bad select") || f.elements.consent; if (first && first.focus) first.focus();
       return;
     }
-    if (!READY) { box.innerHTML = "<b>הפרסום עדיין לא מחובר לשרת.</b> הטופס מוכן, אבל מסד הנתונים של האתר עוד לא הוגדר, ולכן המודעה לא נשלחה. נסו שוב בקרוב."; return; }
     box.textContent = ""; go.disabled = true;
+    if (!READY) return submitStatic(v, box, go);
     var folder = uuid(), out = [], i = 0;
     function step(t) { go.textContent = t; }
     (function next() {
@@ -246,15 +261,87 @@
     }
   }
 
+
+  /* ---------- static mode: build a listing file and send it ---------- */
+  function shortId() { var d = new Date(), a = crypto.getRandomValues(new Uint8Array(3)); return "L" + String(d.getFullYear()).slice(2) + ("0" + (d.getMonth() + 1)).slice(-2) + ("0" + d.getDate()).slice(-2) + "-" + hex(a); }
+  function summary(v, id) {
+    return "מודעה חדשה ל־DiraFinder · " + id + "\n" + (v.deal === "rent" ? "להשכרה" : "למכירה") + ": " + v.kind + ", " + v.rooms + " חד׳, " + v.sqm + " מ״ר\n" +
+      v.hood + ", " + v.city + "\n₪" + fmt(+v.price) + (v.deal === "rent" ? " לחודש" : "") + "\n" + PUB[v.publisher_type] + ": " + v.contact_name + ", " + v.contact_phone +
+      "\n\nקובץ המודעה (" + "dirafinder-" + id + ".json) מצורף.";
+  }
+  function submitStatic(v, box, go) {
+    var id = shortId(), token = hex(crypto.getRandomValues(new Uint8Array(16))), out = [], i = 0;
+    function step(t) { go.textContent = t; }
+    (function next() {
+      if (i >= photos.length) return pack();
+      var p = photos[i]; step("מכין תמונה " + (i + 1) + " מתוך " + photos.length + "…");
+      Promise.all([resize(p.file, 1400, 0.8), resize(p.file, 480, 0.72)]).then(function (b) { return Promise.all([blobUrl(b[0]), blobUrl(b[1])]); })
+        .then(function (u) { out.push({ room: p.room, full: u[0], thumb: u[1] }); i++; next(); }, fail);
+    })();
+    function pack() {
+      step("מכין את קובץ המודעה…");
+      sha(token).then(function (th) {
+        var L = {}; Object.keys(v).forEach(function (k) { if (k !== "website" && k !== "consent") L[k] = v[k]; });
+        var pkg = { format: "dirafinder-listing", v: 1, id: id, created_at: new Date().toISOString(), token_hash: th, consent: true, listing: L, photos: out };
+        var name = "dirafinder-" + id + ".json", file = new File([JSON.stringify(pkg)], name, { type: "application/json" });
+        var my = loadMy(); my.unshift({ id: id, token: token, title: v.kind + " · " + v.hood + ", " + v.city, price: +v.price, deal: v.deal, at: pkg.created_at, mode: "static" }); saveMy(my);
+        photos = [];
+        done(file, name, summary(v, id), id);
+      }, fail);
+    }
+    function done(file, name, text, id) {
+      var url = URL.createObjectURL(file), mb = (file.size / 1048576).toFixed(1);
+      var share = navigator.canShare && navigator.canShare({ files: [file] });
+      $("postForm").innerHTML = '<div class="pf-done"><h3>המודעה מוכנה ✓ נשאר צעד אחד: לשלוח אותה</h3>' +
+        '<p>הכנו קובץ מודעה עם כל הפרטים והתמונות (' + mb + ' MB). שלחו אותו אלינו, והמודעה תעלה לאתר אחרי בדיקה, בדרך כלל תוך יום עבודה. מספר המודעה: <b>' + id + '</b>.</p>' +
+        '<ol class="pf-steps">' +
+        (share ? '<li><button type="button" class="btn" id="pfShare">שליחת הקובץ</button> <small>בוחרים וואטסאפ או מייל' + (INBOX.whatsapp ? ' ושולחים ל־DiraFinder' : '') + '.</small></li>' :
+          '<li><a class="btn" id="pfDl" href="' + url + '" download="' + name + '">הורדת קובץ המודעה</a></li>' +
+          (inboxLinks(text, "מודעה חדשה " + id) ? '<li>' + inboxLinks(text, "מודעה חדשה " + id) + ' <small>ומצרפים את הקובץ שהורדתם (בוואטסאפ: 📎 ← מסמך).</small></li>' : "")) +
+        "</ol>" +
+        (share ? '<p class="pf-small">השיתוף לא עובד? <a href="' + url + '" download="' + name + '">הורידו את הקובץ</a> ושלחו אותו ידנית' + (INBOX.whatsapp || INBOX.email ? ": " + inboxLinks(text, "מודעה חדשה " + id) : ".") + "</p>" : "") +
+        (!INBOX.whatsapp && !INBOX.email ? '<p class="pf-small">כתובת השליחה של האתר עוד לא הוגדרה.</p>' : "") +
+        '<p>המודעה נשמרה ב<a href="#ps-mine">"המודעות שלי"</a> במכשיר הזה. משם מבקשים לסמן "נמכר", לעדכן מחיר או להוריד אותה. · <a href="#ps-new" id="pfAgain">פרסום מודעה נוספת</a></p></div>';
+      var sb = $("pfShare");
+      if (sb) sb.onclick = function () { navigator.share({ files: [file], title: name, text: text }).catch(function () {}); };
+      $("pfAgain").onclick = function () { buildForm($("postForm")); };
+      paintMine();
+    }
+    function fail(e) { go.disabled = false; step("שליחת המודעה לאישור"); box.innerHTML = "<b>הכנת המודעה נכשלה.</b> נסו תמונה אחרת (JPG או PNG). (" + esc(String(e && e.message || e).slice(0, 120)) + ")"; }
+  }
+  var PUBLIC = null;
+  function paintMineStatic(box, my) {
+    var live = {}; (PUBLIC || []).forEach(function (r) { live[r.id] = r; });
+    box.innerHTML = my.map(function (m) {
+      var r = live[m.id], st = r ? (r.status === "approved" && new Date(r.expires_at) > Date.now() ? ST.approved : r.status === "sold" ? ST.sold : ST.removed) : ST.sent;
+      var days = r ? Math.ceil((new Date(r.expires_at) - Date.now()) / 864e5) : 0;
+      return '<article class="pm" data-id="' + esc(m.id) + '"><h4>' + esc(m.title) + '</h4><div class="pm-b"><p><span class="pm-st ' + st[1] + '">' + st[0] + "</span> ₪" + fmt(r ? r.price : m.price || 0) +
+        " · מספר " + esc(m.id) + (r && st === ST.approved ? " · נותרו " + Math.max(0, days) + " ימים" : "") + "</p>" +
+        '<div class="pm-act"><button type="button" data-a="renew">בקשת חידוש</button><button type="button" data-a="price">עדכון מחיר</button><button type="button" data-a="sold">' + (m.deal === "rent" ? "הושכר" : "נמכר") + '</button><button type="button" data-a="remove">הורדת המודעה</button></div><div class="pm-req"></div></div></article>';
+    }).join("");
+    box.querySelectorAll(".pm").forEach(function (el) {
+      var m = my.filter(function (x) { return x.id === el.dataset.id; })[0];
+      el.querySelector(".pm-act").onclick = function (e) {
+        var a = e.target.dataset.a; if (!a) return;
+        var price = "";
+        if (a === "price") { var x = prompt("מחיר חדש בש״ח:", m.price || ""); if (!x) return; price = String(x).replace(/[^\d]/g, ""); }
+        var A = { renew: "חידוש ל־60 יום", price: "עדכון מחיר ל־₪" + fmt(+price), sold: m.deal === "rent" ? "הושכר, להוריד" : "נמכר, להוריד", remove: "הורדת המודעה" };
+        var text = "בקשה לגבי מודעה ב־DiraFinder\nמודעה: " + m.id + "\nפעולה: " + A[a] + "\nקוד ניהול: " + m.token + "\n[df:" + m.id + ":" + m.token + ":" + a + (price ? ":" + price : "") + "]";
+        var links = inboxLinks(text, "בקשה למודעה " + m.id);
+        el.querySelector(".pm-req").innerHTML = links ? '<p class="pf-small">שלחו את הבקשה, והיא תטופל תוך יום עבודה. קוד הניהול מוכיח שהמודעה שלכם, אל תשתפו אותו עם אחרים.</p><div class="pm-act">' + links + "</div>" : '<p class="pf-small">כתובת השליחה של האתר עוד לא הוגדרה.</p>';
+      };
+    });
+  }
+
   /* ---------- my listings ---------- */
   function loadMy() { try { return JSON.parse(localStorage.getItem(MY)) || []; } catch (e) { return []; } }
   function saveMy(a) { try { localStorage.setItem(MY, JSON.stringify(a.slice(0, 50))); } catch (e) {} }
-  var ST = { pending: ["ממתינה לאישור", "wait"], approved: ["באוויר", "ok"], rejected: ["לא אושרה", "bad"], sold: ["סומנה כנמכרה", "off"], removed: ["הוסרה", "off"] };
+  var ST = { sent: ["נשלחה לבדיקה", "wait"], pending: ["ממתינה לאישור", "wait"], approved: ["באוויר", "ok"], rejected: ["לא אושרה", "bad"], sold: ["סומנה כנמכרה", "off"], removed: ["הוסרה", "off"] };
   function paintMine() {
     var box = $("postMine"); if (!box) return;
     var my = loadMy();
     if (!my.length) { box.innerHTML = '<p class="pf-empty">עוד לא פרסמתם מהמכשיר הזה. פרסמתם ממכשיר אחר? פתחו את קישור הניהול שקיבלתם, והמודעה תתווסף לכאן.</p>'; return; }
-    if (!READY) { box.innerHTML = '<p class="pf-empty">החיבור לשרת עוד לא הוגדר.</p>'; return; }
+    if (!READY) return paintMineStatic(box, my);
     box.innerHTML = my.map(function (m) { return '<article class="pm" data-id="' + esc(m.id) + '"><h4>' + esc(m.title) + '</h4><div class="pm-b">טוען…</div></article>'; }).join("");
     my.forEach(function (m) {
       var el = box.querySelector('[data-id="' + m.id + '"] .pm-b');
@@ -287,9 +374,17 @@
   }
 
   /* ---------- approved listings → search ---------- */
+  function fetchPublic() {
+    if (READY) return call("/rest/v1/listings_public?select=*&order=approved_at.desc.nullslast&limit=500");
+    return fetch(LIST_URL + "?t=" + Math.floor(Date.now() / 6e4), { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
+      PUBLIC = j.listings || []; paintMine();
+      var now = Date.now();
+      return PUBLIC.filter(function (r) { return r.status === "approved" && new Date(r.expires_at) > now; });
+    });
+  }
   function loadPublic() {
-    if (!READY || !D.DATA) return;
-    call("/rest/v1/listings_public?select=*&order=approved_at.desc.nullslast&limit=500").then(function (rows) {
+    if (!D.DATA) return;
+    fetchPublic().then(function (rows) {
       if (!rows || !rows.length) return;
       rows.forEach(function (r) {
         var meta = D.HOOD_META[r.city + "|" + r.hood] || {}, a = AREAS[r.city];
@@ -329,7 +424,7 @@
     body.querySelectorAll(".dr-ph button").forEach(function (b) { b.onclick = function () { tour(+b.dataset.k); }; });
     $("drShow").onclick = function () {
       var btn = this; btn.disabled = true; btn.textContent = "טוען…";
-      rpc("get_contact", { p_id: r.id }).then(function (c) {
+      getContact(r).then(function (c) {
         if (!c) { btn.textContent = "המודעה כבר לא פעילה"; return; }
         var tel = c.phone, wa = "972" + tel.replace(/^0/, "");
         var msg = "שלום, ראיתי ב־DiraFinder את המודעה: " + d.kind + " ב" + d.hood + ", " + d.city + " (₪" + fmt(d.price) + "). האם הנכס עדיין רלוונטי?";
@@ -345,7 +440,7 @@
   function init() {
     var f = $("postForm"); if (f) buildForm(f);
     paintMine(); importLink(); loadPublic();
-    var s = $("postState"); if (s) s.innerHTML = READY ? '<span class="lv-dot" aria-hidden="true"></span> הפרסום פתוח' : '<span class="pf-off">הפרסום עדיין לא מחובר לשרת. הטופס מוכן לבדיקה, אבל שליחה תתאפשר רק אחרי ההגדרה.</span>';
+    var s = $("postState"); if (s) s.innerHTML = READY || INBOX.whatsapp || INBOX.email ? '<span class="lv-dot" aria-hidden="true"></span> הפרסום פתוח' : '<span class="pf-off">כתובת השליחה של האתר עוד לא הוגדרה.</span>';
     window.addEventListener("hashchange", importLink);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
