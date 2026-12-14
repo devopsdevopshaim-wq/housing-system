@@ -262,6 +262,16 @@
   .acard .a-tags span { font-family: var(--f-mono); font-size: 10px; border: 1px solid var(--line-strong); padding: .12rem .4rem; color: var(--ink-soft); }
 
   /* ============ DRAWER ============ */
+  .d-3d { display: flex; align-items: center; gap: .9rem; padding: .85rem 1rem; border-radius: 16px; text-decoration: none; color: #fff; background: linear-gradient(135deg, #121735 0%, #2148d8 60%, #6a5cf5 100%); box-shadow: 0 14px 30px -16px rgba(33,72,216,.8); transition: transform .15s ease, box-shadow .15s ease; }
+  .d-3d:hover { transform: translateY(-2px); box-shadow: 0 18px 34px -16px rgba(33,72,216,.9); }
+  .d-3d:focus-visible { outline: 3px solid #ffb02e; outline-offset: 3px; }
+  .d-3d b { display: block; font-size: 1rem; } .d-3d small { display: block; opacity: .82; font-size: .8rem; margin-top: .15rem; }
+  .d-3d em { margin-inline-start: auto; font-style: normal; font-size: 1.2rem; }
+  .d-3d-art { position: relative; width: 46px; height: 46px; flex: none; border-radius: 12px; background: rgba(255,255,255,.12); }
+  .d-3d-art i { position: absolute; bottom: 8px; width: 9px; border-radius: 2px 2px 0 0; background: rgba(255,255,255,.75); }
+  .d-3d-art i:nth-child(1) { right: 8px; height: 18px; } .d-3d-art i:nth-child(2) { right: 19px; height: 28px; background: #ffb02e; } .d-3d-art i:nth-child(3) { right: 30px; height: 13px; }
+  .c-3d { color: var(--brass, #b07a2a); font-weight: 600; }
+  @media (prefers-reduced-motion: reduce) { .d-3d { transition: none; } }
   .drawer-wrap { position: fixed; inset: 0; z-index: 60; visibility: hidden; }
   .drawer-wrap.open { visibility: visible; }
   .drawer-bd { position: absolute; inset: 0; background: rgba(5,8,16,.58); opacity: 0; transition: opacity .25s ease; }
@@ -271,7 +281,7 @@
   @media (prefers-reduced-motion: reduce){ .drawer, .drawer-bd { transition: none; } }
   .drawer header { position: sticky; top: 0; background: var(--surface-2); border-bottom: 1px solid var(--line); padding: .9rem 1.1rem; display: flex; justify-content: space-between; align-items: center; font-family: var(--f-mono); font-size: var(--s--1); color: var(--ink-faint); letter-spacing: .05em; text-transform: uppercase; }
   .drawer header button { background: transparent; border: 1px solid var(--line-strong); color: var(--ink); width: 30px; height: 30px; cursor: pointer; font-size: 15px; }
-  .d-body { padding: 1.2rem 1.1rem; display: grid; gap: 1.4rem; }
+  .d-body { padding: 1.2rem 1.1rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
   .d-block h4 { font-family: var(--f-mono); font-size: var(--s--1); letter-spacing: .07em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: .6rem; }
   .d-price { font-family: var(--f-display); font-size: var(--s-4); color: var(--live); }
   .d-price small { font-family: var(--f-mono); font-size: var(--s--1); color: var(--ink-faint); }
@@ -1531,6 +1541,7 @@
         var sqm = Math.round(rooms * 20 + r() * 30 + (kind === "פנטהאוז" ? 45 : 0) + (kind === "מסחרי" ? 40 : 0)) || 55;
         var plot = HOUSE[kind] ? Math.round(sqm * 1.5 + r() * 260) : (kind === "דירת גן" ? Math.round(30 + r() * 70) : 0);
         var floor = HOUSE[kind] ? 0 : Math.floor(r() * 9);
+        if (kind === "דירת גן") floor = 0;
         var furn = isRent ? (r() < 0.4 ? "y" : r() < 0.7 ? "p" : "n") : (r() < 0.14 ? "p" : "n");
         var noise = 0.87 + r() * 0.28;
         var kmul = kind === "פנטהאוז" ? 1.32 : kind === "מיני פנטהאוז" ? 1.18 : kind === "דופלקס" ? 1.07 : (HOUSE[kind] ? 1.0 : 1);
@@ -1809,7 +1820,7 @@
       '<div class="c-meta">' + meta.map(function (m) { return "<span>" + m + "</span>"; }).join("") + "</div>" +
       (pt ? '<div class="posbar ' + pc + '"><i></i><b style="inset-inline-start:' + pp + '%"></b></div><div class="c-ppm">' + pt + "</div>" : "") +
       (window.DF_DECIDE ? window.DF_DECIDE.cardBadge(d) : "") +
-      '<div class="c-foot"><span>פרטים מלאים</span><span>←</span></div></button>';
+      '<div class="c-foot"><span>פרטים מלאים' + (p3dHref(d) ? ' · <b class="c-3d">הדמיה 3D</b>' : "") + "</span><span>←</span></div></button>";
   }
 
   function renderSearch() {
@@ -1909,6 +1920,15 @@
     });
     return out;
   }
+  /* 3D view of the flat and its real surroundings (projects3d.html, listing mode) */
+  function p3dHref(d) {
+    if (d.country !== "IL" || d.kind === "מגרש") return "";
+    var g = window.HOOD_GEO && window.HOOD_GEO[d.city + "|" + d.hood]; if (!g) return "";
+    var q = { l: d.id, lat: g.lat, lon: g.lon, g: g.p, k: d.kind, r: d.rooms || "", s: d.sqm || "", f: d.floor || 0, p: d.price, d: d.deal, c: d.city, h: d.hood };
+    if (d.real) { q.real = 1; if (d.real.id) q.lid = d.real.id; if (d.real.street) q.st = d.real.street; }
+    return "projects3d.html#" + Object.keys(q).map(function (k) { return k + "=" + encodeURIComponent(q[k]); }).join("&");
+  }
+  window.DF_P3D_HREF = p3dHref;
   function openDrawer(idx) {
     var d = DATA[idx]; if (!d) return;
     var ppm = ppmOf(d), gap = gapOf(d), cur = d.cur, single = d.deal === "sale";
@@ -1950,9 +1970,14 @@
       : '<a target="_blank" rel="noopener noreferrer" href="' + abroadUrl(d.country, { deal: d.deal, city: d.city, types: [d.kind] }) + '">' + abroadName(d.country) + " ↗</a>";
     html += '<div class="d-block"><h4>אימות במקור</h4><div class="d-src">' + sl + "</div>" + (d.country === "IL" ? '<div class="d-src" style="margin-top:.5rem"><a href="#dc-xsite" data-close data-xsite>השוו את הנכס בין אתרים ←</a></div>' : "") + "</div>";
     if (!d.real) html += '<p class="d-disc">נתוני הנכס להדגמה — נגזרים ממחיר השכונה. במערכת המלאה כל שדה ממקור מזוהה ומתוארך, וההערכות מיוצרות על ידי סוכני Claude. אינו ייעוץ.</p>';
+    var p3 = p3dHref(d);
+    if (p3) html = html.replace('<div class="d-block"><h4>מפרט</h4>', '<div class="d-block"><a class="d-3d" href="' + p3 + '"><span class="d-3d-art" aria-hidden="true"><i></i><i></i><i></i></span><span><b>הדמיה בתלת־ממד · הדירה והאזור</b><small>' +
+      (d.kind && /וילה|קוטג|בית פרטי|משפחתי/.test(d.kind) ? "הבית בתוך השכונה האמיתית" : "הבניין והקומה, שעות שמש, הנוף מהחלון") + " · מנתוני מפה אמיתיים</small></span><em>←</em></a></div>" + '<div class="d-block"><h4>מפרט</h4>');
     dBody.innerHTML = html;
     if (window.DF_DECIDE) window.DF_DECIDE.drawer(d, dBody);
     if (window.DF_POST) window.DF_POST.drawer(d, dBody);
+    var b3 = dBody.querySelector(".d-3d"), pr = dBody.querySelector(".d-price");
+    if (b3 && pr && pr.closest(".d-block")) pr.closest(".d-block").after(b3.parentNode);
     dBody.querySelectorAll("[data-setprice]").forEach(function (a) { a.addEventListener("click", function () { setCalcPrice(+a.dataset.setprice); }); });
     dBody.querySelectorAll("[data-xsite]").forEach(function (a) { a.addEventListener("click", function () { if (window.DF_XSITE) window.DF_XSITE.prefill(d); }); });
     dBody.querySelectorAll("[data-close]").forEach(function (e) { e.addEventListener("click", closeDrawer); });
@@ -1961,6 +1986,18 @@
   }
 
   buildCities(); buildPrices(); renderSearch();
+  /* back from the 3D view: landing.html?l=<id>[&lid=<listing id>]#search reopens that listing */
+  (function () {
+    var q = new URLSearchParams(location.search), l = q.get("l"), lid = q.get("lid"); if (l == null) return;
+    var tries = 0;
+    (function look() {
+      var i = -1;
+      if (lid) DATA.forEach(function (d, k) { if (d.real && d.real.id === lid) i = k; });
+      else if (DATA[+l]) i = +l;
+      if (i >= 0) { openDrawer(i); try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {} return; }
+      if (++tries < 30) setTimeout(look, 250);
+    })();
+  })();
 })();
 </script>
 <script src="assets/mortgage.js" defer></script>

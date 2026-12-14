@@ -112,7 +112,7 @@ function pickSubject(cands, L) {
     const okArea = house ? c.a > 70 && c.a < 450 : c.a > 160 && c.a < 1800; if (!okArea) return;
     if (!house && c.t && /^(house|detached|semidetached_house|terrace)$/.test(c.t)) return;
     let s = c.d + R() * 140;
-    if (c.lv) s += c.lv < need ? 400 : Math.abs(c.lv - Math.max(need + 2, 5)) * 6;
+    if (c.lv) s += c.lv < need ? 400 : L.top ? Math.abs(c.lv - need) * 40 : Math.abs(c.lv - Math.max(need + 2, 5)) * 6;
     if (!best || s < best.s) best = { ...c, s };
   });
   return best || cands.reduce((a, c) => (c.a > 60 && c.d < a.d ? c : a), { d: 1e9 });

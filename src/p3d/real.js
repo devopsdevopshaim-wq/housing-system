@@ -113,7 +113,8 @@ export function groundMap(D, P, plot, E, size) {
   roads.forEach(r => { if (r.w < 7.5) return; path(r.p); g.strokeStyle = "rgba(240,238,230,.75)"; g.lineWidth = Math.max(1, 0.15 * k); g.stroke(); });
   g.setLineDash([]);
   D.rail.forEach(r => { path(r.p); g.strokeStyle = "#7c7469"; g.lineWidth = 6 * k; g.stroke(); g.strokeStyle = "#5b5650"; g.lineWidth = 1.6 * k; g.stroke(); });
-  // plot: paving with joints, lawn and pool
+  // plot: paving with joints, lawn and pool (projects only; a listing's yard is whatever the map shows)
+  if (P.listing) { noise(g, size, size, 10, R); const t0 = texOf(c); t0.wrapS = t0.wrapT = THREE.ClampToEdgeWrapping; return t0; }
   g.fillStyle = "#e7e1d5"; g.fillRect(X(plot.x0), Z(plot.z0), (plot.x1 - plot.x0) * k, (plot.z1 - plot.z0) * k);
   g.strokeStyle = "rgba(150,140,120,.25)"; g.lineWidth = 1;
   for (let x = plot.x0; x < plot.x1; x += 1.2) { g.beginPath(); g.moveTo(X(x), Z(plot.z0)); g.lineTo(X(x), Z(plot.z1)); g.stroke(); }
@@ -157,6 +158,7 @@ export function buildings(D, hAt, mats, plot) {
     let base = 1e9, cx = 0, cz = 0; for (let i = 0; i < n; i++) { base = Math.min(base, hAt(p[i * 2], p[i * 2 + 1])); cx += p[i * 2]; cz += p[i * 2 + 1]; }
     cx /= n; cz /= n;
     const h = bHeight(b, area), top = Math.max(base, hAt(cx, cz)) + h, bot = base - 1.5 + (b.mh || 0);
+    let rr = 0; for (let i = 0; i < n; i++) rr = Math.max(rr, Math.hypot(p[i * 2] - cx, p[i * 2 + 1] - cz)); b._top = top; b._c = [cx, cz, rr];
     const st = styleOf(b, h), tint = TINTS[st][Math.floor(hash(p.slice(4)) * TINTS[st].length)];
     const pos = [], uv = [], col = [];
     let u = 0;
@@ -196,8 +198,9 @@ export function buildings(D, hAt, mats, plot) {
 function pip(x, z, p) { let c = false; for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) { const zi = p[i + 1], zj = p[j + 1]; if ((zi > z) !== (zj > z) && x < (p[j] - p[i]) * (z - zi) / (zj - zi) + p[i]) c = !c; } return c; }
 export function vegetation(D, P, hAt, plot, mobile) {
   const R = rng("trees" + P.id), trees = [], palms = [];
+  const inSub = (x, z) => P.subject && (pip(x, z, P.subject.p) || P.subject.p.some((v, i) => i % 2 === 0 && Math.hypot(v - x, P.subject.p[i + 1] - z) < 3));
   for (let i = 0; i < D.trees.length; i += 2) trees.push([D.trees[i], D.trees[i + 1], 0.8 + R() * 0.5]);
-  const inPlot = (x, z) => x > plot.x0 - 3 && x < plot.x1 + 3 && z > plot.z0 - 3 && z < plot.z1 + 3;
+  const inPlot = (x, z) => P.listing ? inSub(x, z) : x > plot.x0 - 3 && x < plot.x1 + 3 && z > plot.z0 - 3 && z < plot.z1 + 3;
   const inBld = (x, z) => D.buildings.some(b => Math.abs(b.p[0] - x) < 60 && pip(x, z, b.p));
   // street trees
   D.roads.forEach(r => { if (!/^(residential|tertiary|secondary|living_street|unclassified)$/.test(r.k)) return; const p = r.p; for (let i = 0; i + 3 < p.length; i += 2) { const dx = p[i + 2] - p[i], dz = p[i + 3] - p[i + 1], L = Math.hypot(dx, dz); for (let s = 5; s < L - 4; s += 11) for (const side of [-1, 1]) { if (R() < 0.45) continue; const o = r.w / 2 + 2.2, x = p[i] + dx * s / L - dz / L * o * side, z = p[i + 1] + dz * s / L + dx / L * o * side; if (Math.hypot(x, z) > 650 || inPlot(x, z)) continue; (R() < 0.12 ? palms : trees).push([x, z, 0.75 + R() * 0.45]); } } });
@@ -206,7 +209,7 @@ export function vegetation(D, P, hAt, plot, mobile) {
   // palms along the beach promenade
   D.coast.forEach(p => { for (let i = 0; i + 3 < p.length; i += 2) { const dx = p[i + 2] - p[i], dz = p[i + 3] - p[i + 1], L = Math.hypot(dx, dz); for (let s = 0; s < L; s += 16) { const x = p[i] + dx * s / L + 60, z = p[i + 1] + dz * s / L; if (Math.hypot(x, z) < 650) palms.push([x, z, 0.9 + R() * 0.3]); } } });
   // plot landscaping
-  for (let k = 0; k < 34; k++) { const t = R(), side = k % 4, x = side < 2 ? plot.x0 + 4 + t * (plot.x1 - plot.x0 - 8) : side === 2 ? plot.x0 + 3 : plot.x1 - 3, z = side < 2 ? (side ? plot.z1 - 3 : plot.z0 + 3) : plot.z0 + 4 + t * (plot.z1 - plot.z0 - 8); (k % 5 === 0 ? palms : trees).push([x, z, 0.85 + R() * 0.25]); }
+  if (!P.listing) for (let k = 0; k < 34; k++) { const t = R(), side = k % 4, x = side < 2 ? plot.x0 + 4 + t * (plot.x1 - plot.x0 - 8) : side === 2 ? plot.x0 + 3 : plot.x1 - 3, z = side < 2 ? (side ? plot.z1 - 3 : plot.z0 + 3) : plot.z0 + 4 + t * (plot.z1 - plot.z0 - 8); (k % 5 === 0 ? palms : trees).push([x, z, 0.85 + R() * 0.25]); }
   const T = mobile ? trees.filter((_, i) => i % 2 === 0) : trees;
   // tree: three displaced blobs + trunk
   const blob = (r, x, y, z) => { const g = new THREE.IcosahedronGeometry(r, 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const f = 0.82 + R() * 0.3; p.setXYZ(i, p.getX(i) * f + x, p.getY(i) * f * 0.9 + y, p.getZ(i) * f + z); } return g; };
@@ -256,3 +259,84 @@ export function along(lane, s, side) {
   const t = (s - a[4]) / (a[5] || 1), dx = (a[2] - a[0]) / (a[5] || 1), dz = (a[3] - a[1]) / (a[5] || 1), o = Math.min(lane.w / 4, 2.2) * side;
   return [a[0] + (a[2] - a[0]) * t - dz * o, a[1] + (a[3] - a[1]) * t + dx * o, Math.atan2(-dz, dx) + (side < 0 ? Math.PI : 0)];
 }
+
+
+/* ---------------------------------------------------------- the listing's building
+   Real footprint, floor by floor (ground floor 3.4 m, then 3.1 m), with the apartment as its own
+   volume on its floor: half or a quarter of the floor plate on one side of the building. */
+export const GF = 3.4, TF = 3.1;
+export const floorBase = f => f <= 0 ? 0 : GF + (f - 1) * TF;
+function clipHalf(p, cx, cz, nx, nz, off) {
+  const out = [], n = p.length / 2, inside = (x, z) => (x - cx) * nx + (z - cz) * nz >= off;
+  for (let i = 0; i < n; i++) {
+    const ax = p[i * 2], az = p[i * 2 + 1], j = (i + 1) % n, bx = p[j * 2], bz = p[j * 2 + 1], ia = inside(ax, az), ib = inside(bx, bz);
+    if (ia) out.push(ax, az);
+    if (ia !== ib) { const da = (ax - cx) * nx + (az - cz) * nz - off, db = (bx - cx) * nx + (bz - cz) * nz - off, t = da / (da - db); out.push(ax + (bx - ax) * t, az + (bz - az) * t); }
+  }
+  return out;
+}
+function prism(p, bot, top, v0off, vs, tint) {
+  let A = 0; const n = p.length / 2; for (let i = 0; i < n; i++) { const j = (i + 1) % n; A += p[i * 2] * p[j * 2 + 1] - p[j * 2] * p[i * 2 + 1]; }
+  const pos = [], uv = [], col = []; let u = 0;
+  for (let i = 0; i < n; i++) {
+    const j = (i + 1) % n, ax = p[i * 2], az = p[i * 2 + 1], bx = p[j * 2], bz = p[j * 2 + 1], L = Math.hypot(bx - ax, bz - az); if (L < 0.05) continue;
+    const u0 = u / CELL_U, u1 = (u + L) / CELL_U, v0 = (bot - v0off) / vs, v1 = (top - v0off) / vs; u += L;
+    const q = [[ax, bot, az, u0, v0], [bx, bot, bz, u1, v0], [bx, top, bz, u1, v1], [ax, top, az, u0, v1]];
+    (A > 0 ? [0, 2, 1, 0, 3, 2] : [0, 1, 2, 0, 2, 3]).forEach(k => { pos.push(q[k][0], q[k][1], q[k][2]); uv.push(q[k][3], q[k][4]); col.push(...tint); });
+  }
+  // caps
+  const contour = []; for (let i = 0; i < n; i++) contour.push(new THREE.Vector2(p[i * 2], p[i * 2 + 1]));
+  THREE.ShapeUtils.triangulateShape(contour, []).forEach(([a, b, c]) => {
+    const v = [contour[a], contour[b], contour[c]], cr = (v[1].y - v[0].y) * (v[2].x - v[0].x) - (v[1].x - v[0].x) * (v[2].y - v[0].y), up = cr < 0 ? [v[0], v[2], v[1]] : v, dn = cr < 0 ? v : [v[0], v[2], v[1]];
+    up.forEach(q => { pos.push(q.x, top, q.y); uv.push(0, 0); col.push(...tint); }); dn.forEach(q => { pos.push(q.x, bot, q.y); uv.push(0, 0); col.push(...tint); });
+  });
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals(); return g;
+}
+export function subjectBuilding(sb, L, mats) {
+  const p = sb.p, n = p.length / 2, R = rng("apt" + L.seed);
+  let cx = 0, cz = 0; for (let i = 0; i < n; i++) { cx += p[i * 2]; cz += p[i * 2 + 1]; } cx /= n; cz /= n;
+  let area = 0; for (let i = 0; i < n; i++) { const j = (i + 1) % n; area += p[i * 2] * p[j * 2 + 1] - p[j * 2] * p[i * 2 + 1]; } area = Math.abs(area) / 2;
+  const floor = Math.max(0, Math.round(L.floor || 0));
+  let nF, fromMap = true;
+  if (sb.lv) nF = Math.round(sb.lv); else if (sb.h) nF = Math.max(1, Math.round((sb.h - 0.4) / TF)); else { fromMap = false; nF = L.house ? 2 : L.top ? floor + 1 : Math.max(floor + 2 + Math.floor(R() * 3), 4); }
+  if (nF < floor + 1) { nF = floor + 1; fromMap = false; }
+  const top = floorBase(nF - 1) + (nF === 1 ? GF : TF);
+  const style = L.house ? "plaster" : R() < 0.5 ? "stone" : "plaster";
+  const meshes = [];
+  // the building, split around the apartment's floor so the apartment can glow on its own
+  const aBot = floorBase(floor), aTop = L.house ? top : aBot + (floor === 0 ? GF : TF);
+  const parts = [[0, aBot], [aTop, top]].filter(([a, b]) => b - a > 0.05).map(([a, b]) => prism(p, a, b, 0.3, 2 * TF, [1, 1, 1]));
+  // the rest of the apartment's floor (the neighbours)
+  // main axis from the longest edge; the apartment faces one of the four sides
+  let best = 0, ang = 0; for (let i = 0; i < n; i++) { const j = (i + 1) % n, dx = p[j * 2] - p[i * 2], dz = p[j * 2 + 1] - p[i * 2 + 1], l = Math.hypot(dx, dz); if (l > best) { best = l; ang = Math.atan2(dz, dx); } }
+  const dirs = [ang + Math.PI / 2, ang - Math.PI / 2, ang, ang + Math.PI].map(a => [Math.cos(a), Math.sin(a)]);
+  const d1 = dirs[Math.floor(R() * 2)];                                     // a long side first: that is where most flats face
+  let apt = L.house ? p.slice() : clipHalf(p, cx, cz, d1[0], d1[1], 0.6);
+  const quarter = !L.house && area > 320 && (L.rooms || 3) <= 4;
+  if (quarter) { const d2 = dirs[2 + Math.floor(R() * 2)], q = clipHalf(apt, cx, cz, d2[0], d2[1], 0.6); if (q.length >= 6) apt = q; }
+  if (!L.house) { const rest = clipHalf(p, cx, cz, -d1[0], -d1[1], -0.6); if (rest.length >= 6) parts.push(prism(rest, aBot, aTop, 0.3, 2 * TF, [1, 1, 1])); if (quarter) { /* the other quarter on the apartment's side */ } }
+  const wall = new THREE.Mesh(mergeGeometries(parts.filter(Boolean)), mats[style]); wall.castShadow = wall.receiveShadow = true; meshes.push(wall);
+  // the apartment: a slightly proud, glowing volume with crisp edges
+  let ax = 0, az = 0; const an = apt.length / 2; for (let i = 0; i < an; i++) { ax += apt[i * 2]; az += apt[i * 2 + 1]; } ax /= an; az /= an;
+  const grow = apt.map((v, i) => i % 2 === 0 ? ax + (v - ax) * 1.02 : az + (v - az) * 1.02);
+  const ag = prism(grow, aBot + 0.05, aTop - 0.05, 0.3, 2 * TF, [1, 1, 1]);
+  const aptMat = new THREE.MeshStandardMaterial({ map: mats[style].map, color: 0xb8afff, emissive: 0x6a5cf5, emissiveIntensity: 0.55, roughness: 0.5, transparent: true, opacity: 0.92 });
+  const aptMesh = new THREE.Mesh(ag, aptMat); aptMesh.castShadow = true; aptMesh.userData.pulse = aptMat; meshes.push(aptMesh);
+  const edges = new THREE.LineSegments(new THREE.EdgesGeometry(ag, 30), new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9 })); meshes.push(edges);
+  // roof parapet and a couple of solar heaters on top
+  const roof = prism(p.map((v, i) => i % 2 === 0 ? cx + (v - cx) * 0.98 : cz + (v - cz) * 0.98), top, top + 0.15, 0, 1, [0.86, 0.85, 0.82]);
+  const rm = new THREE.Mesh(roof, new THREE.MeshStandardMaterial({ color: 0xd8d5ce, roughness: 0.95, vertexColors: true })); rm.receiveShadow = true; meshes.push(rm);
+  // exterior faces of the apartment: edges of the clipped polygon that lie on the building's outline
+  const onOutline = (x, z) => { for (let i = 0; i < n; i++) { const j = (i + 1) % n, x1 = p[i * 2], z1 = p[i * 2 + 1], x2 = p[j * 2], z2 = p[j * 2 + 1], L2 = (x2 - x1) ** 2 + (z2 - z1) ** 2; if (!L2) continue; const t = Math.max(0, Math.min(1, ((x - x1) * (x2 - x1) + (z - z1) * (z2 - z1)) / L2)); if (Math.hypot(x - x1 - t * (x2 - x1), z - z1 - t * (z2 - z1)) < 0.12) return true; } return false; };
+  const inside = (x, z) => { let c = false; for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) { const zi = p[i + 1], zj = p[j + 1]; if ((zi > z) !== (zj > z) && x < (p[j] - p[i]) * (z - zi) / (zj - zi) + p[i]) c = !c; } return c; };
+  const faces = [];
+  for (let i = 0; i < an; i++) {
+    const j = (i + 1) % an, x1 = apt[i * 2], z1 = apt[i * 2 + 1], x2 = apt[j * 2], z2 = apt[j * 2 + 1], len = Math.hypot(x2 - x1, z2 - z1); if (len < 1.5) continue;
+    const mx = (x1 + x2) / 2, mz = (z1 + z2) / 2; if (!onOutline(mx, mz)) continue;
+    let nx = -(z2 - z1) / len, nz = (x2 - x1) / len; if (inside(mx + nx * 0.6, mz + nz * 0.6)) { nx = -nx; nz = -nz; }
+    faces.push({ x1, z1, x2, z2, mx, mz, nx, nz, len });
+  }
+  faces.sort((a, b) => b.len - a.len);
+  return { meshes, aptMesh, faces, top, nF, fromMap, aBot, aTop, ax, az, area, aptArea: Math.abs(polyAreaXZ(apt)), center: [cx, cz] };
+}
+function polyAreaXZ(p) { let a = 0; for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) a += (p[j] * p[i + 1] - p[i] * p[j + 1]); return a / 2; }
