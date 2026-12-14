@@ -67,3 +67,21 @@ An interactive display of new-build projects in WebGL (three.js, bundled with es
 - **Filters** (rooms, budget, floor, sea view) highlight matches in the building. There are also points of interest, a compass, a street-level view, and deep links `#p=<id>&u=<unit>`.
 - Build: `npm install && npm run build:p3d` → `assets/p3d/p3d.js`.
 - The demo projects are invented (buildings, prices, availability). The location, sun and rates are real. Adding a real project means one more entry in `projects.js`.
+
+## V12 · סביבה אמיתית בתלת־ממד (projects3d.html)
+- **הסביבה בנויה מנתונים אמיתיים:** כל בניין, רחוב, פארק, חניון וחוף בטווח של כ־700 מ׳ מהפרויקט נלקחים מ־OpenStreetMap. התבליט נלקח מ־AWS Terrain Tiles (SRTM ומקורות נוספים), והמגרש מיושר.
+- גובה הבניינים נלקח מתג `height` כשהוא קיים. אחרת הוא מחושב כ־`building:levels` × 3.05, ואם גם זה חסר, לפי סוג הבניין ושטחו. זו הערכה, וכך זה מוצג גם למשתמש.
+- המגרש לכל פרויקט הדגמה נבחר אוטומטית: המקום הפנוי ביותר ליד הנקודה המבוקשת. בפרויקט שעל הים המגרש נבחר גם לפי מרחק מקו המים.
+- נקודות העניין אמיתיות ומגיעות מ־OSM: שם, סוג ומרחק בקו אווירי.
+- **גרפיקה:**
+  - חזיתות ישראליות: אבן, טיח וזכוכית עם normal maps, תריסים ומזגנים.
+  - דודי שמש על הגגות, עצים ודקלים.
+  - תנועת רכבים על רשת הרחובות האמיתית.
+  - מים עם גלים.
+- **תאורה:**
+  - ביום: סביבת HDRI אמיתית (Poly Haven, CC0).
+  - בשקיעה ובלילה: שמיים פיזיקליים ותאורת רחוב.
+- **עיבוד תמונה:** GTAO (הצללה סביבתית, במחשב בלבד), Bloom בלילה ו־MSAA.
+- איסוף הנתונים: `tools/fetch-p3d.mjs` רץ ב־GitHub Actions (`p3d-assets.yml`, הפעלה ידנית) ומפרסם לענף `p3d-assets`. משם הקבצים מועתקים ל־`assets/p3d/osm` ול־`assets/p3d/hdri`.
+- אם קובץ הנתונים חסר, הצופה חוזר לעיר הפרוצדורלית של V11.
+- ייחוס: © OpenStreetMap contributors (ODbL) מוצג על המסך ובלשונית "מיקום".

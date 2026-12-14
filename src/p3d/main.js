@@ -8,7 +8,14 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Sky } from "three/addons/objects/Sky.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { GTAOPass } from "three/addons/postprocessing/GTAOPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { HDRLoader } from "three/addons/loaders/HDRLoader.js";
 import { PROJECTS } from "./projects.js";
+import * as REAL from "./real.js";
 
 const FH = 3.25, BAL = 1.5, LAT = 32 * Math.PI / 180;
 const ST = { free: ["פנויה", "#14b47a"], hold: ["בשריון", "#f2a516"], sold: ["נמכרה", "#9aa1b8"] };
@@ -148,6 +155,8 @@ function sunDir(hour, season) {
 /* ============================================================ app */
 const S = { P: null, units: [], sel: null, hover: null, floor: null, bld: 0, mode: "aerial", avail: true, pois: true, rot: !REDUCED, hour: 16.5, season: "spring", filt: null, rates: null };
 let renderer, scene, camera, controls, sky, envSky, pmrem, envRT, sun, hemi, clock;
+let composer, gtao, bloom, hdrEnv = null, facMats = null, waves = null, realD = null;
+const DATA = {};
 let world, unitMeshes = [], overlays = [], labels = [], cars = null, carData = [], glassMat, cityMat, waterMat;
 const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
 const OV = {};
@@ -169,6 +178,13 @@ function init() {
   controls.autoRotateSpeed = 0.45;
   controls.addEventListener("start", () => { idleAt = performance.now(); fly = null; controls.autoRotate = false; });
   pmrem = new THREE.PMREMGenerator(renderer);
+  composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(host.clientWidth, host.clientHeight, { type: THREE.HalfFloatType, samples: 4 }));
+  composer.addPass(new RenderPass(scene, camera));
+  if (!MOBILE) { gtao = new GTAOPass(scene, camera, host.clientWidth, host.clientHeight); gtao.updateGtaoMaterial({ radius: 2.2, distanceExponent: 1.4, thickness: 2, scale: 1.1, samples: 12 }); gtao.blendIntensity = 0.85; composer.addPass(gtao); }
+  bloom = new UnrealBloomPass(new THREE.Vector2(host.clientWidth, host.clientHeight), 0, 0.5, 0.82); composer.addPass(bloom);
+  composer.addPass(new OutputPass());
+  new HDRLoader().load("assets/p3d/hdri/sky_1k.hdr", t => { t.mapping = THREE.EquirectangularReflectionMapping; hdrEnv = pmrem.fromEquirectangular(t).texture; t.dispose(); setTime(); }, undefined, () => {});
+  facMats = REAL.facadeMaterials();
 
   sky = new Sky(); sky.scale.setScalar(8000); scene.add(sky);
   envSky = new Sky(); envSky.scale.setScalar(8000);
@@ -200,7 +216,7 @@ function init() {
   el.addEventListener("pointerleave", () => { setHover(null); });
   renderer.setAnimationLoop(loop);
 }
-function resize() { const h = $("#p3Stage"); camera.aspect = h.clientWidth / h.clientHeight; camera.updateProjectionMatrix(); renderer.setSize(h.clientWidth, h.clientHeight); }
+function resize() { const h = $("#p3Stage"); camera.aspect = h.clientWidth / h.clientHeight; camera.updateProjectionMatrix(); renderer.setSize(h.clientWidth, h.clientHeight); composer.setSize(h.clientWidth, h.clientHeight); }
 function setPtr(e) { const r = renderer.domElement.getBoundingClientRect(); ptr.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); }
 function pick() { if (S.mode !== "aerial") return null; ray.setFromCamera(ptr, camera); const h = ray.intersectObjects(unitMeshes, false)[0]; return h ? h.object.userData.u : null; }
 
@@ -213,10 +229,12 @@ function bbox(P) {
 function buildWorld(P) {
   if (world) { scene.remove(world); world.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
   world = new THREE.Group(); scene.add(world);
-  unitMeshes = []; overlays = []; carData = [];
+  unitMeshes = []; overlays = []; carData = []; occluders = [];
   const R = rng(P.id + "city"), bb = bbox(P), seaX = P.sea === "west" ? P.seaX : -1e9;
   const mat = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.95, envMapIntensity: 0.4 });
-
+  const m4 = new THREE.Matrix4(), col = new THREE.Color();
+  waves = null; hAt = () => 0;
+  if (realD && realD.id === P.id) buildReal(P, realD, bb, R, col); else {
   const gx0 = P.sea === "west" ? seaX + 52 : -3000;                            // no ground under the sea: avoids z-fighting at distance
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(3000 - gx0, 6000), mat(0xcdc7b8)); ground.rotation.x = -Math.PI / 2; ground.position.x = (3000 + gx0) / 2; ground.receiveShadow = true; world.add(ground);
   if (P.sea === "west") {
@@ -257,7 +275,6 @@ function buildWorld(P) {
   if (geos.length) { const city = new THREE.Mesh(mergeGeometries(geos), cityMat); city.castShadow = city.receiveShadow = true; world.add(city); }
   // roof boilers (Israeli rooftops)
   const boil = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 1.2, 1), mat(0x8d949c), boxes.length * 3); let bi = 0;
-  const m4 = new THREE.Matrix4();
   boxes.forEach(([x, z, w, h, d]) => { for (let k = 0; k < 3; k++) if (R() < 0.7) { m4.makeTranslation(x + (R() - 0.5) * w * 0.7, h + 0.6, z + (R() - 0.5) * d * 0.7); boil.setMatrixAt(bi++, m4); } });
   boil.count = bi; boil.castShadow = true; world.add(boil);
   // roads
@@ -271,7 +288,6 @@ function buildWorld(P) {
   for (let k = 0; k < 30; k++) { const t = R(), side = Math.floor(R() * 4), x = side < 2 ? bb.x0 + 5 + t * (bb.x1 - bb.x0 - 10) : side === 2 ? bb.x0 + 5 : bb.x1 - 5, z = side < 2 ? (side ? bb.z1 - 5 : bb.z0 + 5) : bb.z0 + 5 + t * (bb.z1 - bb.z0 - 10); trees.push([x, z, 1 + R() * 0.3]); }
   const canopy = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9, flatShading: true }), trees.length);
   const trunk = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.18, 0.25, 1, 5), mat(0x6e5a44), trees.length);
-  const col = new THREE.Color();
   trees.forEach(([x, z, s], k) => {
     const r = 2.4 * s; m4.compose(new THREE.Vector3(x, 2.6 * s + r * 0.7, z), new THREE.Quaternion(), new THREE.Vector3(r, r * 1.05, r)); canopy.setMatrixAt(k, m4);
     canopy.setColorAt(k, col.setHSL(0.24 + R() * 0.08, 0.38 + R() * 0.2, 0.3 + R() * 0.1));
@@ -286,18 +302,50 @@ function buildWorld(P) {
   const cc = [0xf4f4f4, 0x23262d, 0x9ea4ad, 0x7a1f24, 0x2d4f8a, 0xd6d1c6, 0x4b4f55];
   for (let k = 0; k < NC; k++) { const L = lanes[Math.floor(R() * lanes.length)], dir = R() < 0.5 ? 1 : -1; const lo = L[0] === "x" ? Math.max(-600, seaX + 70) : -600; carData.push({ ax: L[0], c: L[1] + dir * 3, lo, s: lo + R() * (600 - lo), v: dir * (9 + R() * 7) }); cars.setColorAt(k, col.set(cc[Math.floor(R() * cc.length)])); }
   cars.castShadow = true; world.add(cars);
+  }
   /* the project */
-  if (P.pool) {
+  if (P.pool && !(realD && realD.id === P.id)) {
     const deck = new THREE.Mesh(new THREE.PlaneGeometry(P.pool.w + 10, P.pool.d + 8), mat(0xdccaa8)); deck.rotation.x = -Math.PI / 2; deck.position.set(P.pool.x, 0.1, P.pool.z); deck.receiveShadow = true; world.add(deck);
     const pool = new THREE.Mesh(new THREE.PlaneGeometry(P.pool.w, P.pool.d), new THREE.MeshStandardMaterial({ color: 0x3fb8dc, roughness: 0.05, metalness: 0.1, emissive: 0x0b4f66, emissiveIntensity: 0.4 })); pool.rotation.x = -Math.PI / 2; pool.position.set(P.pool.x, 0.14, P.pool.z); world.add(pool);
     const lawn = new THREE.Mesh(new THREE.PlaneGeometry(56, 16), mat(0x8fb86a)); lawn.rotation.x = -Math.PI / 2; lawn.position.set(0, 0.09, 30); lawn.receiveShadow = true; world.add(lawn);
+  } else if (P.pool) {
+    const pool = new THREE.Mesh(new THREE.PlaneGeometry(P.pool.w, P.pool.d), new THREE.MeshStandardMaterial({ color: 0x3fb8dc, roughness: 0.05, metalness: 0.1, emissive: 0x0b4f66, emissiveIntensity: 0.4 })); pool.rotation.x = -Math.PI / 2; pool.position.set(P.pool.x, 0.08, P.pool.z); world.add(pool);
   }
   P.buildings.forEach((b, bi) => buildTower(P, b, bi));
+  occluders = unitMeshes.concat(occluders);
   // labels
   $("#p3Labels").innerHTML = "";
   labels = [];
-  P.pois.forEach(p => addLabel('<span class="i">' + esc(p.i) + "</span><b>" + esc(p.n) + "</b><small>" + esc(p.d) + "</small>", new THREE.Vector3(p.x, 6, p.z), "poi"));
+  P.pois.forEach(p => addLabel('<span class="i">' + esc(p.i) + "</span><b>" + esc(p.n) + "</b><small>" + esc(p.d) + "</small>", new THREE.Vector3(p.x, hAt(p.x, p.z) + 6, p.z), "poi"));
   P.buildings.forEach(b => { if (P.buildings.length > 1) addLabel("<b>" + esc(b.label) + "</b>", new THREE.Vector3(b.x, b.lobby + b.floors * FH + 8, b.z), "bld"); });
+}
+let hAt = () => 0, occluders = [];
+function buildReal(P, D, bb, R, col) {
+  const T = REAL.terrain(D, bb); hAt = T.hAt;
+  const gtex = REAL.groundMap(D, P, bb, T.E, MOBILE ? 2048 : 4096);
+  const ground = new THREE.Mesh(T.geo, new THREE.MeshStandardMaterial({ map: gtex, roughness: 0.93, envMapIntensity: 0.45, emissiveMap: gtex, emissive: 0xffc27a, emissiveIntensity: 0 }));
+  ground.userData.street = true;
+  // planar UVs: the terrain's x/z map straight onto the painted ground
+  const pos = T.geo.attributes.position, uv = T.geo.attributes.uv; for (let i = 0; i < pos.count; i++) uv.setXY(i, pos.getX(i) / T.E + 0.5, 1 - (pos.getZ(i) / T.E + 0.5));
+  ground.receiveShadow = true; world.add(ground);
+  let lo = 1e9; for (const h of D.terrain.h) lo = Math.min(lo, h);
+  const w = REAL.water(D);
+  if (w) { world.add(w); waves = w.userData.waves; }
+  // beyond the 1.8 km data square: a neutral apron that fades into the haze
+  const apron = new THREE.Mesh(new THREE.RingGeometry(T.E * 0.5, 9000, 4, 1, Math.PI / 4), new THREE.MeshStandardMaterial({ color: 0xbfb7a3, roughness: 1 })); apron.rotation.x = -Math.PI / 2; apron.scale.set(Math.SQRT2, Math.SQRT2, 1); apron.position.y = w ? Math.max(lo, D.sea) - 1 : lo - 1; world.add(apron);
+  const bm = REAL.buildings(D, hAt, facMats, bb); bm.forEach(m => world.add(m));
+  occluders = bm.filter(m => !m.isInstancedMesh).concat([ground]);
+  REAL.vegetation(D, P, hAt, bb, MOBILE).forEach(m => world.add(m));
+  // traffic on the real street network
+  const L = REAL.lanes(D, bb), NC = L.length ? (MOBILE ? 60 : 120) : 0;
+  if (NC) {
+    const body = new THREE.BoxGeometry(4.3, 0.85, 1.85); body.translate(0, 0.62, 0); const cab = new THREE.BoxGeometry(2.3, 0.62, 1.68); cab.translate(-0.25, 1.35, 0);
+    cars = new THREE.InstancedMesh(mergeGeometries([body, cab]), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3, metalness: 0.45 }), NC);
+    const cc = [0xf4f4f4, 0x23262d, 0x9ea4ad, 0x7a1f24, 0x2d4f8a, 0xd6d1c6, 0x4b4f55, 0xf4f4f4, 0x9ea4ad];
+    const tot = L.reduce((a, l) => a + l.len * (l.main ? 2 : 1), 0);
+    for (let k = 0; k < NC; k++) { let r = R() * tot, lane = L[0]; for (const l of L) { r -= l.len * (l.main ? 2 : 1); if (r <= 0) { lane = l; break; } } const side = R() < 0.5 ? 1 : -1; carData.push({ lane, side, s: R() * lane.len, v: side * (lane.main ? 11 + R() * 6 : 6 + R() * 5) }); cars.setColorAt(k, col.set(cc[Math.floor(R() * cc.length)])); }
+    cars.castShadow = true; world.add(cars);
+  }
 }
 function buildTower(P, b, bi) {
   const slabMat = new THREE.MeshStandardMaterial({ color: 0xf4f2ee, roughness: 0.6, envMapIntensity: 0.6 });
@@ -348,21 +396,27 @@ function setTime() {
   renderer.toneMappingExposure = 0.36 + (0.2 - 0.07 * Math.max(0, Math.sin(el) - 0.4)) * day;
   const night = 1 - day;
   glassMat.emissiveIntensity = night * 1.6; cityMat.emissiveIntensity = night * 1.3;
-  world && world.traverse(o => { if (o.userData.night) o.material.emissiveIntensity = night * 0.9; });
+  if (facMats) Object.values(facMats).forEach(m => m.emissiveIntensity = night * m.userData.night);
+  if (bloom) { bloom.strength = 0.08 + 0.55 * night; bloom.threshold = 0.82 - 0.3 * night; }
+  world && world.traverse(o => { if (o.userData.night) o.material.emissiveIntensity = night * 0.9; if (o.userData.street) o.material.emissiveIntensity = night * 0.22; });
   scene.fog.color.setHSL(0.6 - 0.5 * dusk * day, 0.32, 0.1 + 0.62 * day - 0.1 * dusk);
   $("#p3Clock").textContent = String(Math.floor(S.hour)).padStart(2, "0") + ":" + String(Math.round((S.hour % 1) * 60) % 60).padStart(2, "0");
   const sunTxt = el < -0.02 ? "לילה" : el < 0.12 ? (S.hour < 12 ? "זריחה" : "שקיעה") : "גובה השמש " + Math.round(el * 180 / Math.PI) + "°";
   $("#p3SunTxt").textContent = sunTxt;
+  // daylight: a real captured sky (Poly Haven HDRI) for reflections and ambient; dusk/night: the analytic sky
+  if (hdrEnv && el > 0.2) { clearTimeout(envTimer); scene.environment = hdrEnv; scene.environmentIntensity = 0.55 + 0.35 * Math.min(1, el / 0.8); return; }
+  scene.environmentIntensity = 1;
   clearTimeout(envTimer); envTimer = setTimeout(() => { if (envRT) envRT.dispose(); envRT = pmrem.fromScene(envSky, 0, 0.1, 9000); scene.environment = envRT.texture; }, 60);
 }
 
 /* ---------------------------------------------------------- camera */
 let fly = null, idleAt = performance.now(), frame = 0;
-const occRay = new THREE.Raycaster(), tmp = new THREE.Vector3();
+const occRay = new THREE.Raycaster(), tmp = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
 function flyTo(pos, tgt, dur = 1.6, done) { if (REDUCED) dur = 0.01; fly = { p0: camera.position.clone(), t0: controls.target.clone(), p1: pos, t1: tgt, s: performance.now(), d: dur * 1000, done }; controls.autoRotate = false; }
 function home(dur) {
   let P = S.P, h = Math.max(...P.buildings.map(b => b.lobby + b.floors * FH)), span = Math.max(...P.buildings.map(b => Math.hypot(b.x, b.z) + b.w)), r = Math.max(170, h * 2.3, span * 3.2);
   const az = P.sea === "west" ? 0.55 : 0.9; if (camera.aspect < 1) r *= 1.15 / Math.max(0.45, camera.aspect) * 0.75;                                // from the south-east: sea and sunset behind the building
+  if (realD) { r = Math.max(250, h * 2.6, span * 3.4); let az2 = az; if (P.sea === "west") { az2 = Math.PI - 0.5; r = Math.max(r, h * 4); } if (camera.aspect < 1) r *= 1.25; r = Math.min(r, 640); flyTo(new THREE.Vector3(Math.cos(az2) * r, Math.max(150, h * 1.25 + 60), Math.sin(az2) * r), new THREE.Vector3(0, h * 0.35, 0), dur); return; }
   flyTo(new THREE.Vector3(Math.cos(az) * r, h * 0.55 + 34, Math.sin(az) * r), new THREE.Vector3(0, h * 0.4, 0), dur);
 }
 function loop() {
@@ -375,16 +429,17 @@ function loop() {
   if (S.mode === "aerial" && S.rot && !fly && !S.sel && now - idleAt > 9000) controls.autoRotate = true;
   controls.update();
   if (cars) { const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), qz = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI / 2), sc = new THREE.Vector3(1, 1, 1);
-    carData.forEach((c, k) => { c.s += c.v * dt; if (c.s > 600) c.s = c.lo; if (c.s < c.lo) c.s = 600; const p = c.ax === "x" ? new THREE.Vector3(c.s, 0.9, c.c) : new THREE.Vector3(c.c, 0.9, c.s); m4.compose(p, c.ax === "x" ? q : qz, sc); cars.setMatrixAt(k, m4); }); cars.instanceMatrix.needsUpdate = true; }
+    carData.forEach((c, k) => { if (c.lane) { c.s += c.v * dt; const [x, z, a] = REAL.along(c.lane, c.s, c.side); m4.compose(tmp.set(x, hAt(x, z), z), q.setFromAxisAngle(UP, a), sc); cars.setMatrixAt(k, m4); return; } c.s += c.v * dt; if (c.s > 600) c.s = c.lo; if (c.s < c.lo) c.s = 600; const p = c.ax === "x" ? new THREE.Vector3(c.s, 0.9, c.c) : new THREE.Vector3(c.c, 0.9, c.s); m4.compose(p, c.ax === "x" ? q : qz, sc); cars.setMatrixAt(k, m4); }); cars.instanceMatrix.needsUpdate = true; }
   if (sky.material.uniforms.time) sky.material.uniforms.time.value += dt;
-  renderer.render(scene, camera);
+  if (waves) { waves.offset.x += dt * 0.004; waves.offset.y += dt * 0.0025; }
+  composer.render(dt);
   const w = renderer.domElement.clientWidth, h = renderer.domElement.clientHeight, v = new THREE.Vector3();
   const occ = (frame++ % 12) === 0;
   labels.forEach(L => {
     v.copy(L.pos).project(camera); const on = v.z < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1 && (L.cls !== "poi" || S.pois) && S.mode === "aerial";
     L.d.style.display = on ? "" : "none"; if (!on) return;
     L.d.style.transform = `translate(${(v.x + 1) / 2 * w}px,${(1 - v.y) / 2 * h}px)`;
-    if (occ && L.cls === "poi") { const d = L.pos.distanceTo(camera.position); occRay.set(camera.position, tmp.copy(L.pos).sub(camera.position).normalize()); occRay.far = d; L.d.classList.toggle("hid", occRay.intersectObjects(unitMeshes, false).length > 0); }
+    if (occ && L.cls === "poi") { const d = L.pos.distanceTo(camera.position); occRay.set(camera.position, tmp.copy(L.pos).sub(camera.position).normalize()); occRay.far = d; L.d.classList.toggle("hid", occRay.intersectObjects(occluders, false).length > 0); }
   });
   const dir = new THREE.Vector3().subVectors(controls.target, camera.position); $("#p3Needle").style.transform = `rotate(${-Math.atan2(dir.x, -dir.z) * 180 / Math.PI}deg)`;
 }
@@ -539,8 +594,9 @@ function paintPanel() {
       '</form><p class="p3-count" id="p3Count"></p><ol class="p3-list" id="p3List"></ol></section>' +
     '<section class="p3-pane" data-t="floor" hidden id="p3FloorPane"></section>' +
     '<section class="p3-pane" data-t="loc" hidden><iframe class="p3-map" title="מפה" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=' + (P.lon - 0.012) + "%2C" + (P.lat - 0.008) + "%2C" + (P.lon + 0.012) + "%2C" + (P.lat + 0.008) + "&layer=mapnik&marker=" + P.lat + "%2C" + P.lon + '"></iframe>' +
-      '<ul class="p3-pois">' + P.pois.map(p => '<li><span class="i">' + esc(p.i) + "</span>" + esc(p.n) + "<b>" + esc(p.d) + "</b></li>").join("") + "</ul>" +
-      '<p class="p3-hint">השכונה והמיקום אמיתיים. הבניינים מסביב בסצנה הם המחשה ולא מיפוי מדויק של הרחוב.</p>' +
+      '<ul class="p3-pois">' + P.pois.map(p => '<li><span class="i">' + esc(p.i) + "</span>" + (p.c && p.c !== p.n ? "<small>" + esc(p.c) + "</small> " : "") + esc(p.n) + "<b>" + esc(p.d) + "</b></li>").join("") + "</ul>" +
+      (realD ? '<p class="p3-hint">הסביבה בסצנה בנויה מנתונים אמיתיים: כל בניין, רחוב, פארק וחוף מ־OpenStreetMap, והתבליט מנתוני גובה לוויניים. המרחקים נמדדו בקו אווירי. בניינים שלא סומן להם גובה במפה קיבלו גובה משוער לפי מספר הקומות או הסוג. הבניין של הפרויקט עצמו הוא הדמיה.</p><p class="p3-attr">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · תבליט: AWS Terrain Tiles · שמיים: <a href="https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky" target="_blank" rel="noopener">Poly Haven</a> (CC0)</p>'
+        : '<p class="p3-hint">השכונה והמיקום אמיתיים. הבניינים מסביב בסצנה הם המחשה ולא מיפוי מדויק של הרחוב.</p>') +
       '<a class="p3-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + P.lat + "," + P.lon + '">פתיחה ב־Google Maps ←</a></section>' +
     '<section class="p3-pane" data-t="spec" hidden><dl class="p3-spec">' + P.spec.map(s => "<div><dt>" + esc(s[0]) + "</dt><dd>" + esc(s[1]) + "</dd></div>").join("") + "</dl>" +
       '<h4>בפרויקט</h4><ul class="p3-amen">' + P.amen.map(a => "<li>" + esc(a) + "</li>").join("") + "</ul>" +
@@ -593,8 +649,27 @@ function wireDock() {
 }
 function setHash() { const h = "#p=" + S.P.id + (S.sel ? "&u=" + S.sel.id : ""); try { history.replaceState(null, "", h); } catch (e) {} }
 
-function loadProject(id, unitId) {
-  const P = PROJECTS.find(p => p.id === id) || PROJECTS[0];
+function getData(id) {
+  if (!DATA[id]) DATA[id] = fetch("assets/p3d/osm/" + id + ".json").then(r => r.ok ? r.json() : null).catch(() => null);
+  return DATA[id];
+}
+const KM = d => d < 1000 ? d + " מ׳" : (d / 1000).toFixed(1) + " ק״מ";
+function applyData(P, D) {
+  realD = D;
+  if (!D) { controls.maxDistance = 1100; scene.fog.near = 1100; scene.fog.far = 4200; return; }
+  if (!P.pois0) P.pois0 = P.pois;
+  P.lat = D.lat; P.lon = D.lon;
+  P.pois = D.pois.map(p => ({ n: p.n === p.c ? p.c : p.n, c: p.c, d: KM(p.d), dm: p.d, x: p.x, z: p.z, i: p.i, k: p.k }));
+  controls.maxDistance = 720; scene.fog.near = 650; scene.fog.far = 2300;
+}
+let loadSeq = 0;
+async function loadProject(id, unitId) {
+  const seq = ++loadSeq, P0 = PROJECTS.find(p => p.id === id) || PROJECTS[0];
+  document.body.classList.add("p3-busy");
+  const D = await getData(P0.id); if (seq !== loadSeq) return;
+  document.body.classList.remove("p3-busy");
+  applyData(P0, D);
+  const P = P0;
   S.P = P; S.sel = null; S.floor = null; S.filt = null; S.bld = 0; exitView(true);
   S.units = buildUnits(P);
   buildWorld(P); setTime(); paintPanel(); paintStack(); paintCard(); showTab("ov"); document.body.classList.remove("p3-sheet-open");
@@ -613,10 +688,9 @@ function boot() {
   $$("#p3Projects button").forEach(b => b.onclick = () => loadProject(b.dataset.p));
   init(); wireDock();
   const hp = new URLSearchParams(location.hash.slice(1));
-  loadProject(hp.get("p") || PROJECTS[0].id, hp.get("u"));
-  requestAnimationFrame(() => setTimeout(() => $("#p3Load").classList.add("done"), 350));
+  loadProject(hp.get("p") || PROJECTS[0].id, hp.get("u")).then(() => requestAnimationFrame(() => setTimeout(() => $("#p3Load").classList.add("done"), 350)));
   const RAW = "https://raw.githubusercontent.com/devopsdevopshaim-wq/housing-system/live-data/live.json";
   fetch(RAW, { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).catch(() => fetch("assets/data/live.json").then(r => r.json())).then(j => { S.rates = j; if (S.sel) paintCard(); }).catch(() => {});
-  window.DF_P3D = { S, selectUnit, enterView, exitView, loadProject, camera, controls };
+  window.DF_P3D = { S, selectUnit, enterView, exitView, loadProject, camera, controls, get real() { return realD; }, get renderer() { return renderer; } };
 }
 boot();
