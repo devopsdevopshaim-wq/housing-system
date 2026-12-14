@@ -1,0 +1,4712 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-14T09:37:21Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 11125454973,
+  "lat": 32.0421438,
+  "lon": 34.7570772,
+  "tags": {
+    "light_rail": "yes",
+    "name": "איסקוב",
+    "name:ar": "إسكوف",
+    "name:en": "Isakov",
+    "name:he": "איסקוב",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "light_rail",
+    "wikidata": "Q130464828"
+  }
+},
+{
+  "type": "node",
+  "id": 11125454976,
+  "lat": 32.0460687,
+  "lon": 34.7583647,
+  "tags": {
+    "light_rail": "yes",
+    "name": "ארליך",
+    "name:ar": "إيرليخ",
+    "name:en": "Ehrlich",
+    "name:he": "ארליך",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "light_rail",
+    "wikidata": "Q130397552"
+  }
+},
+{
+  "type": "node",
+  "id": 11132682253,
+  "lat": 32.0502580,
+  "lon": 34.7589515,
+  "tags": {
+    "light_rail": "yes",
+    "name": "אצטדיון בלומפילד",
+    "name:ar": "ملعب بلومفيلد",
+    "name:en": "Bloomfield Stadium",
+    "name:he": "אצטדיון בלומפילד",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "light_rail",
+    "wikidata": "Q106846496",
+    "wikipedia": "he:תחנת אצטדיון בלומפילד",
+    "wikipedia:he": "תחנת אצטדיון בלומפילד"
+  }
+},
+{
+  "type": "node",
+  "id": 3978658307,
+  "lat": 32.0370402,
+  "lon": 34.7764147,
+  "tags": {
+    "name": "צומת חולון",
+    "name:en": "Holon Junction",
+    "name:he": "צומת חולון",
+    "public_transport": "station",
+    "railway": "station",
+    "train": "yes",
+    "website": "https://www.rail.co.il/HE/Stations/Pages/4640.aspx",
+    "wheelchair": "yes",
+    "wikidata": "Q2919536",
+    "wikipedia": "he:תחנת הרכבת צומת חולון",
+    "wikipedia:he": "תחנת הרכבת צומת חולון"
+  }
+},
+{
+  "type": "node",
+  "id": 2821371239,
+  "lat": 32.0551514,
+  "lon": 34.7597800,
+  "tags": {
+    "alt_name": "AM:PM City Market",
+    "alt_name:he": "אמפם;אמ:פמ;אמ:פם;אמפמ",
+    "brand": "AM:PM",
+    "brand:wikidata": "Q6891113",
+    "brand:wikipedia": "en:Ampm",
+    "fixme": "name, name:en mismatch. Flagged by SafwatHalaby_bot-nameCopy",
+    "name": "AM:PM",
+    "name:en": "AM:PM",
+    "opening_hours": "24/7",
+    "operator": "AM:PM",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 4549181492,
+  "lat": 32.0564268,
+  "lon": 34.7571624,
+  "tags": {
+    "name:en": "supermarket",
+    "opening_hours": "24/7",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 11132682256,
+  "lat": 32.0544983,
+  "lon": 34.7595214,
+  "tags": {
+    "light_rail": "yes",
+    "name": "שלמה",
+    "name:ar": "شلومو",
+    "name:en": "Shalma",
+    "name:he": "שלמה",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "light_rail"
+  }
+},
+{
+  "type": "node",
+  "id": 12144819446,
+  "lat": 32.0547642,
+  "lon": 34.7599689,
+  "tags": {
+    "addr:city": "תל־אביב–יפו",
+    "addr:housenumber": "2",
+    "addr:street": "דרך שלמה",
+    "amenity": "pharmacy",
+    "brand": "GOOD PHARM",
+    "brand:wikidata": "Q59506754",
+    "drive_through": "no",
+    "healthcare": "pharmacy",
+    "name": "GOOD PHARM",
+    "name:he": "גוד פארם",
+    "phone": "+972 3 728 3090",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13895738336,
+  "lat": 32.0565261,
+  "lon": 34.7595979,
+  "tags": {
+    "addr:city": "תל אביב-יפו",
+    "addr:housenumber": "4",
+    "addr:street": "שדרות ירושלים",
+    "alt_name": "Tiv Ta'am",
+    "brand": "Tiv Ta'am",
+    "brand:wikidata": "Q2903718",
+    "name": "טיב טעם",
+    "name:en": "Tiv Taam",
+    "name:he": "טיב טעם",
+    "name:ru": "Тив Та'ам",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 14322115329,
+  "lat": 32.0551467,
+  "lon": 34.7591604,
+  "tags": {
+    "name": "GreenMarket",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 2266173305,
+  "lat": 32.0532536,
+  "lon": 34.7603892,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "קופת חולים כללית",
+    "name:en": "Kupat Holim Clalit",
+    "name:he": "קופת חולים כללית",
+    "operator": "כללית",
+    "operator:en": "Clalit Healthcare Services",
+    "operator:he": "כללית",
+    "operator:wikidata": "Q2028422"
+  }
+},
+{
+  "type": "node",
+  "id": 4313243892,
+  "lat": 32.0538863,
+  "lon": 34.7649389,
+  "tags": {
+    "addr:housenumber": "27",
+    "addr:street": "שלבים",
+    "name": "סופר ברקת",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 8537137960,
+  "lat": 32.0550296,
+  "lon": 34.7667273,
+  "tags": {
+    "name": "Seven Express",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 12809540389,
+  "lat": 32.0550773,
+  "lon": 34.7662934,
+  "tags": {
+    "addr:city": "תל אביב-יפו",
+    "addr:housenumber": "43",
+    "addr:street": "דרך שלמה",
+    "amenity": "clinic",
+    "contact:whatsapp": "972502602700",
+    "healthcare": "clinic",
+    "level": "1",
+    "name": "כללית",
+    "name:en": "Clalit",
+    "operator": "כללית",
+    "operator:en": "Clalit Healthcare Services",
+    "operator:he": "כללית",
+    "operator:type": "private",
+    "operator:wikidata": "Q2028422",
+    "phone": "+972 3 717 7200",
+    "website": "https://www.clalit.co.il/he/sefersherut/pages/clinicdetails.aspx?ddeptcode=23370"
+  }
+},
+{
+  "type": "node",
+  "id": 2079194738,
+  "lat": 32.0551150,
+  "lon": 34.7672840,
+  "tags": {
+    "addr:city": "תל אביב-יפו",
+    "addr:housenumber": "55",
+    "addr:street": "שלמה",
+    "branch": "city",
+    "brand": "Victory",
+    "brand:wikidata": "Q6564842",
+    "name": "Victory",
+    "name:en": "Victory",
+    "name:he": "ויקטורי",
+    "name:ru": "Виктори",
+    "opening_hours": "Su-Th 07:00-23:00; Fr 07:00-(sunset-02:00)",
+    "shop": "supermarket",
+    "source": "Tel Aviv municipality"
+  }
+},
+{
+  "type": "node",
+  "id": 2862959860,
+  "lat": 32.0564862,
+  "lon": 34.7696627,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "בית כנסת יוסף ובנימין שושנה",
+    "name:he": "בית כנסת יוסף ובנימין שושנה",
+    "religion": "jewish"
+  }
+},
+{
+  "type": "node",
+  "id": 4570441513,
+  "lat": 32.0560933,
+  "lon": 34.7721499,
+  "tags": {
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 8537137963,
+  "lat": 32.0563278,
+  "lon": 34.7696775,
+  "tags": {
+    "addr:city": "תל אביב-יפו",
+    "addr:housenumber": "27",
+    "addr:place": "פלורנטין",
+    "brand": "Shufersal Express",
+    "brand:wikidata": "Q4523181",
+    "name": "שופרסל אקספרס",
+    "name:en": "Shufersal Express",
+    "name:he": "שופרסל אקספרס",
+    "name:ru": "Шуферсаль Экспресс",
+    "opening_hours": "Su-Th 06:30-22:00; Fr 07:00-16:00; Sa 19:00-22:00",
+    "phone": "+972 3 631 9489",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 8537137964,
+  "lat": 32.0561673,
+  "lon": 34.7687749,
+  "tags": {
+    "addr:city": "תל אביב-יפו",
+    "addr:housenumber": "18",
+    "addr:place": "פלורנטין",
+    "amenity": "pharmacy",
+    "brand": "GOOD PHARM",
+    "brand:wikidata": "Q110739707",
+    "brand:wikipedia": "he:גוד פארם",
+    "healthcare": "pharmacy",
+    "name": "GOOD PHARM",
+    "name:en": "GOOD PHARM",
+    "name:he": "גוד פארם",
+    "phone": "+972 3 743 2280",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 8537137966,
+  "lat": 32.0548624,
+  "lon": 34.7707349,
+  "tags": {
+    "addr:city": "תל אביב",
+    "addr:housenumber": "114",
+    "addr:street": "הרצל",
+    "alt_name": "AM:PM City Market",
+    "brand": "AM:PM",
+    "brand:wikidata": "Q6891113",
+    "brand:wikipedia": "en:Ampm",
+    "check_date": "2026-09-14",
+    "diet:kosher": "yes",
+    "name": "AM:PM",
+    "name:en": "ampm",
+    "opening_hours": "24/7",
+    "phone": "+972 73 229 2311",
+    "shop": "supermarket",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 8648783680,
+  "lat": 32.0566260,
+  "lon": 34.7672196,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "היכל מנחם",
+    "religion": "jewish"
+  }
+},
+{
+  "type": "node",
+  "id": 10178677372,
+  "lat": 32.0546897,
+  "lon": 34.7723668,
+  "tags": {
+    "name": "רמי לוי בשכונה",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 12102422418,
+  "lat": 32.0563351,
+  "lon": 34.7707408,
+  "tags": {
+    "addr:city": "תל אביב-יפו",
+    "addr:housenumber": "41",
+    "addr:place": "פלורנטין",
+    "amenity": "pharmacy",
+    "brand": "Super-Pharm",
+    "brand:en": "Super-Pharm",
+    "brand:he": "סופר-פארם",
+    "brand:wikidata": "Q13220217",
+    "contact:email": "florentinephrm@super-pharm.co.il",
+    "drive_through": "no",
+    "fax": "+972 77 888 1891",
+    "healthcare": "pharmacy",
+    "name": "Super-Pharm",
+    "name:ar": "سوبير فارم",
+    "name:en": "Super-Pharm",
+    "name:he": "סופר-פארם",
+    "name:ru": "Супер-Фарм",
+    "opening_hours": "Su-Th 08:30-23:00; Fr 08:00-17:30; Sa (Sunset+00:48)-23:30",
+    "phone": "+972 77 888 1890",
+    "website": "https://shop.super-pharm.co.il/branches/branchPage?code=189"
+  }
+},
+{
+  "type": "node",
+  "id": 12111434800,
+  "lat": 32.0536675,
+  "lon": 34.7706677,
+  "tags": {
+    "addr:city": "תל אביב-יפו",
+    "addr:housenumber": "124",
+    "addr:street": "הרצל",
+    "contact:facebook": "66supersix66",
+    "name": "Supersix",
+    "name:en": "Supersix",
+    "name:he": "סופר סיקס",
+    "phone": "+972 3 527 7773",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 12135746812,
+  "lat": 32.0547301,
+  "lon": 34.7689298,
+  "tags": {
+    "addr:city": "תל אביב-יפו",
+    "addr:housenumber": "54",
+    "addr:street": "דרך שלמה",
+    "contact:instagram": "superbareket",
+    "name": "סופר ברקת",
+    "name:en": "Super Bareket",
+    "name:he": "סופר ברקת",
+    "opening_hours": "Su-Tu 07:30-21:00; We-Th 07:30-22:00; Fr 07:30-(sunset-02:00)",
+    "phone": "+972 3 624 4490",
+    "shop": "supermarket",
+    "website": "https://super-bareket.co.il/"
+  }
+},
+{
+  "type": "node",
+  "id": 8537137957,
+  "lat": 32.0576594,
+  "lon": 34.7645910,
+  "tags": {
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 11133645848,
+  "lat": 32.0583410,
+  "lon": 34.7627699,
+  "tags": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/a/af/IHM_אליפלט.jpeg",
+    "light_rail": "yes",
+    "name": "אליפלט",
+    "name:ar": "إليبيلت",
+    "name:en": "Elifelet",
+    "name:he": "אליפלט",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "light_rail",
+    "wheelchair": "yes",
+    "wikidata": "Q97208382"
+  }
+},
+{
+  "type": "node",
+  "id": 2079190535,
+  "lat": 32.0619930,
+  "lon": 34.7677170,
+  "tags": {
+    "addr:housenumber": "5",
+    "addr:street": "לילינבלום",
+    "amenity": "place_of_worship",
+    "architect": "Yehuda Magidovich",
+    "check_date": "2026-01-30",
+    "name": "קול יהודה",
+    "name:en": "Kol Yehuda Synagogue",
+    "name:he": "קול יהודה",
+    "religion": "jewish",
+    "wikidata": "Q61870652"
+  }
+},
+{
+  "type": "node",
+  "id": 2862959838,
+  "lat": 32.0572208,
+  "lon": 34.7683035,
+  "tags": {
+    "addr:housenumber": "15",
+    "addr:street": "פרנקל ידידיה",
+    "alt_name": "AM:PM City Market",
+    "brand": "AM:PM",
+    "brand:wikidata": "Q6891113",
+    "brand:wikipedia": "he:רשת AM:PM",
+    "diet:kosher": "yes",
+    "name": "AM:PM",
+    "name:en": "AM:PM",
+    "name:he": "AM:PM",
+    "opening_hours": "24/7",
+    "shop": "supermarket",
+    "website": "https://www.ampm.co.il/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2862959859,
+  "lat": 32.0572421,
+  "lon": 34.7685901,
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "jewish"
+  }
+},
+{
+  "type": "node",
+  "id": 9745625840,
+  "lat": 32.0580170,
+  "lon": 34.7709314,
+  "tags": {
+    "addr:city": "תל אביב",
+    "addr:housenumber": "61",
+    "addr:street": "הרצל",
+    "alt_name": "AM:PM City Market",
+    "brand": "AM:PM",
+    "brand:wikidata": "Q6891113",
+    "diet:kosher": "yes",
+    "name": "AM:PM",
+    "opening_hours": "Mo-Su 07:00-23:00",
+    "phone": "+972 73 200 6662",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 10866619321,
+  "lat": 32.0595210,
+  "lon": 34.7726947,
+  "tags": {
+    "amenity": "place_of_worship",
+    "check_date": "2025-12-01",
+    "name": "בית הכנסת אליהו הנביא",
+    "name:he": "בית הכנסת אליהו הנביא",
+    "religion": "jewish"
+  }
+},
+{
+  "type": "node",
+  "id": 10933647226,
+  "lat": 32.0620391,
+  "lon": 34.7732911,
+  "tags": {
+    "amenity": "pharmacy",
+    "brand": "GOOD PHARM",
+    "brand:wikidata": "Q59506754",
+    "healthcare": "pharmacy",
+    "name": "GOOD PHARM",
+    "name:he": "גוד פארם",
+    "opening_hours": "Su-Th 08:00-23:00; Fr 08:00-17:00; PH,Sa 20:00-23:00"
+  }
+},
+{
+  "type": "node",
+  "id": 12073954598,
+  "lat": 32.0588940,
+  "lon": 34.7705294,
+  "tags": {
+    "addr:city": "Tel Aviv",
+    "addr:housenumber": "50",
+    "addr:street": "מטלון",
+    "brand:wikidata": "Q117359485",
+    "brand:wikipedia": "he:סופר יודה",
+    "contact:facebook": "superyudaofficial",
+    "diet:kosher": "yes",
+    "name": "סופר יודה",
+    "name:en": "Super Yuda",
+    "name:he": "סופר יודה",
+    "opening_hours": "24/7",
+    "shop": "supermarket",
+    "website": "https://www.yuda.co.il/"
+  }
+},
+{
+  "type": "node",
+  "id": 12083790066,
+  "lat": 32.0634535,
+  "lon": 34.7692783,
+  "tags": {
+    "addr:city": "תל אביב-יפו",
+    "addr:housenumber": "14",
+    "addr:street": "אחד העם",
+    "name": "יוחננוף",
+    "name:en": "Yochananof",
+    "name:he": "יוחננוף",
+    "opening_hours": "Su-Th 09:00-20:30; summer: Fr 09:00-15:00; winter: Fr 09:00-13:30",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 12090743599,
+  "lat": 32.0585160,
+  "lon": 34.7685503,
+  "tags": {
+    "addr:city": "תל אביב-יפו",
+    "addr:housenumber": "2",
+    "addr:street": "מטלון",
+    "contact:instagram": "supermaimon.tlv",
+    "diet:kosher": "yes",
+    "name": "סופר אל הים",
+    "name:en": "Super Maimon",
+    "name:he": "סופר מימון",
+    "phone": "+972 3 689 1894",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 12104199552,
+  "lat": 32.0573183,
+  "lon": 34.7695712,
+  "tags": {
+    "addr:city": "תל אביב-יפו",
+    "addr:housenumber": "29",
+    "addr:street": "הרב יצחק ידידיה פרנקל",
+    "amenity": "pharmacy",
+    "branch": "https://www.miryamswell.com/",
+    "contact:facebook": "Miryamswell",
+    "contact:instagram": "miryam.pharmacy",
+    "drive_through": "no",
+    "healthcare": "pharmacy",
+    "name": "Miryam",
+    "name:en": "Miryam",
+    "name:he": "מרים",
+    "opening_hours": "Su-Th 09:00-21:00; Fr 09:00-15:00",
+    "phone": "+972 3 770 7520"
+  }
+},
+{
+  "type": "node",
+  "id": 12106424803,
+  "lat": 32.0616119,
+  "lon": 34.7720085,
+  "tags": {
+    "addr:city": "תל אביב-יפו",
+    "addr:housenumber": "40",
+    "addr:street": "יהודה הלוי",
+    "branch": "City",
+    "brand": "Victory",
+    "brand:wikidata": "Q6564842",
+    "name": "Victory",
+    "name:en": "Victory",
+    "name:he": "ויקטורי",
+    "name:ru": "Виктори",
+    "opening_hours": "Su-Tu 07:00-23:00; We 07:00-20:00; Th 07:00-23:00; Fr 07:00-(sunrise-02:00)",
+    "phone": "+972 74 715 7185",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 12114357371,
+  "lat": 32.0627986,
+  "lon": 34.7706529,
+  "tags": {
+    "addr:city": "תל אביב-יפו",
+    "addr:housenumber": "14",
+    "addr:street": "שדרות רוטשילד",
+    "branch": "city",
+    "brand": "Victory",
+    "brand:wikidata": "Q6564842",
+    "name": "Victory",
+    "name:en": "Victory",
+    "name:he": "ויקטורי",
+    "name:ru": "Виктори",
+    "opening_hours": "Su-Th 07:00-23:00; Fr 07:00-(sunset-02:00)",
+    "phone": "+972 74 715 7181",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 13809175386,
+  "lat": 32.0618091,
+  "lon": 34.7676789,
+  "tags": {
+    "amenity": "clinic",
+    "name": "המרכז הרפואי נווה צדק"
+  }
+},
+{
+  "type": "node",
+  "id": 5605064590,
+  "lat": 32.0535073,
+  "lon": 34.7774236,
+  "tags": {
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 5605064594,
+  "lat": 32.0533662,
+  "lon": 34.7775168,
+  "tags": {
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 5639971847,
+  "lat": 32.0549785,
+  "lon": 34.7757019,
+  "tags": {
+    "brand": "City Market",
+    "brand:wikidata": "Q5123299",
+    "brand:wikipedia": "en:City Market (US grocery store chain)",
+    "name": "City Market",
+    "name:en": "City Market",
+    "shop": "supermarket",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3978658308,
+  "lat": 32.0541496,
+  "lon": 34.7848015,
+  "tags": {
+    "name": "תל אביב - ההגנה",
+    "name:en": "Tel Aviv - HaHagana",
+    "name:he": "תל אביב - ההגנה",
+    "public_transport": "station",
+    "railway": "station",
+    "train": "yes",
+    "website": "https://www.rail.co.il/stations/tel-aviv-hahagana",
+    "wheelchair": "yes",
+    "wikidata": "Q1840615",
+    "wikipedia": "he:תחנת הרכבת תל אביב ההגנה",
+    "wikipedia:he": "תחנת הרכבת תל אביב ההגנה"
+  }
+},
+{
+  "type": "node",
+  "id": 3237102677,
+  "lat": 32.0624411,
+  "lon": 34.7734427,
+  "tags": {
+    "alt_name": "AM:PM City Market",
+    "alt_name:he": "אמפם;אמ:פמ;אמ:פם;אמפמ",
+    "brand": "AM:PM",
+    "brand:wikidata": "Q6891113",
+    "brand:wikipedia": "he:רשת AM:PM",
+    "name": "AM:PM",
+    "name:en": "AM:PM",
+    "name:he": "AM:PM",
+    "opening_hours": "24/7",
+    "shop": "supermarket",
+    "website": "https://www.ampm.co.il/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4918918922,
+  "lat": 32.0596679,
+  "lon": 34.7738029,
+  "tags": {
+    "addr:city": "תל אביב",
+    "addr:housenumber": "11",
+    "addr:postcode": "66858",
+    "addr:street": "העלייה",
+    "amenity": "pharmacy",
+    "email": "doc.miniely@gmail.com",
+    "healthcare": "pharmacy",
+    "name": "בית מרקחת מיניאלי",
+    "name:en": "Miniely`s pharmacy",
+    "name:he": "בית מרקחת מיניאלי",
+    "opening_hours": "Su-Th 08:00-18:00; Fr 08:00-14:00",
+    "operator": "doc.miniely",
+    "phone": "+972-3-639-7777",
+    "website": "http://www.minielymedicine.co.il",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 5076081316,
+  "lat": 32.0613739,
+  "lon": 34.7754964,
+  "tags": {
+    "addr:city": "תל אביב",
+    "addr:housenumber": "11",
+    "addr:street": "החשמל",
+    "alt_name": "City Market",
+    "alt_name:he": "אמפם;אמ:פמ;אמ:פם;אמפמ",
+    "brand": "AM:PM",
+    "brand:wikidata": "Q6891113",
+    "brand:wikipedia": "he:רשת AM:PM",
+    "check_date": "2026-03-24",
+    "name": "City Market",
+    "name:en": "City Market",
+    "name:he": "City Market",
+    "opening_hours": "24/7",
+    "phone": "+972 73-229-2353",
+    "shop": "supermarket",
+    "source": "https://www.ampm.co.il/map",
+    "toilets:access": "private"
+  }
+},
+{
+  "type": "node",
+  "id": 6975006460,
+  "lat": 32.0628273,
+  "lon": 34.7766883,
+  "tags": {
+    "addr:city": "Tel Aviv-Yafo",
+    "addr:housenumber": "15",
+    "addr:street": "Mikve Israel St",
+    "air_conditioning": "yes",
+    "level": "0",
+    "name": "Berlin Levontin",
+    "name:en": "Berlin Levontin",
+    "opening_hours": "24/7",
+    "payment:american_express": "yes",
+    "payment:cash": "yes",
+    "payment:coins": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "phone": "+972 03 9743666",
+    "shop": "supermarket",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11124763767,
+  "lat": 32.0627053,
+  "lon": 34.7748797,
+  "tags": {
+    "light_rail": "yes",
+    "name": "אלנבי",
+    "name:ar": "اللنبي",
+    "name:en": "Allenby",
+    "name:he": "אלנבי",
+    "operator": "Tevel Metro",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "light_rail",
+    "wikidata": "Q50275914"
+  }
+},
+{
+  "type": "node",
+  "id": 12104942465,
+  "lat": 32.0593390,
+  "lon": 34.7758806,
+  "tags": {
+    "addr:city": "תל אביב-יפו",
+    "addr:housenumber": "29",
+    "addr:street": "י.ל. פרץ",
+    "alt_name": "AM:PM City Market",
+    "alt_name:he": "אמפם;אמ:פמ;אמ:פם;אמפמ",
+    "brand": "AM:PM",
+    "brand:wikidata": "Q6891113",
+    "check_date:opening_hours": "2026-03-28",
+    "name": "AM:PM",
+    "opening_hours": "Su-Sa 07:00-23:00",
+    "payment:cash": "yes",
+    "payment:cibus": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+972 73 229 2333",
+    "shop": "supermarket",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13664780840,
+  "lat": 32.0590219,
+  "lon": 34.7736584,
+  "tags": {
+    "addr:city": "תל אביב-יפו",
+    "addr:housenumber": "17",
+    "addr:street": "העלייה",
+    "contact:facebook": "mamaonlineco",
+    "contact:instagram": "mama.specialmarket",
+    "delivery": "yes",
+    "name": "Mama",
+    "name:he": "מאמא",
+    "opening_hours": "Su-Th 08:00-21:00; Fr 08:00-19:00; Sa 09:00-18:00",
+    "phone": "+972 54 641 1531",
+    "shop": "supermarket",
+    "website": "https://www.mamaonline.co.il/"
+  }
+},
+{
+  "type": "node",
+  "id": 14245550245,
+  "lat": 32.0579429,
+  "lon": 34.7748605,
+  "tags": {
+    "amenity": "clinic",
+    "name": "מכבי"
+  }
+},
+{
+  "type": "node",
+  "id": 1644604311,
+  "lat": 32.0649132,
+  "lon": 34.7711251,
+  "tags": {
+    "addr:housenumber": "47",
+    "addr:street": "נחלת בנימין",
+    "alt_name:en": "Tiv Ta'am",
+    "brand": "Tiv Ta'am",
+    "brand:wikidata": "Q2903718",
+    "brand:wikipedia": "en:Tiv Ta'am",
+    "name": "טיב טעם",
+    "name:en": "Tiv Taam",
+    "name:he": "טיב טעם",
+    "name:ru": "Тив Та'ам",
+    "opening_hours": "Mo-Su 08:00-24:00",
+    "shop": "supermarket",
+    "website": "https://www.tivtaam.co.il",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1989338301,
+  "lat": 32.0693289,
+  "lon": 34.7727585,
+  "tags": {
+    "alt_name": "AM:PM City Market",
+    "alt_name:en": "AM:PM City Market",
+    "alt_name:he": "אמפם;אמ:פמ;אמ:פם;אמפמ",
+    "brand": "AM:PM",
+    "brand:wikidata": "Q6891113",
+    "brand:wikipedia": "he:רשת AM:PM",
+    "name": "AM:PM",
+    "name:en": "AM:PM",
+    "name:he": "AM:PM",
+    "shop": "supermarket",
+    "website": "https://www.ampm.co.il/"
+  }
+},
+{
+  "type": "node",
+  "id": 2078968182,
+  "lat": 32.0679000,
+  "lon": 34.7726820,
+  "tags": {
+    "addr:city": "תל אביב-יפו",
+    "addr:housenumber": "10",
+    "addr:postcode": "6521124",
+    "addr:street": "בלפור",
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "מרכז רפואי ת\"א-בלפור",
+    "name:en": "Maccabi Tel Aviv-Balfour Medical Center",
+    "name:he": "מרכז רפואי ת\"א-בלפור",
+    "operator": "מכבי שירותי בריאות",
+    "phone": "03-5630333",
+    "source": "Tel Aviv municipality",
+    "website": "https://serguide.maccabi4u.co.il/heb/medicalcentres/medicalcentressearchresults/medicalcentresinfopage/?ItemKeyIndex=4A3B38D117B700BEC274EEB990EEAAA2&RequestId=00000000-0000-0000-0005-000000000085"
+  }
+},
+{
+  "type": "node",
+  "id": 2079005319,
+  "lat": 32.0700275,
+  "lon": 34.7730140,
+  "tags": {
+    "addr:city": "תל אביב-יפו",
+    "addr:housenumber": "19א",
+    "addr:street": "מרכז בעלי מלאכה",
+    "amenity": "kindergarten",
+    "check_date:currency:XBT": "2023-01-18",
+    "currency:XBT": "yes",
+    "name": "michal kindergarden",
+    "name:en": "michal kindergarden",
+    "name:he": "גן מיכל",
+    "phone": "052-7026249",
+    "source": "Tel Aviv municipality",
+    "website": "http://gan-michal-tel-aviv.blogspot.co.il/"
+  }
+},
+{
+  "type": "node",
+  "id": 3610419430,
+  "lat": 32.0644004,
+  "lon": 34.7694089,
+  "tags": {
+    "addr:city": "תל אביב-יפו",
+    "addr:housenumber": "9",
+    "addr:street": "אחד העם",
+    "alt_name": "AM:PM City Market",
+    "alt_name:he": "אמפם;אמ:פמ;אמ:פם;אמפמ",
+    "brand": "AM:PM",
+    "brand:wikidata": "Q6891113",
+    "brand:wikipedia": "he:רשת AM:PM",
+    "check_date": "2025-12-02",
+    "name": "AM:PM",
+    "name:en": "AM:PM",
+    "name:he": "AM:PM",
+    "opening_hours": "24/7",
+    "phone": "+972 54 543 8125;+972 73 229 2312",
+    "shop": "supermarket",
+    "website": "https://www.ampm.co.il/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3993974055,
+  "lat": 32.0644734,
+  "lon": 34.7699118,
+  "tags": {
+    "addr:city": "תל אביב-יפו",
+    "addr:housenumber": "9",
+    "addr:street": "אחד העם",
+    "amenity": "pharmacy",
+    "brand": "Super-Pharm",
+    "brand:en": "Super-Pharm",
+    "brand:he": "סופר-פארם",
+    "brand:wikidata": "Q13220217",
+    "brand:wikipedia": "en:Super-Pharm",
+    "check_date": "2025-12-02",
+    "drive_through": "no",
+    "email": "EitanF@Super-Pharm.co.il",
+    "fax": "+972 77 888 1721",
+    "healthcare": "pharmacy",
+    "name": "Super-Pharm",
+    "name:ar": "سوبير فارم",
+    "name:en": "Super-Pharm",
+    "name:he": "סופר-פארם",
+    "name:ru": "Супер-Фарм",
+    "opening_hours": "Su-Th 08:00-23:30; Fr 08:00-17:00; Sa (sunset+00:30)-23:30",
+    "phone": "+972 77 888 1720",
+    "website": "https://shop.super-pharm.co.il/branches/branchPage?code=172"
+  }
+},
+{
+  "type": "node",
+  "id": 11091229851,
+  "lat": 32.0657623,
+  "lon": 34.7721747,
+  "tags": {
+    "amenity": "place_of_worship",
+    "check_date": "2023-08-04",
+    "name": "ביתהכנסת",
+    "name:he": "ביתהכנסת",
+    "religion": "jewish"
+  }
+},
+{
+  "type": "node",
+  "id": 12114447600,
+  "lat": 32.0657283,
+  "lon": 34.7707840,
+  "tags": {
+    "addr:city": "תל אביב-יפו",
+    "addr:housenumber": "37",
+    "addr:street": "נחלת בנימין",
+    "contact:whatsapp": "+972547554346",
+    "name": "סופר יודה",
+    "name:en": "Super Yuda",
+    "name:he": "סופר יודה",
+    "opening_hours": "24/7",
+    "phone": "+972 50 253 9357",
+    "shop": "supermarket",
+    "website": "https://www.yuda.co.il/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13904216901,
+  "lat": 32.0679497,
+  "lon": 34.7726712,
+  "tags": {
+    "addr:housenumber": "10",
+    "addr:street": "בלפור",
+    "amenity": "pharmacy",
+    "name": "מכבי פארם",
+    "name:en": "Maccabi Pharm",
+    "opening_hours": "Su-Mo, Th 08:00-19:00; Tu-We 08:00-14:00"
+  }
+},
+{
+  "type": "node",
+  "id": 2967584835,
+  "lat": 32.0711312,
+  "lon": 34.7653289,
+  "tags": {
+    "addr:city": "תל אביב-יפו",
+    "addr:housenumber": "28",
+    "addr:street": "הירקון",
+    "name": "סופר אל הים",
+    "name:en": "Super Al-Hayam",
+    "name:he": "סופר אל הים",
+    "phone": "+972 3 5168751",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 347264676,
+  "lat": 32.0760878,
+  "lon": 34.7683145,
+  "tags": {
+    "alt_name": "AM:PM City Market",
+    "alt_name:en": "AM:PM City Market",
+    "alt_name:he": "אמפם;אמ:פמ;אמ:פם;אמפמ",
+    "brand": "AM:PM",
+    "brand:wikidata": "Q6891113",
+    "brand:wikipedia": "he:רשת AM:PM",
+    "name": "AM:PM",
+    "name:en": "AM:PM",
+    "name:he": "AM:PM",
+    "opening_hours": "24/7",
+    "shop": "supermarket",
+    "website": "https://www.ampm.co.il/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 347264720,
+  "lat": 32.0727868,
+  "lon": 34.7689881,
+  "tags": {
+    "brand": "AM:PM",
+    "brand:wikidata": "Q6891113",
+    "brand:wikipedia": "he:רשת AM:PM",
+    "name": "AM:PM",
+    "name:en": "AM:PM",
+    "name:he": "AM:PM",
+    "opening_hours": "24/7",
+    "shop": "supermarket",
+    "website": "https://www.ampm.co.il/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1013551690,
+  "lat": 32.0760500,
+  "lon": 34.7717648,
+  "tags": {
+    "alt_name": "AM:PM City Market",
+    "alt_name:en": "AM:PM City Market",
+    "alt_name:he": "אמפם;אמ:פמ;אמ:פם;אמפמ",
+    "brand": "AM:PM",
+    "brand:wikidata": "Q6891113",
+    "brand:wikipedia": "he:רשת AM:PM",
+    "name": "AM:PM",
+    "name:en": "AM:PM",
+    "name:he": "AM:PM",
+    "opening_hours": "24/7",
+    "shop": "supermarket",
+    "website": "https://www.ampm.co.il/"
+  }
+},
+{
+  "type": "node",
+  "id": 1988505037,
+  "lat": 32.0730128,
+  "lon": 34.7682250,
+  "tags": {
+    "addr:street": "בן יהודה",
+    "alt_name:en": "Tiv Ta'am",
+    "brand": "Tiv Ta'am",
+    "brand:wikidata": "Q2903718",
+    "brand:wikipedia": "en:Tiv Ta'am",
+    "name": "טיב טעם",
+    "name:en": "Tiv Taam",
+    "name:he": "טיב טעם",
+    "name:ru": "Тив Та'ам",
+    "opening_hours": "24/7",
+    "shop": "supermarket",
+    "website": "https://www.tivtaam.co.il",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1988509826,
+  "lat": 32.0749133,
+  "lon": 34.7681715,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 4108510788,
+  "lat": 32.0750026,
+  "lon": 34.7711197,
+  "tags": {
+    "addr:city": "תל אביב-יפו",
+    "addr:housenumber": "28",
+    "addr:street": "פינסקר",
+    "name": "מינימרקט שלנו",
+    "name:en": "MiniMarket Shelanu",
+    "name:he": "מינימרקט שלנו",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 4286428109,
+  "lat": 32.0734872,
+  "lon": 34.7684705,
+  "tags": {
+    "amenity": "pharmacy",
+    "brand": "Super-Pharm",
+    "brand:en": "Super-Pharm",
+    "brand:he": "סופר-פארם",
+    "brand:wikidata": "Q13220217",
+    "brand:wikipedia": "en:Super-Pharm",
+    "healthcare": "pharmacy",
+    "name": "Super-Pharm",
+    "name:ar": "سوبير فارم",
+    "name:en": "Super-Pharm",
+    "name:he": "סופר-פארם",
+    "name:ru": "Супер-Фарм",
+    "website": "http://www.super-pharm.co.il"
+  }
+},
+{
+  "type": "node",
+  "id": 4427859989,
+  "lat": 32.0753662,
+  "lon": 34.7681728,
+  "tags": {
+    "name": "Green Way",
+    "name:en": "Green Way",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 4920614221,
+  "lat": 32.0764083,
+  "lon": 34.7682924,
+  "tags": {
+    "addr:housenumber": "32",
+    "addr:street": "בן יהודה",
+    "amenity": "clinic",
+    "description:en": "Clinic of Chinese medicine",
+    "description:he": "קליניקה לרפואה סינית. דיקור וצמחים",
+    "email": "doc.miniely@gmail.com",
+    "healthcare": "clinic",
+    "internet_access": "wlan",
+    "name": "מיניאלי",
+    "name:en": "Miniely Medicine",
+    "name:he": "מיניאלי",
+    "opening_hours": "Su-Th 18:30-21:30",
+    "operator": "Dr. miniely",
+    "phone": "0587999565",
+    "website": "http://www.minielymedicine.co.il"
+  }
+},
+{
+  "type": "node",
+  "id": 6005551686,
+  "lat": 32.0711269,
+  "lon": 34.7708152,
+  "tags": {
+    "addr:housenumber": "1",
+    "addr:street": "בית לחם",
+    "name": "Shuk Bezalel",
+    "name:en": "Shuk Bezalel",
+    "opening_hours": "Su-Fr 08:30-18:00",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 6507151892,
+  "lat": 32.0762749,
+  "lon": 34.7682513,
+  "tags": {
+    "name": "סופר יודה",
+    "name:en": "Super Yuda",
+    "name:he": "סופר יודה",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 10279205809,
+  "lat": 32.0701243,
+  "lon": 34.7725711,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name:en": "myClinic"
+  }
+},
+{
+  "type": "node",
+  "id": 14322152101,
+  "lat": 32.0705858,
+  "lon": 34.7718331,
+  "tags": {
+    "name": "Hello! King George",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 1207159008,
+  "lat": 32.0643138,
+  "lon": 34.7790907,
+  "tags": {
+    "amenity": "school",
+    "name": "John Bryce",
+    "name:en": "John Bryce"
+  }
+},
+{
+  "type": "node",
+  "id": 4108561816,
+  "lat": 32.0659627,
+  "lon": 34.7768156,
+  "tags": {
+    "addr:city": "Tel Aviv",
+    "addr:housenumber": "42",
+    "addr:street": "מזא''ה",
+    "alt_name": "Tiv Ta'am",
+    "alt_name:en": "Tiv Ta'am",
+    "brand": "Tiv Ta'am",
+    "brand:wikidata": "Q2903718",
+    "brand:wikipedia": "en:Tiv Ta'am",
+    "diet:kosher": "yes",
+    "name": "טיב טעם",
+    "name:en": "Tiv Taam",
+    "name:he": "טיב טעם",
+    "name:ru": "Тив Та'ам",
+    "opening_hours": "24/7",
+    "phone": "+97235255444",
+    "shop": "supermarket",
+    "website": "https://www.tivtaam.co.il"
+  }
+},
+{
+  "type": "node",
+  "id": 9932172953,
+  "lat": 32.0685496,
+  "lon": 34.7760482,
+  "tags": {
+    "diet:kosher": "yes",
+    "name": "Supermarket",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 11681508187,
+  "lat": 32.0681589,
+  "lon": 34.7778093,
+  "tags": {
+    "alt_name": "AM:PM City Market",
+    "alt_name:he": "אמפם;אמ:פמ;אמ:פם;אמפמ",
+    "brand": "AM:PM",
+    "brand:wikidata": "Q6891113",
+    "diet:kosher": "yes",
+    "name": "AM:PM",
+    "opening_hours": "24/7",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 11681544012,
+  "lat": 32.0683517,
+  "lon": 34.7771090,
+  "tags": {
+    "addr:city": "תל אביב-יפו",
+    "addr:housenumber": "62",
+    "addr:street": "שינקין",
+    "amenity": "pharmacy",
+    "brand": "Super-Pharm",
+    "brand:en": "Super-Pharm",
+    "brand:he": "סופר-פארם",
+    "brand:wikidata": "Q13220217",
+    "check_date": "2026-10-12",
+    "drive_through": "no",
+    "email": "DanielSH@Super-Pharm.co.il",
+    "fax": "+972 77 888 0831",
+    "healthcare": "pharmacy",
+    "name": "Super-Pharm",
+    "name:ar": "سوبير فارم",
+    "name:en": "Super-Pharm",
+    "name:he": "סופר-פארם",
+    "name:ru": "Супер-Фарм",
+    "opening_hours": "Su-Th 08:00-23:00; Fr 08:00-16:30; Sa (sunset+01:00)-23:30",
+    "phone": "+972 77 888 0830",
+    "website": "https://shop.super-pharm.co.il/branches/branchPage?code=83"
+  }
+},
+{
+  "type": "node",
+  "id": 11681547619,
+  "lat": 32.0684375,
+  "lon": 34.7774807,
+  "tags": {
+    "name": "ניצת הדובדבן",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 1450724668,
+  "lat": 32.0669704,
+  "lon": 34.7819667,
+  "tags": {
+    "alt_name": "AM:PM City Market",
+    "alt_name:he": "אמפם;אמ:פמ;אמ:פם;אמפמ",
+    "brand": "AM:PM",
+    "brand:wikidata": "Q6891113",
+    "brand:wikipedia": "he:רשת AM:PM",
+    "name": "AM:PM",
+    "name:en": "AM:PM",
+    "name:he": "AM:PM",
+    "opening_hours": "24/7",
+    "shop": "supermarket",
+    "website": "https://www.ampm.co.il/"
+  }
+},
+{
+  "type": "node",
+  "id": 1678949618,
+  "lat": 32.0697530,
+  "lon": 34.7830543,
+  "tags": {
+    "addr:city": "תל אביב-יפו",
+    "addr:housenumber": "91",
+    "addr:street": "החשמונאים",
+    "alt_name": "Tiv Ta'am",
+    "alt_name:en": "Tiv Ta'am",
+    "brand": "Tiv Ta'am",
+    "brand:wikidata": "Q2903718",
+    "brand:wikipedia": "en:Tiv Ta'am",
+    "email": "hashmonaimmgr@tivtaam.co.il",
+    "fax": "+972 3 561 4921",
+    "name": "טיב טעם",
+    "name:en": "Tiv Taam",
+    "name:he": "טיב טעם",
+    "name:ru": "Тив Та'ам",
+    "opening_hours": "Mo-Su 07:30-23:00",
+    "phone": "+972 3 561 5580",
+    "shop": "supermarket",
+    "website": "https://www.tivtaam.co.il"
+  }
+},
+{
+  "type": "node",
+  "id": 3571758294,
+  "lat": 32.0692773,
+  "lon": 34.7826096,
+  "tags": {
+    "amenity": "pharmacy",
+    "brand": "Be",
+    "brand:wikidata": "Q110739667",
+    "healthcare": "pharmacy",
+    "name": "Be",
+    "shop": "chemist"
+  }
+},
+{
+  "type": "node",
+  "id": 5406055616,
+  "lat": 32.0686952,
+  "lon": 34.7835635,
+  "tags": {
+    "amenity": "pharmacy",
+    "brand": "Super-Pharm",
+    "brand:en": "Super-Pharm",
+    "brand:he": "סופר-פארם",
+    "brand:wikidata": "Q13220217",
+    "contact:phone": "+972-77-888-2520",
+    "healthcare": "pharmacy",
+    "level": "-1",
+    "name": "Super-Pharm",
+    "name:ar": "سوبير فارم",
+    "name:en": "Super-Pharm",
+    "name:he": "סופר-פארם",
+    "name:ru": "Супер-Фарм",
+    "operator": "חברת זאב קופר בע\"מ - ח.פ. 513725549"
+  }
+},
+{
+  "type": "node",
+  "id": 5700221654,
+  "lat": 32.0687732,
+  "lon": 34.7828479,
+  "tags": {
+    "check_date": "2025-07-06",
+    "name": "טבע קסטל",
+    "name:en": "Teva Castel",
+    "name:he": "טבע קסטל",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 9460040419,
+  "lat": 32.0694559,
+  "lon": 34.7824615,
+  "tags": {
+    "amenity": "pharmacy",
+    "brand": "Be",
+    "brand:wikidata": "Q110739667",
+    "healthcare": "pharmacy",
+    "name": "Be",
+    "opening_hours": "Su-Th 09:00-21:00; Fr 08:30-14:30",
+    "phone": "97236711444"
+  }
+},
+{
+  "type": "node",
+  "id": 11133775525,
+  "lat": 32.0655922,
+  "lon": 34.7832245,
+  "tags": {
+    "light_rail": "yes",
+    "name": "קרליבך",
+    "name:ar": "كارليباخ",
+    "name:en": "Carlebach",
+    "name:he": "קרליבך",
+    "operator": "NTA",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "light_rail"
+  }
+},
+{
+  "type": "node",
+  "id": 11587283905,
+  "lat": 32.0651633,
+  "lon": 34.7858780,
+  "tags": {
+    "addr:city": "תל אביב-יפו",
+    "addr:housenumber": "37",
+    "addr:street": "המסגר",
+    "alt_name": "Tiv Ta'am in The City",
+    "brand": "Tiv Ta'am in The City",
+    "brand:website": "https://www.tivtaam.co.il",
+    "brand:wikidata": "Q2903718",
+    "diet:kosher": "yes",
+    "email": "hamasgermgr@tivtaam.co.il",
+    "fax": "+972 3 630 8364",
+    "name": "טיב טעם בעיר",
+    "name:en": "Tiv Taam in The City",
+    "name:he": "טיב טעם בעיר",
+    "opening_hours": "Su-Fr 07:30-22:00; Sa 08:00-22:00",
+    "payment:cibus": "yes",
+    "phone": "+972 3 630 8360",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 13952315877,
+  "lat": 32.0665319,
+  "lon": 34.7831724,
+  "tags": {
+    "addr:city": "תל אביב-יפו",
+    "addr:housenumber": "2",
+    "addr:street": "צקלג",
+    "name": "מחסני הטבעונות",
+    "opening_hours": "Su-Th 09:30-17:30; Fr 09:30-12:30",
+    "payment:credit_cards": "yes",
+    "phone": "+972 3 909 8163",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 3458644342,
+  "lat": 32.0718768,
+  "lon": 34.7735447,
+  "tags": {
+    "alt_name": "AM:PM City Market",
+    "alt_name:en": "AM:PM City Market",
+    "alt_name:he": "אמפם;אמ:פמ;אמ:פם;אמפמ",
+    "brand": "AM:PM",
+    "brand:wikidata": "Q6891113",
+    "brand:wikipedia": "he:רשת AM:PM",
+    "check_date": "2025-02-15",
+    "name": "AM:PM",
+    "name:en": "AM:PM",
+    "name:he": "AM:PM",
+    "opening_hours": "24/7",
+    "organic": "yes",
+    "shop": "supermarket",
+    "toilets": "no",
+    "website": "https://www.ampm.co.il/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4589543167,
+  "lat": 32.0715156,
+  "lon": 34.7763078,
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "jewish"
+  }
+},
+{
+  "type": "node",
+  "id": 5419655821,
+  "lat": 32.0734062,
+  "lon": 34.7761693,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "יש מצב",
+    "name:en": "Yesh Matsav",
+    "name:he": "יש מצב"
+  }
+},
+{
+  "type": "node",
+  "id": 8663026440,
+  "lat": 32.0732686,
+  "lon": 34.7747361,
+  "tags": {
+    "name": "סופר יודה",
+    "name:en": "Super Yuda",
+    "name:he": "סופר יודה",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 9299631025,
+  "lat": 32.0740461,
+  "lon": 34.7761315,
+  "tags": {
+    "addr:city": "תל אביב-יפו",
+    "addr:housenumber": "3",
+    "addr:street": "שדרות בן ציון",
+    "name": "סופר יודה",
+    "name:en": "Super Yuda",
+    "name:he": "סופר יודה",
+    "shop": "supermarket",
+    "website": "https://superyuda.co.il"
+  }
+},
+{
+  "type": "node",
+  "id": 11017499805,
+  "lat": 32.0741220,
+  "lon": 34.7760806,
+  "tags": {
+    "name:en": "mini max",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 12087602686,
+  "lat": 32.0753748,
+  "lon": 34.7763902,
+  "tags": {
+    "addr:city": "תל אביב-יפו",
+    "addr:housenumber": "60",
+    "addr:street": "המלך ג'ורג'",
+    "diet:kosher": "yes",
+    "name": "שפע טעמים",
+    "name:en": "Shefa Teamim",
+    "name:he": "שפע טעמים",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 779076563,
+  "lat": 32.0752728,
+  "lon": 34.7821847,
+  "tags": {
+    "addr:housenumber": "4",
+    "addr:street": "שאול המלך",
+    "amenity": "pharmacy",
+    "brand": "Super-Pharm",
+    "brand:en": "Super-Pharm",
+    "brand:he": "סופר-פארם",
+    "brand:wikidata": "Q13220217",
+    "brand:wikipedia": "en:Super-Pharm",
+    "contact:phone": "+972778880390",
+    "healthcare": "pharmacy",
+    "name": "Super-Pharm",
+    "name:ar": "سوبير فارم",
+    "name:en": "Super-Pharm",
+    "name:he": "סופר-פארם",
+    "name:ru": "Супер-Фарм",
+    "opening_hours": "Mo-Su 00:00-24:00; Fr 00:00-18:00; Sa 18:00-24:00",
+    "website": "http://www.super-pharm.co.il"
+  }
+},
+{
+  "type": "node",
+  "id": 2249328555,
+  "lat": 32.0714723,
+  "lon": 34.7801664,
+  "tags": {
+    "addr:city": "תל אביב-יפו",
+    "addr:housenumber": "10",
+    "addr:street": "מרמורק",
+    "brand": "Shufersal Express",
+    "brand:wikidata": "Q4523181",
+    "brand:wikipedia": "en:Shufersal",
+    "diet:kosher": "yes",
+    "name": "שופרסל אקספרס",
+    "name:en": "Shufersal Express",
+    "name:he": "שופרסל אקספרס",
+    "name:ru": "Шуферсаль Экспресс",
+    "opening_hours": "Su-Th 06:30-23:30; Fr 06:30-16:00; Sa 19:00-23:30",
+    "phone": "+972 3 566 1431",
+    "shop": "supermarket",
+    "website": "https://www.shufersal.co.il"
+  }
+},
+{
+  "type": "node",
+  "id": 4111983032,
+  "lat": 32.0730567,
+  "lon": 34.7820423,
+  "tags": {
+    "alt_name": "AM:PM City Market",
+    "alt_name:en": "AM:PM City Market",
+    "alt_name:he": "אמפם;אמ:פמ;אמ:פם;אמפמ",
+    "brand": "AM:PM",
+    "brand:wikidata": "Q6891113",
+    "brand:wikipedia": "he:רשת AM:PM",
+    "diet:kosher": "yes",
+    "name": "AM:PM",
+    "name:en": "AM:PM",
+    "name:he": "AM:PM",
+    "shop": "supermarket",
+    "website": "https://www.ampm.co.il/"
+  }
+},
+{
+  "type": "node",
+  "id": 4362703689,
+  "lat": 32.0722703,
+  "lon": 34.7838666,
+  "tags": {
+    "addr:housenumber": "2",
+    "addr:postcode": "6473702",
+    "addr:street": "הפטמן",
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "מרפאת הפטמן לאומית",
+    "name:en": "Leumit Heftman Clinic",
+    "name:he": "מרפאת הפטמן לאומית"
+  }
+},
+{
+  "type": "node",
+  "id": 4365867089,
+  "lat": 32.0723970,
+  "lon": 34.7839169,
+  "tags": {
+    "addr:housenumber": "23",
+    "addr:street": "שפרינצק",
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "קופת חולים לאומית הנהלה",
+    "name:en": "Leumit - Management",
+    "name:he": "קופת חולים לאומית הנהלה"
+  }
+},
+{
+  "type": "node",
+  "id": 8325660417,
+  "lat": 32.0717854,
+  "lon": 34.7836341,
+  "tags": {
+    "addr:housenumber": "15",
+    "addr:street": "שפרינצק",
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "קופת חולים מאוחדת",
+    "name:en": "Kupat Holim Meuhedet",
+    "name:he": "קופת חולים מאוחדת",
+    "name:ru": "Поликлиника Меухедет",
+    "operator": "מאוחדת",
+    "operator:en": "Meuhedet Healthcare Services",
+    "operator:he": "מאוחדת",
+    "operator:type": "private",
+    "operator:wikidata": "Q2906716"
+  }
+},
+{
+  "type": "node",
+  "id": 11238493213,
+  "lat": 32.0748960,
+  "lon": 34.7820245,
+  "tags": {
+    "branch": "City",
+    "brand": "Carrefour",
+    "brand:wikidata": "Q217599",
+    "check_date": "2024-06-18",
+    "diet:kosher": "yes",
+    "name": "Carrefour",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 12949816844,
+  "lat": 32.0708661,
+  "lon": 34.7820082,
+  "tags": {
+    "alt_name": "AM:PM City Market",
+    "alt_name:en": "AM:PM City Market",
+    "alt_name:he": "אמפם;אמ:פמ;אמ:פם;אמפמ",
+    "brand": "AM:PM",
+    "brand:wikidata": "Q6891113",
+    "name": "AM:PM",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 12952218520,
+  "lat": 32.0703331,
+  "lon": 34.7833478,
+  "tags": {
+    "addr:city": "תל אביב-יפו",
+    "addr:housenumber": "6",
+    "addr:postcode": "6473906",
+    "addr:street": "הארבעה",
+    "brand": "Victory",
+    "brand:wikidata": "Q6564842",
+    "name": "Victory",
+    "name:en": "Victory",
+    "name:he": "ויקטורי",
+    "name:ru": "Виктори",
+    "opening_hours": "Su-Th 07:00-23:00; Fr 07:00-(Sunset-02:00)",
+    "phone": "+972 74 715 7229",
+    "shop": "supermarket",
+    "website": "https://victory.co.il/branch/סניף-תל-אביב/"
+  }
+},
+{
+  "type": "node",
+  "id": 14158332573,
+  "lat": 32.0753325,
+  "lon": 34.7824304,
+  "tags": {
+    "amenity": "pharmacy",
+    "brand": "Super-Pharm",
+    "brand:en": "Super-Pharm",
+    "brand:he": "סופר-פארם",
+    "brand:wikidata": "Q13220217",
+    "healthcare": "pharmacy",
+    "name": "Super-Pharm",
+    "name:ar": "سوبير فارم",
+    "name:en": "Super-Pharm",
+    "name:he": "סופר-פארם",
+    "name:ru": "Супер-Фарм"
+  }
+},
+{
+  "type": "node",
+  "id": 1688194316,
+  "lat": 32.0614265,
+  "lon": 34.7916290,
+  "tags": {
+    "amenity": "pharmacy",
+    "brand": "Super-Pharm",
+    "brand:he": "סופר-פארם",
+    "brand:wikidata": "Q13220217",
+    "brand:wikipedia": "en:Super-Pharm",
+    "drive_through": "no",
+    "healthcare": "pharmacy",
+    "name": "Super-Pharm",
+    "name:ar": "سوبير فارم",
+    "name:en": "Super-Pharm",
+    "name:he": "סופר-פארם",
+    "name:ru": "Супер-Фарм",
+    "payment:cash": "yes",
+    "payment:coins": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "website": "http://www.super-pharm.co.il",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5599271225,
+  "lat": 32.0623639,
+  "lon": 34.7916017,
+  "tags": {
+    "check_date": "2026-07-01",
+    "name": "יוחננוף",
+    "name:ar": "يوحاننوف",
+    "name:en": "Yochananof",
+    "name:he": "יוחננוף",
+    "payment:cash": "yes",
+    "payment:coins": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 1235830895,
+  "lat": 32.0699648,
+  "lon": 34.7901137,
+  "tags": {
+    "alt_name": "AM:PM City Market",
+    "alt_name:he": "אמפם;אמ:פמ;אמ:פם;אמפמ",
+    "brand": "AM:PM",
+    "brand:wikidata": "Q6891113",
+    "brand:wikipedia": "en:Ampm",
+    "contact:phone": "+972543208914",
+    "contact:website": "http://ampm.co.il",
+    "fixme": "name, name:en mismatch. Flagged by SafwatHalaby_bot-nameCopy",
+    "name": "AM:PM",
+    "name:en": "AM:PM",
+    "opening_hours": "24/7",
+    "operator": "AM:PM",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 1678949615,
+  "lat": 32.0649734,
+  "lon": 34.7886880,
+  "tags": {
+    "alt_name": "AM:PM City Market",
+    "alt_name:he": "אמפם;אמ:פמ;אמ:פם;אמפמ",
+    "brand": "AM:PM",
+    "brand:wikidata": "Q6891113",
+    "brand:wikipedia": "he:רשת AM:PM",
+    "name": "AM:PM",
+    "name:en": "AM:PM",
+    "name:he": "AM:PM",
+    "opening_hours": "24/7",
+    "shop": "supermarket",
+    "website": "https://www.ampm.co.il/"
+  }
+},
+{
+  "type": "node",
+  "id": 1823251306,
+  "lat": 32.0699172,
+  "lon": 34.7903064,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "קופת חולים כללית",
+    "name:en": "Kupat Holim Clalit",
+    "name:he": "קופת חולים כללית",
+    "operator": "כללית",
+    "operator:en": "Clalit Healthcare Services",
+    "operator:he": "כללית",
+    "operator:wikidata": "Q2028422"
+  }
+},
+{
+  "type": "node",
+  "id": 12190029402,
+  "lat": 32.0689227,
+  "lon": 34.7868701,
+  "tags": {
+    "addr:city": "תל אביב-יפו",
+    "addr:street": "מנחם בגין",
+    "alt_name": "רמי לוי שיווק השקמה",
+    "branch": "בשכונה",
+    "brand": "רמי לוי שיווק השקמה",
+    "brand:en": "Rami Levy Hashikma Marketing",
+    "brand:he": "רמי לוי שיווק השקמה",
+    "brand:wikidata": "Q6035779",
+    "diet:kosher": "yes",
+    "name": "רמי לוי",
+    "name:en": "Rami Levi",
+    "name:he": "רמי לוי",
+    "name:ru": "Рами Леви",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 2645120643,
+  "lat": 32.0659302,
+  "lon": 34.7958796,
+  "tags": {
+    "addr:city": "תל אביב",
+    "addr:housenumber": "9",
+    "addr:street": "שדרות ההשכלה",
+    "contact:website": "http://shelanoo.co.il/",
+    "name": "שלנו",
+    "name:en": "shelanoo",
+    "name:he": "שלנו",
+    "operator": "שלנו - קואופרטיב כלכלי חברתי",
+    "shop": "supermarket",
+    "website": "http://shelanoo.co.il/"
+  }
+},
+{
+  "type": "node",
+  "id": 4790815228,
+  "lat": 32.0672143,
+  "lon": 34.7942901,
+  "tags": {
+    "addr:city": "תל אביב",
+    "addr:housenumber": "6",
+    "addr:street": "ד\"ר ולטר מוזס",
+    "brand": "Osher Ad",
+    "brand:wikidata": "Q31198118",
+    "name": "אושר עד",
+    "name:en": "Osher Ad",
+    "name:he": "אושר עד",
+    "name:ru": "Ошер Ад",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+97276-8899905",
+    "shop": "supermarket",
+    "website": "https://avipars.github.io/OsherAd/"
+  }
+},
+{
+  "type": "node",
+  "id": 5597061111,
+  "lat": 32.0654994,
+  "lon": 34.7936988,
+  "tags": {
+    "brand": "Shufersal",
+    "brand:wikidata": "Q4523181",
+    "name": "שופרסל",
+    "name:en": "Shufersal",
+    "name:he": "שופרסל",
+    "name:ru": "Шуферсаль",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 1671580000,
+  "lat": 32.0716105,
+  "lon": 34.7917619,
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "node",
+  "id": 1931881844,
+  "lat": 32.0701524,
+  "lon": 34.7900530,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 8157403756,
+  "lat": 32.0750218,
+  "lon": 34.7918410,
+  "tags": {
+    "alt_name": "קניון עזריאלי",
+    "name": "מרכז עזריאלי",
+    "name:en": "Azrieli Mall",
+    "name:he": "מרכז עזריאלי",
+    "shop": "mall",
+    "website": "https://www.azrieligroup.com/",
+    "wikipedia": "he:מגדלי עזריאלי",
+    "wikipedia:he": "מגדלי עזריאלי"
+  }
+},
+{
+  "type": "node",
+  "id": 11109493710,
+  "lat": 32.0712268,
+  "lon": 34.7867660,
+  "tags": {
+    "check_date": "2023-08-12",
+    "name": "Asian Store",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 11124781758,
+  "lat": 32.0703643,
+  "lon": 34.7886062,
+  "tags": {
+    "light_rail": "yes",
+    "name": "יהודית",
+    "name:ar": "يهوديت",
+    "name:en": "Yehudit",
+    "name:he": "יהודית",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "light_rail",
+    "wikidata": "Q55649392"
+  }
+},
+{
+  "type": "node",
+  "id": 13725354482,
+  "lat": 32.0754353,
+  "lon": 34.7921440,
+  "tags": {
+    "brand": "Shufersal",
+    "brand:wikidata": "Q4523181",
+    "name": "שופרסל",
+    "name:en": "Shufersal",
+    "name:he": "שופרסל",
+    "name:ru": "Шуферсаль",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 2930618403,
+  "lat": 32.0735594,
+  "lon": 34.7931642,
+  "tags": {
+    "name": "תל אביב השלום",
+    "name:ar": "محطة قطار تل أبيب – هشلوم",
+    "name:en": "Tel Aviv Hashalom",
+    "name:he": "תל אביב השלום",
+    "public_transport": "station",
+    "railway": "station",
+    "train": "yes",
+    "website": "https://www.rail.co.il/HE/Stations/Pages/4600.aspx",
+    "wheelchair": "yes",
+    "wikidata": "Q2474209",
+    "wikipedia": "he:תחנת הרכבת תל אביב – השלום",
+    "wikipedia:he": "תחנת הרכבת תל אביב – השלום"
+  }
+},
+{
+  "type": "node",
+  "id": 4305663693,
+  "lat": 32.0749064,
+  "lon": 34.7967800,
+  "tags": {
+    "alt_name": "AM:PM City Market",
+    "alt_name:en": "AM:PM City Market",
+    "alt_name:he": "אמפם;אמ:פמ;אמ:פם;אמפמ",
+    "brand": "AM:PM",
+    "brand:wikidata": "Q6891113",
+    "diet:kosher": "yes",
+    "name": "AM:PM",
+    "name:en": "AM:PM",
+    "opening_hours": "24/7",
+    "operator": "AN:PM",
+    "shop": "supermarket",
+    "website": "https://www.ampm.co.il/"
+  }
+},
+{
+  "type": "node",
+  "id": 344878972,
+  "lat": 32.0804879,
+  "lon": 34.7710672,
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "jewish"
+  }
+},
+{
+  "type": "node",
+  "id": 345344098,
+  "lat": 32.0800282,
+  "lon": 34.7691747,
+  "tags": {
+    "name": "4 Food",
+    "name:en": "4 Food",
+    "name:fa": "۴ فود",
+    "opening_hours": "24/7",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 345344454,
+  "lat": 32.0811350,
+  "lon": 34.7703146,
+  "tags": {
+    "amenity": "pharmacy",
+    "brand": "Be",
+    "brand:wikidata": "Q110739667",
+    "dispensing": "yes",
+    "healthcare": "pharmacy",
+    "name": "Be"
+  }
+},
+{
+  "type": "node",
+  "id": 445979360,
+  "lat": 32.0799641,
+  "lon": 34.7707817,
+  "tags": {
+    "addr:housenumber": "23",
+    "amenity": "place_of_worship",
+    "denomination": "ashkenazi",
+    "name": "בית כנסת בית אל",
+    "religion": "jewish"
+  }
+},
+{
+  "type": "node",
+  "id": 1187825688,
+  "lat": 32.0814254,
+  "lon": 34.7704626,
+  "tags": {
+    "brand": "Shufersal",
+    "brand:wikidata": "Q4523181",
+    "brand:wikipedia": "en:Shufersal",
+    "name": "שופרסל",
+    "name:en": "Shufersal",
+    "name:he": "שופרסל",
+    "name:ru": "Шуферсаль",
+    "shop": "supermarket",
+    "website": "https://www.shufersal.co.il"
+  }
+},
+{
+  "type": "node",
+  "id": 3458644343,
+  "lat": 32.0795744,
+  "lon": 34.7693360,
+  "tags": {
+    "alt_name": "AM:PM City Market",
+    "alt_name:en": "AM:PM City Market",
+    "alt_name:he": "אמפם;אמ:פמ;אמ:פם;אמפמ",
+    "atm": "yes",
+    "brand": "AM:PM",
+    "brand:wikidata": "Q6891113",
+    "brand:wikipedia": "he:רשת AM:PM",
+    "name": "AM:PM",
+    "name:en": "AM:PM",
+    "name:he": "AM:PM",
+    "opening_hours": "24/7",
+    "shop": "supermarket",
+    "website": "https://www.ampm.co.il/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6535628441,
+  "lat": 32.0771672,
+  "lon": 34.7695160,
+  "tags": {
+    "name": "Super Yuda",
+    "name:en": "Super Yuda",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 6538016702,
+  "lat": 32.0770237,
+  "lon": 34.7715719,
+  "tags": {
+    "name": "Supermarket",
+    "name:en": "Supermarket",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 14322114440,
+  "lat": 32.0800246,
+  "lon": 34.7687673,
+  "tags": {
+    "name": "In The City",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 14362759301,
+  "lat": 32.0770274,
+  "lon": 34.7728574,
+  "tags": {
+    "addr:housenumber": "61",
+    "addr:street": "פינסקר",
+    "name": "סופר יודה",
+    "name:en": "Super Yuda",
+    "shop": "supermarket",
+    "website": "https://superyuda.co.il"
+  }
+},
+{
+  "type": "node",
+  "id": 14362809801,
+  "lat": 32.0769535,
+  "lon": 34.7727423,
+  "tags": {
+    "addr:housenumber": "59",
+    "addr:street": "פינסקר",
+    "name": "סופר יודה",
+    "name:en": "Super Yuda",
+    "shop": "supermarket",
+    "website": "https://superyuda.co.il"
+  }
+},
+{
+  "type": "node",
+  "id": 454384412,
+  "lat": 32.0861314,
+  "lon": 34.7701888,
+  "tags": {
+    "addr:city:en": "Tel Aviv",
+    "name": "Shiroko",
+    "name:en": "Shiroko",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 454907322,
+  "lat": 32.0850697,
+  "lon": 34.7727113,
+  "tags": {
+    "addr:city:en": "Tel Aviv",
+    "alt_name": "Tiv Ta'am in The City",
+    "alt_name:en": "Tiv Taam In the City",
+    "brand": "Tiv Ta'am in The City",
+    "brand:wikidata": "Q2903718",
+    "name": "טיב טעם בעיר",
+    "name:en": "Tiv Taam in The City",
+    "name:he": "טיב טעם בעיר",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 357297836,
+  "lat": 32.0819363,
+  "lon": 34.7736379,
+  "tags": {
+    "addr:housenumber": "129",
+    "addr:street": "דיזנגוף",
+    "amenity": "pharmacy",
+    "brand": "Super-Pharm",
+    "brand:en": "Super-Pharm",
+    "brand:he": "סופר-פארם",
+    "brand:wikidata": "Q13220217",
+    "brand:wikipedia": "en:Super-Pharm",
+    "check_date": "2025-02-13",
+    "healthcare": "pharmacy",
+    "name": "Super-Pharm",
+    "name:ar": "سوبير فارم",
+    "name:en": "Super-Pharm",
+    "name:he": "סופר-פארם",
+    "name:ru": "Супер-Фарм",
+    "website": "http://www.super-pharm.co.il"
+  }
+},
+{
+  "type": "node",
+  "id": 769270250,
+  "lat": 32.0768838,
+  "lon": 34.7794157,
+  "tags": {
+    "amenity": "doctors",
+    "healthcare": "doctor",
+    "name": "מרכז רפואי זמנהוף",
+    "name:en": "Zamenhof",
+    "name:he": "מרכז רפואי זמנהוף"
+  }
+},
+{
+  "type": "node",
+  "id": 1077311498,
+  "lat": 32.0819697,
+  "lon": 34.7739731,
+  "tags": {
+    "alt_name": "AM:PM City Market",
+    "alt_name:en": "AM:PM City Market",
+    "alt_name:he": "אמפם;אמ:פמ;אמ:פם;אמפמ",
+    "brand": "AM:PM",
+    "brand:wikidata": "Q6891113",
+    "brand:wikipedia": "he:רשת AM:PM",
+    "name": "AM:PM",
+    "name:en": "AM:PM",
+    "name:he": "AM:PM",
+    "shop": "supermarket",
+    "website": "https://www.ampm.co.il/"
+  }
+},
+{
+  "type": "node",
+  "id": 1643304620,
+  "lat": 32.0778979,
+  "lon": 34.7795520,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 1643304661,
+  "lat": 32.0775365,
+  "lon": 34.7776410,
+  "tags": {
+    "alt_name": "AM:PM City Market",
+    "alt_name:en": "AM:PM City Market",
+    "alt_name:he": "אמפם;אמ:פמ;אמ:פם;אמפמ",
+    "brand": "AM:PM",
+    "brand:wikidata": "Q6891113",
+    "brand:wikipedia": "he:רשת AM:PM",
+    "name": "AM:PM",
+    "name:en": "AM:PM",
+    "name:he": "AM:PM",
+    "opening_hours": "24/7",
+    "shop": "supermarket",
+    "website": "https://www.ampm.co.il/"
+  }
+},
+{
+  "type": "node",
+  "id": 1643304667,
+  "lat": 32.0769548,
+  "lon": 34.7794822,
+  "tags": {
+    "amenity": "pharmacy",
+    "esperanto": "yes",
+    "healthcare": "pharmacy",
+    "name": "זמנהוף",
+    "name:en": "Zamenhof",
+    "name:he": "זמנהוף",
+    "wikidata": "Q7027396"
+  }
+},
+{
+  "type": "node",
+  "id": 4431060290,
+  "lat": 32.0776987,
+  "lon": 34.7736410,
+  "tags": {
+    "amenity": "pharmacy",
+    "brand": "Super-Pharm",
+    "brand:en": "Super-Pharm",
+    "brand:he": "סופר-פארם",
+    "brand:wikidata": "Q13220217",
+    "brand:wikipedia": "en:Super-Pharm",
+    "healthcare": "pharmacy",
+    "name": "Super-Pharm",
+    "name:ar": "سوبير فارم",
+    "name:en": "Super-Pharm",
+    "name:he": "סופר-פארם",
+    "name:ru": "Супер-Фарм",
+    "opening_hours": "Su-Th 08:30-23:00; Fr 08:30-16:30; Sa 10:30-00:00",
+    "website": "http://www.super-pharm.co.il"
+  }
+},
+{
+  "type": "node",
+  "id": 4461285493,
+  "lat": 32.0819191,
+  "lon": 34.7740016,
+  "tags": {
+    "addr:housenumber": "132",
+    "addr:street": "דיזנגוף",
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "ברא צמחים",
+    "name:en": "BARA Herbs",
+    "name:he": "ברא צמחים"
+  }
+},
+{
+  "type": "node",
+  "id": 11536393944,
+  "lat": 32.0779431,
+  "lon": 34.7735882,
+  "tags": {
+    "brand": "Carrefour",
+    "brand:wikidata": "Q217599",
+    "name": "Carrefour",
+    "operator": "Carrefour",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 14362820801,
+  "lat": 32.0791975,
+  "lon": 34.7740608,
+  "tags": {
+    "addr:housenumber": "100",
+    "addr:street": "דיזנגוף",
+    "name": "סופר יודה",
+    "name:en": "Super Yuda",
+    "shop": "supermarket",
+    "website": "https://superyuda.co.il"
+  }
+},
+{
+  "type": "node",
+  "id": 777400968,
+  "lat": 32.0798698,
+  "lon": 34.7815187,
+  "tags": {
+    "alt_name": "Tiv Ta'am",
+    "alt_name:en": "Tiv Ta'am",
+    "brand": "Tiv Ta'am",
+    "brand:wikidata": "Q2903718",
+    "brand:wikipedia": "en:Tiv Ta'am",
+    "name": "טיב טעם",
+    "name:en": "Tiv Taam",
+    "name:he": "טיב טעם",
+    "name:ru": "Тив Та'ам",
+    "shop": "supermarket",
+    "website": "https://www.tivtaam.co.il"
+  }
+},
+{
+  "type": "node",
+  "id": 1643304645,
+  "lat": 32.0811939,
+  "lon": 34.7814880,
+  "tags": {
+    "addr:city": "תל אביב-יפו",
+    "name": "7to7",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 1791415676,
+  "lat": 32.0814660,
+  "lon": 34.7855080,
+  "tags": {
+    "addr:housenumber": "12",
+    "addr:street": "לסר אורי",
+    "brand": "Carrefour Market",
+    "brand:wikidata": "Q2689639",
+    "fax": "+972 3 527 1543",
+    "name": "Carrefour Market",
+    "opening_hours": "Su-Tu 07:30-20:00; We-Th 07:30-21:00; Fr 07:00-14:45",
+    "phone": "+972 3 527 1269",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 6401692655,
+  "lat": 32.0814268,
+  "lon": 34.7834972,
+  "tags": {
+    "addr:city": "תל אביב-יפו",
+    "addr:housenumber": "2",
+    "addr:street": "גליצנשטיין",
+    "alt_name:en": "Minimarket Linoi",
+    "name": "מינימרקט לינוי",
+    "name:en": "Linoi Minimarket",
+    "name:he": "מינימרקט לינוי",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 8443459383,
+  "lat": 32.0793761,
+  "lon": 34.7816811,
+  "tags": {
+    "amenity": "pharmacy",
+    "brand": "Super-Pharm",
+    "brand:en": "Super-Pharm",
+    "brand:he": "סופר-פארם",
+    "brand:wikidata": "Q13220217",
+    "healthcare": "pharmacy",
+    "name": "Super-Pharm",
+    "name:ar": "سوبير فارم",
+    "name:en": "Super-Pharm",
+    "name:he": "סופר-פארם",
+    "name:ru": "Супер-Фарм"
+  }
+},
+{
+  "type": "node",
+  "id": 9483154691,
+  "lat": 32.0813673,
+  "lon": 34.7815377,
+  "tags": {
+    "amenity": "pharmacy",
+    "brand": "GOOD PHARM",
+    "brand:wikidata": "Q59506754",
+    "check_date": "2023-03-07",
+    "healthcare": "pharmacy",
+    "name": "GOOD PHARM",
+    "name:en": "GOOD PHARM",
+    "name:he": "גוד פארם"
+  }
+},
+{
+  "type": "node",
+  "id": 735849810,
+  "lat": 32.0861707,
+  "lon": 34.7775315,
+  "tags": {
+    "name": "טבע קסטל",
+    "name:en": "Teva Kastel",
+    "name:he": "טבע קסטל",
+    "organic": "only",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 1065507428,
+  "lat": 32.0873279,
+  "lon": 34.7748488,
+  "tags": {
+    "alt_name": "Tiv Ta'am",
+    "alt_name:en": "Tiv Ta'am",
+    "brand": "Tiv Ta'am",
+    "brand:wikidata": "Q2903718",
+    "brand:wikipedia": "en:Tiv Ta'am",
+    "name": "טיב טעם",
+    "name:en": "Tiv Taam",
+    "name:he": "טיב טעם",
+    "name:ru": "Тив Та'ам",
+    "shop": "supermarket",
+    "website": "https://www.tivtaam.co.il"
+  }
+},
+{
+  "type": "node",
+  "id": 1065507449,
+  "lat": 32.0887315,
+  "lon": 34.7755440,
+  "tags": {
+    "alt_name": "AM:PM City Market",
+    "alt_name:en": "AM:PM City Market",
+    "alt_name:he": "אמפם;אמ:פמ;אמ:פם;אמפמ",
+    "brand": "ויקטורי",
+    "brand:wikidata": "Q6891113",
+    "brand:wikipedia": "he:רשת AM:PM",
+    "name": "ויקטורי",
+    "name:en": "Victory",
+    "name:he": "ויקטורי",
+    "opening_hours": "24/7",
+    "shop": "supermarket",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1065507453,
+  "lat": 32.0891310,
+  "lon": 34.7753436,
+  "tags": {
+    "name": "סופר יודה",
+    "name:en": "Super Yuda",
+    "name:he": "סופר יודה",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 1065507499,
+  "lat": 32.0868303,
+  "lon": 34.7747872,
+  "tags": {
+    "alt_name": "AM:PM City Market",
+    "alt_name:en": "AM:PM City Market",
+    "alt_name:he": "אמפם;אמ:פמ;אמ:פם;אמפמ",
+    "brand": "AM:PM",
+    "brand:wikidata": "Q6891113",
+    "brand:wikipedia": "he:רשת AM:PM",
+    "name": "AM:PM",
+    "name:en": "AM:PM",
+    "name:he": "AM:PM",
+    "opening_hours": "24/7",
+    "shop": "supermarket",
+    "website": "https://www.ampm.co.il/"
+  }
+},
+{
+  "type": "node",
+  "id": 2488604193,
+  "lat": 32.0860391,
+  "lon": 34.7792149,
+  "tags": {
+    "brand": "Shufersal",
+    "brand:wikidata": "Q4523181",
+    "brand:wikipedia": "en:Shufersal",
+    "name": "שופרסל",
+    "name:en": "Shufersal",
+    "name:he": "שופרסל",
+    "name:ru": "Шуферсаль",
+    "shop": "supermarket",
+    "website": "https://www.shufersal.co.il"
+  }
+},
+{
+  "type": "node",
+  "id": 5260671121,
+  "lat": 32.0887811,
+  "lon": 34.7755539,
+  "tags": {
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 3458644341,
+  "lat": 32.0849382,
+  "lon": 34.7815239,
+  "tags": {
+    "alt_name": "AM:PM City Market",
+    "alt_name:en": "AM:PM City Market",
+    "alt_name:he": "אמפם;אמ:פמ;אמ:פם;אמפמ",
+    "brand": "AM:PM",
+    "brand:wikidata": "Q6891113",
+    "brand:wikipedia": "he:רשת AM:PM",
+    "name": "AM:PM",
+    "name:en": "AM:PM",
+    "name:he": "AM:PM",
+    "opening_hours": "24/7",
+    "shop": "supermarket",
+    "website": "https://www.ampm.co.il/"
+  }
+},
+{
+  "type": "node",
+  "id": 10693471206,
+  "lat": 32.0840305,
+  "lon": 34.7803876,
+  "tags": {
+    "addr:housenumber": "7",
+    "addr:street": "הפרדס",
+    "amenity": "school",
+    "contact:facebook": "hemdaTLV",
+    "contact:instagram": "hemda_science",
+    "internet_access": "wlan",
+    "name": "חמד\"ע",
+    "name:en": "Hemda",
+    "name:he": "חמד\"ע",
+    "opening_hours": "Su-Th 07:30-18:00",
+    "phone": "03-521-0800",
+    "website": "https://hemda.org.il/",
+    "wikidata": "Q12407537"
+  }
+},
+{
+  "type": "node",
+  "id": 7011476318,
+  "lat": 32.0779116,
+  "lon": 34.7908863,
+  "tags": {
+    "addr:city": "תל אביב-יפו",
+    "addr:housenumber": "41",
+    "addr:street": "שאול המלך",
+    "air_conditioning": "yes",
+    "alt_name": "AM:PM City Market",
+    "alt_name:en": "AM:PM City Market",
+    "alt_name:he": "אמפם;אמ:פמ;אמ:פם;אמפמ",
+    "atm": "yes",
+    "brand": "AM:PM",
+    "brand:wikidata": "Q6891113",
+    "brand:wikipedia": "en:Ampm",
+    "name": "AM:PM",
+    "name:en": "AM:PM",
+    "opening_hours": "Su-Th 07:00 - 21:45; Fr 07:00 - 14:40",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "shop": "supermarket",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11124793538,
+  "lat": 32.0769175,
+  "lon": 34.7921548,
+  "tags": {
+    "light_rail": "yes",
+    "name": "שאול המלך",
+    "name:ar": "شاول هميلخ",
+    "name:en": "Shaul HaMelech",
+    "name:en1": "King Saul",
+    "name:he": "שאול המלך",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "light_rail",
+    "wikidata": "Q31197774"
+  }
+},
+{
+  "type": "node",
+  "id": 11174881987,
+  "lat": 32.0816763,
+  "lon": 34.7901714,
+  "tags": {
+    "addr:city": "תל אביב-יפו",
+    "addr:housenumber": "14",
+    "addr:street": "ויצמן",
+    "brand": "Shufersal Sheli",
+    "brand:wikidata": "Q4523181",
+    "diet:kosher": "yes",
+    "name": "שופרסל שלי",
+    "name:en": "Shufersal Sheli",
+    "name:he": "שופרסל שלי",
+    "name:ru": "Шуферсаль Шели",
+    "opening_hours": "Su-We 08:00-21:00; Th 08:00-22:00; Fr 07:00-15:30",
+    "payment:cash": "yes",
+    "payment:cibus": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "phone": "+972 3 609 1193",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 9946189683,
+  "lat": 32.0777678,
+  "lon": 34.7935578,
+  "tags": {
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 11124786622,
+  "lat": 32.0815650,
+  "lon": 34.7965082,
+  "tags": {
+    "light_rail": "yes",
+    "name": "ארלוזורוב",
+    "name:ar": "أرلوزوروﭪ",
+    "name:en": "Arlozoroff",
+    "name:en1": "Arlozorov",
+    "name:he": "ארלוזורוב",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "light_rail",
+    "wikidata": "Q41992304"
+  }
+},
+{
+  "type": "node",
+  "id": 5245475874,
+  "lat": 32.0840061,
+  "lon": 34.7889991,
+  "tags": {
+    "addr:city": "תל אביב-יפו",
+    "addr:city:en": "Tel Aviv",
+    "delivery": "yes",
+    "diet:kosher": "yes",
+    "name": "ניו מרקט",
+    "name:en": "New Market",
+    "name:he": "ניו מרקט",
+    "phone": "+97236096003",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 2930618402,
+  "lat": 32.0842437,
+  "lon": 34.7983117,
+  "tags": {
+    "name": "תל אביב סבידור מרכז",
+    "name:ar": "محطة قطار تل أبيب – سفيدور مركز",
+    "name:en": "Tel Aviv Savidor Center",
+    "name:he": "תל אביב סבידור מרכז",
+    "name:ru": "Тель Авив Савидор Центр",
+    "public_transport": "station",
+    "railway": "station",
+    "train": "yes",
+    "website": "https://www.rail.co.il/HE/Stations/Pages/3700.aspx",
+    "wheelchair": "yes",
+    "wikidata": "Q2915697",
+    "wikipedia": "he:תחנת הרכבת תל אביב – סבידור מרכז",
+    "wikipedia:he": "תחנת הרכבת תל אביב – סבידור מרכז"
+  }
+},
+{
+  "type": "node",
+  "id": 11133775519,
+  "lat": 32.0829046,
+  "lon": 34.8030338,
+  "tags": {
+    "light_rail": "yes",
+    "name": "אבא הלל",
+    "name:ar": "آبا هيلل",
+    "name:en": "Abba Hillel",
+    "name:he": "אבא הלל",
+    "operator": "NTA",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "light_rail",
+    "wheelchair": "yes",
+    "wikidata": "Q25494925"
+  }
+},
+{
+  "type": "way",
+  "id": 28988613,
+  "center": {
+    "lat": 32.0511841,
+    "lon": 34.7634580
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "גן כרונינגן",
+    "name:en": "Groningen",
+    "name:he": "גן כרונינגן",
+    "name:ro": "Parcul Groningen",
+    "wikidata": "Q6580389",
+    "wikipedia": "he:גן כרונינגן"
+  }
+},
+{
+  "type": "way",
+  "id": 256196149,
+  "center": {
+    "lat": 32.0499545,
+    "lon": 34.7704464
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "הגן הזואולוגי",
+    "name:en": "Zoological Garden",
+    "name:he": "הגן הזואולוגי",
+    "name:ro": "Grădina Zoologică Tel-Aviv",
+    "natural": "wood"
+  }
+},
+{
+  "type": "way",
+  "id": 103961565,
+  "center": {
+    "lat": 32.0552584,
+    "lon": 34.7567667
+  },
+  "tags": {
+    "leisure": "park"
+  }
+},
+{
+  "type": "way",
+  "id": 1185397466,
+  "center": {
+    "lat": 32.0550130,
+    "lon": 34.7582011
+  },
+  "tags": {
+    "leisure": "park"
+  }
+},
+{
+  "type": "way",
+  "id": 1185397467,
+  "center": {
+    "lat": 32.0558610,
+    "lon": 34.7585218
+  },
+  "tags": {
+    "leisure": "park"
+  }
+},
+{
+  "type": "way",
+  "id": 84088917,
+  "center": {
+    "lat": 32.0569611,
+    "lon": 34.7560388
+  },
+  "tags": {
+    "image": "https://photos.app.goo.gl/UjoRPVc98VgPHmfh8",
+    "mapillary": "384320836089102",
+    "name": "חוף יפו",
+    "name:en": "Yaffo beach",
+    "name:he": "חוף יפו",
+    "natural": "beach"
+  }
+},
+{
+  "type": "way",
+  "id": 104304038,
+  "center": {
+    "lat": 32.0625651,
+    "lon": 34.7602073
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "פארק צ'ארלס קלור",
+    "name:ar": "حديقة تشارلز كلور",
+    "name:en": "Charles Clore Park",
+    "name:he": "פארק צ'ארלס קלור",
+    "wikidata": "Q2776516",
+    "wikipedia": "he:פארק צ'ארלס קלור"
+  }
+},
+{
+  "type": "way",
+  "id": 104296766,
+  "center": {
+    "lat": 32.0603239,
+    "lon": 34.7586908
+  },
+  "tags": {
+    "alt_name:en": "Alma Beach;Western Beach;Charles Clore Beach",
+    "name": "חוף צ'רלס קלור",
+    "name:en": "Charles Clore Beach",
+    "name:he": "חוף צ'רלס קלור",
+    "natural": "beach",
+    "supervised": "yes",
+    "surface": "sand"
+  }
+},
+{
+  "type": "way",
+  "id": 461573959,
+  "center": {
+    "lat": 32.0563826,
+    "lon": 34.7723615
+  },
+  "tags": {
+    "barrier": "fence",
+    "leisure": "park"
+  }
+},
+{
+  "type": "way",
+  "id": 1573946646,
+  "center": {
+    "lat": 32.0556322,
+    "lon": 34.7729186
+  },
+  "tags": {
+    "amenity": "school",
+    "education": "school",
+    "name": "בי\"ס ביאליק",
+    "name:en": "Biyalik School",
+    "name:he": "בי\"ס ביאליק",
+    "wikidata": "Q6853415",
+    "wikipedia": "he:קמפוס ביאליק-רוגוזין"
+  }
+},
+{
+  "type": "way",
+  "id": 104799750,
+  "center": {
+    "lat": 32.0565647,
+    "lon": 34.7639455
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "גינת אליפלט",
+    "name:en": "Elifelet Public Garden",
+    "name:he": "גינת אליפלט"
+  }
+},
+{
+  "type": "way",
+  "id": 179417090,
+  "center": {
+    "lat": 32.0643726,
+    "lon": 34.7737050
+  },
+  "tags": {
+    "leisure": "park"
+  }
+},
+{
+  "type": "way",
+  "id": 226436083,
+  "center": {
+    "lat": 32.0567720,
+    "lon": 34.7653731
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "יסודי ממלכתי דרויאנוב"
+  }
+},
+{
+  "type": "way",
+  "id": 855004769,
+  "center": {
+    "lat": 32.0600775,
+    "lon": 34.7679593
+  },
+  "tags": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/4/4b/IHM_פארק_המסילה.jpeg",
+    "image1": "https://upload.wikimedia.org/wikipedia/commons/1/15/IHM_פארק_המסילה_1.jpeg",
+    "leisure": "park",
+    "name": "פארק המסילה",
+    "name:en": "The Track Park",
+    "name:he": "פארק המסילה",
+    "wikidata": "Q97206990",
+    "wikipedia": "he:פארק המסילה (תל אביב)",
+    "wikipedia:he": "פארק המסילה (תל אביב)"
+  }
+},
+{
+  "type": "way",
+  "id": 35170283,
+  "center": {
+    "lat": 32.0603948,
+    "lon": 34.7621837
+  },
+  "tags": {
+    "leisure": "park"
+  }
+},
+{
+  "type": "way",
+  "id": 184547858,
+  "center": {
+    "lat": 32.0615815,
+    "lon": 34.7615683
+  },
+  "tags": {
+    "leisure": "park"
+  }
+},
+{
+  "type": "way",
+  "id": 631045514,
+  "center": {
+    "lat": 32.0605971,
+    "lon": 34.7690338
+  },
+  "tags": {
+    "leisure": "park"
+  }
+},
+{
+  "type": "way",
+  "id": 1310844290,
+  "center": {
+    "lat": 32.0586191,
+    "lon": 34.7711992
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "אלוף בצלות",
+    "name:en": "Aluf Batslut",
+    "name:he": "אלוף בצלות"
+  }
+},
+{
+  "type": "way",
+  "id": 143609326,
+  "center": {
+    "lat": 32.0526045,
+    "lon": 34.7792288
+  },
+  "tags": {
+    "leisure": "park"
+  }
+},
+{
+  "type": "way",
+  "id": 143623371,
+  "center": {
+    "lat": 32.0545981,
+    "lon": 34.7791094
+  },
+  "tags": {
+    "leisure": "park"
+  }
+},
+{
+  "type": "way",
+  "id": 143623356,
+  "center": {
+    "lat": 32.0578665,
+    "lon": 34.7785595
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "פארק לוינסקי",
+    "name:en": "Levinsky Park",
+    "name:he": "פארק לוינסקי"
+  }
+},
+{
+  "type": "way",
+  "id": 204436057,
+  "center": {
+    "lat": 32.0632734,
+    "lon": 34.7749988
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "building:levels": "3",
+    "building:part": "yes",
+    "check_date": "2026-10-28",
+    "name": "אוהל מועד",
+    "name:en": "Ohel Mo'ed",
+    "name:he": "אוהל מועד",
+    "religion": "jewish",
+    "roof:shape": "flat",
+    "wikidata": "Q3507999",
+    "wikipedia": "he:בית הכנסת אוהל מועד"
+  }
+},
+{
+  "type": "way",
+  "id": 181031169,
+  "center": {
+    "lat": 32.0609483,
+    "lon": 34.7839828
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "בית ספר קשת",
+    "name:he": "בית ספר קשת"
+  }
+},
+{
+  "type": "way",
+  "id": 585969238,
+  "center": {
+    "lat": 32.0603147,
+    "lon": 34.7817186
+  },
+  "tags": {
+    "leisure": "park"
+  }
+},
+{
+  "type": "way",
+  "id": 37558390,
+  "center": {
+    "lat": 32.0666059,
+    "lon": 34.7653209
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "גן הכובשים",
+    "name:en": "HaKovshim",
+    "name:he": "גן הכובשים",
+    "wikidata": "Q26769320",
+    "wikipedia": "he:גן הכובשים",
+    "wikipedia:he": "גן הכובשים"
+  }
+},
+{
+  "type": "way",
+  "id": 210211844,
+  "center": {
+    "lat": 32.0688265,
+    "lon": 34.7658623
+  },
+  "tags": {
+    "leisure": "park"
+  }
+},
+{
+  "type": "way",
+  "id": 633644495,
+  "center": {
+    "lat": 32.0676114,
+    "lon": 34.7620652
+  },
+  "tags": {
+    "leisure": "park"
+  }
+},
+{
+  "type": "way",
+  "id": 90828225,
+  "center": {
+    "lat": 32.0644131,
+    "lon": 34.7721935
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "synagogue",
+    "construction": "building",
+    "landuse": "construction",
+    "name": "בית הכנסת הגדול תל אביב",
+    "name:en": "Tel Aviv Great Synagogue",
+    "name:he": "בית הכנסת הגדול תל אביב",
+    "religion": "jewish",
+    "wikidata": "Q2916686",
+    "wikipedia": "he:בית הכנסת הגדול (תל אביב)",
+    "wikipedia:he": "בית הכנסת הגדול (תל אביב)"
+  }
+},
+{
+  "type": "way",
+  "id": 203973848,
+  "center": {
+    "lat": 32.0697499,
+    "lon": 34.7731616
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "orthodox",
+    "name": "גאולת ישראל",
+    "name:he": "גאולת ישראל",
+    "religion": "jewish",
+    "website": "https://chabadtlv.org/?aid=1684",
+    "wikidata": "Q6259349"
+  }
+},
+{
+  "type": "way",
+  "id": 33631428,
+  "center": {
+    "lat": 32.0730576,
+    "lon": 34.7731001
+  },
+  "tags": {
+    "alt_name:en": "Meir Garden",
+    "leisure": "park",
+    "name": "גן מאיר",
+    "name:en": "Gan Meir",
+    "name:he": "גן מאיר",
+    "name:ro": "Parcul Meir",
+    "wikidata": "Q2911068",
+    "wikipedia": "he:גן מאיר",
+    "wikipedia:he": "גן מאיר"
+  }
+},
+{
+  "type": "way",
+  "id": 183536456,
+  "center": {
+    "lat": 32.0695975,
+    "lon": 34.7625497
+  },
+  "tags": {
+    "access": "yes",
+    "alt_name:en": "Aviv Beach;Chinky Beach;Banana Beach;Dolphinarium Beach;Drums Beach",
+    "alt_name:he": "חוף התופים",
+    "name": "חוף אביב",
+    "name:en": "Banana Beach",
+    "name:he": "חוף אביב",
+    "name:ro": "Plaja Aviv",
+    "natural": "beach",
+    "supervised": "yes",
+    "surface": "sand",
+    "wikidata": "Q20502373",
+    "wikipedia": "he:חוף התופים"
+  }
+},
+{
+  "type": "way",
+  "id": 183536461,
+  "center": {
+    "lat": 32.0778204,
+    "lon": 34.7657426
+  },
+  "tags": {
+    "access": "yes",
+    "name": "חוף בוגרשוב",
+    "name:en": "Bograshov Beach",
+    "name:he": "חוף בוגרשוב",
+    "name:ro": "Plaja Bograșov",
+    "name:ru": "Пляж Бограшов",
+    "natural": "beach",
+    "supervised": "yes",
+    "surface": "sand",
+    "wikidata": "Q56377198"
+  }
+},
+{
+  "type": "way",
+  "id": 395915382,
+  "center": {
+    "lat": 32.0755429,
+    "lon": 34.7733584
+  },
+  "tags": {
+    "amenity": "kindergarten"
+  }
+},
+{
+  "type": "way",
+  "id": 149751781,
+  "center": {
+    "lat": 32.0724719,
+    "lon": 34.7659714
+  },
+  "tags": {
+    "addr:housenumber": "42",
+    "addr:street": "הירקון",
+    "amenity": "place_of_worship",
+    "building": "synagogue",
+    "name": "הגר״א",
+    "name:he": "הגר״א",
+    "religion": "jewish",
+    "wheelchair": "yes",
+    "wikidata": "Q12404519"
+  }
+},
+{
+  "type": "way",
+  "id": 183314165,
+  "center": {
+    "lat": 32.0747045,
+    "lon": 34.7646740
+  },
+  "tags": {
+    "access": "yes",
+    "name": "חוף ירושלים",
+    "name:en": "Jerusalem Beach",
+    "name:he": "חוף ירושלים",
+    "name:ro": "Plaja Ierusalim",
+    "natural": "beach",
+    "supervised": "yes",
+    "surface": "sand",
+    "wikidata": "Q56377589"
+  }
+},
+{
+  "type": "way",
+  "id": 183314170,
+  "center": {
+    "lat": 32.0720792,
+    "lon": 34.7637221
+  },
+  "tags": {
+    "access": "yes",
+    "fixme": "supervised?",
+    "name": "חוף גאולה",
+    "name:en": "Geula Beach",
+    "name:he": "חוף גאולה",
+    "name:ro": "Plaja Geula",
+    "natural": "beach",
+    "surface": "sand"
+  }
+},
+{
+  "type": "way",
+  "id": 149523833,
+  "center": {
+    "lat": 32.0754887,
+    "lon": 34.7729779
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "אב שלום",
+    "name:he": "אב שלום",
+    "religion": "jewish"
+  }
+},
+{
+  "type": "way",
+  "id": 149733471,
+  "center": {
+    "lat": 32.0745470,
+    "lon": 34.7682923
+  },
+  "tags": {
+    "building": "commercial",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "way",
+  "id": 149747515,
+  "center": {
+    "lat": 32.0727858,
+    "lon": 34.7704345
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "אדמו״רים מהוסיאטין",
+    "name:he": "אדמו״רים מהוסיאטין",
+    "religion": "jewish"
+  }
+},
+{
+  "type": "way",
+  "id": 149749007,
+  "center": {
+    "lat": 32.0717093,
+    "lon": 34.7724681
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "חסידי סוכצ׳וב",
+    "name:he": "חסידי סוכצ׳וב",
+    "religion": "jewish"
+  }
+},
+{
+  "type": "way",
+  "id": 179417218,
+  "center": {
+    "lat": 32.0707083,
+    "lon": 34.7731261
+  },
+  "tags": {
+    "leisure": "park"
+  }
+},
+{
+  "type": "way",
+  "id": 417312189,
+  "center": {
+    "lat": 32.0728851,
+    "lon": 34.7720828
+  },
+  "tags": {
+    "amenity": "kindergarten",
+    "check_date": "2026-07-16",
+    "name": "אשכול גנים טשרניחובסקי",
+    "name:en": "Kindergarten Tchernichovsky",
+    "name:he": "אשכול גנים טשרניחובסקי"
+  }
+},
+{
+  "type": "way",
+  "id": 149963371,
+  "center": {
+    "lat": 32.0688691,
+    "lon": 34.7785828
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "באר מים חיים",
+    "name:he": "באר מים חיים",
+    "religion": "jewish"
+  }
+},
+{
+  "type": "way",
+  "id": 149963404,
+  "center": {
+    "lat": 32.0678096,
+    "lon": 34.7767813
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "חסידי בלז",
+    "name:he": "חסידי בלז",
+    "religion": "jewish"
+  }
+},
+{
+  "type": "way",
+  "id": 179417052,
+  "center": {
+    "lat": 32.0697690,
+    "lon": 34.7791746
+  },
+  "tags": {
+    "amenity": "school",
+    "building": "school",
+    "education": "school",
+    "name": "הישיבה לאמנויות ולמדעים בר-אילן",
+    "name:en": "Bar Ilan Art & Science Yeshiva‎",
+    "name:he": "הישיבה לאמנויות ולמדעים בר-אילן",
+    "wikidata": "Q7210823",
+    "wikipedia": "he:הישיבה לאמנויות ולמדעים בר-אילן"
+  }
+},
+{
+  "type": "way",
+  "id": 906374969,
+  "center": {
+    "lat": 32.0697700,
+    "lon": 34.7758390
+  },
+  "tags": {
+    "amenity": "kindergarten",
+    "name": "אשכול גנים",
+    "name:he": "אשכול גנים"
+  }
+},
+{
+  "type": "way",
+  "id": 1455871251,
+  "center": {
+    "lat": 32.0652223,
+    "lon": 34.7748799
+  },
+  "tags": {
+    "amenity": "school",
+    "education": "school",
+    "name": "בית יעקב ב",
+    "name:en": "Beit Yaakov B"
+  }
+},
+{
+  "type": "way",
+  "id": 167691727,
+  "center": {
+    "lat": 32.0647084,
+    "lon": 34.7844155
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "פארק יצחק שדה",
+    "name:en": "Yitzhak Sade Park",
+    "name:he": "פארק יצחק שדה"
+  }
+},
+{
+  "type": "way",
+  "id": 200997551,
+  "center": {
+    "lat": 32.0655992,
+    "lon": 34.7815319
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "synagogue",
+    "name": "בית הכנסת לזכר יוצאי אנטופול",
+    "religion": "jewish"
+  }
+},
+{
+  "type": "way",
+  "id": 218871499,
+  "center": {
+    "lat": 32.0682611,
+    "lon": 34.7813118
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "גן קריית ספר",
+    "name:en": "Kiryat Sefer Garden",
+    "name:he": "גן קריית ספר",
+    "wikidata": "Q6990268",
+    "wikipedia": "he:גן קריית ספר"
+  }
+},
+{
+  "type": "way",
+  "id": 365341966,
+  "center": {
+    "lat": 32.0655846,
+    "lon": 34.7829758
+  },
+  "tags": {
+    "layer": "-1",
+    "light_rail": "yes",
+    "location": "underground",
+    "name": "קרליבך",
+    "name:en": "Carlebach",
+    "name:he": "קרליבך",
+    "operator": "NTA",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "light_rail",
+    "subway": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 525580808,
+  "center": {
+    "lat": 32.0682083,
+    "lon": 34.7847553
+  },
+  "tags": {
+    "leisure": "park"
+  }
+},
+{
+  "type": "way",
+  "id": 1295004426,
+  "center": {
+    "lat": 32.0686392,
+    "lon": 34.7841142
+  },
+  "tags": {
+    "addr:city": "Tel Aviv",
+    "addr:housenumber": "96",
+    "addr:street": "החשמונאים",
+    "building": "yes",
+    "layer": "-1",
+    "name": "TLV fashion mall",
+    "name:en": "TLV fashion mall",
+    "name:he": "קניון TLV",
+    "shop": "mall",
+    "wikidata": "Q86006486"
+  }
+},
+{
+  "type": "way",
+  "id": 1299374044,
+  "center": {
+    "lat": 32.0657589,
+    "lon": 34.7814297
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "קמפוס אריסון לאמנויות",
+    "name:en": "Arison Arts Campus",
+    "name:he": "קמפוס אריסון לאמנויות",
+    "wikidata": "Q6893370",
+    "wikipedia": "he:בית הספר לאמנויות תל אביב"
+  }
+},
+{
+  "type": "way",
+  "id": 1301043423,
+  "center": {
+    "lat": 32.0665342,
+    "lon": 34.7818154
+  },
+  "tags": {
+    "brand": "Victory",
+    "brand:wikidata": "Q6564842",
+    "building": "yes",
+    "name": "Victory",
+    "name:en": "Victory",
+    "name:he": "ויקטורי",
+    "name:ru": "Виктори",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "way",
+  "id": 179417046,
+  "center": {
+    "lat": 32.0689591,
+    "lon": 34.7783072
+  },
+  "tags": {
+    "leisure": "park"
+  }
+},
+{
+  "type": "way",
+  "id": 288050346,
+  "center": {
+    "lat": 32.0724174,
+    "lon": 34.7866705
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "פארק גני שרונה",
+    "name:en": "Sarona Park",
+    "name:he": "פארק גני שרונה"
+  }
+},
+{
+  "type": "way",
+  "id": 842380484,
+  "center": {
+    "lat": 32.0767451,
+    "lon": 34.7799512
+  },
+  "tags": {
+    "leisure": "park"
+  }
+},
+{
+  "type": "way",
+  "id": 31539397,
+  "center": {
+    "lat": 32.0737781,
+    "lon": 34.7775402
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "גינת צמח",
+    "name:en": "Tsemah",
+    "name:he": "גינת צמח"
+  }
+},
+{
+  "type": "way",
+  "id": 31539405,
+  "center": {
+    "lat": 32.0752827,
+    "lon": 34.7774963
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "גן קרוון",
+    "name:en": "Karavan",
+    "name:he": "גן קרוון"
+  }
+},
+{
+  "type": "way",
+  "id": 179417219,
+  "center": {
+    "lat": 32.0702224,
+    "lon": 34.7755056
+  },
+  "tags": {
+    "leisure": "park"
+  }
+},
+{
+  "type": "way",
+  "id": 204251403,
+  "center": {
+    "lat": 32.0727579,
+    "lon": 34.7777470
+  },
+  "tags": {
+    "leisure": "park"
+  }
+},
+{
+  "type": "way",
+  "id": 204251724,
+  "center": {
+    "lat": 32.0735697,
+    "lon": 34.7761831
+  },
+  "tags": {
+    "leisure": "park"
+  }
+},
+{
+  "type": "way",
+  "id": 260459080,
+  "center": {
+    "lat": 32.0708351,
+    "lon": 34.7752882
+  },
+  "tags": {
+    "leisure": "park"
+  }
+},
+{
+  "type": "way",
+  "id": 1303871922,
+  "center": {
+    "lat": 32.0706545,
+    "lon": 34.7736472
+  },
+  "tags": {
+    "leisure": "park"
+  }
+},
+{
+  "type": "way",
+  "id": 1393355234,
+  "center": {
+    "lat": 32.0753084,
+    "lon": 34.7783356
+  },
+  "tags": {
+    "alt_name:en": "Gabrieli HaCarmel Elementary School",
+    "amenity": "school",
+    "grades": "0-6",
+    "name": "בית ספר יסודי גבריאלי הכרמל",
+    "name:en": "Gavrieli HaCarmel Elementary School"
+  }
+},
+{
+  "type": "way",
+  "id": 130626671,
+  "center": {
+    "lat": 32.0750891,
+    "lon": 34.7823846
+  },
+  "tags": {
+    "building": "yes",
+    "building:levels": "4",
+    "building:part": "yes",
+    "name": "הלונדון מיניסטורס",
+    "name:de": "Die Londoner Ministores",
+    "name:en": "London Ministores",
+    "name:he": "הלונדון מיניסטורס",
+    "shop": "mall",
+    "wikidata": "Q7214716",
+    "wikipedia": "he:לונדון מיניסטורס",
+    "wikipedia:he": "לונדון מיניסטורס"
+  }
+},
+{
+  "type": "way",
+  "id": 179417059,
+  "center": {
+    "lat": 32.0703068,
+    "lon": 34.7805578
+  },
+  "tags": {
+    "leisure": "park"
+  }
+},
+{
+  "type": "way",
+  "id": 203657101,
+  "center": {
+    "lat": 32.0710678,
+    "lon": 34.7839880
+  },
+  "tags": {
+    "addr:city": "Tel Aviv",
+    "addr:housenumber": "4",
+    "addr:postcode": "6473804",
+    "addr:street": "שפרינצק",
+    "alt_name:en": "Ironi Aleph High School",
+    "alt_name:he": "בית ספר עירוני א'",
+    "amenity": "school",
+    "barrier": "fence",
+    "name": "תיכון עירוני א' לאמנויות",
+    "name:en": "Ironi Alef High School",
+    "name:he": "תיכון עירוני א' לאמנויות",
+    "website": "https://schooly.co.il/ironi-alef/",
+    "wikidata": "Q9268168",
+    "wikipedia": "he:תיכון א' לאמנויות תל אביב",
+    "wikipedia:he": "תיכון א' לאמנויות תל אביב"
+  }
+},
+{
+  "type": "way",
+  "id": 340255760,
+  "center": {
+    "lat": 32.0744266,
+    "lon": 34.7841719
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "גן ג'רי פנסר",
+    "name:en": "The Gerry Pencer Park",
+    "name:he": "גן ג'רי פנסר"
+  }
+},
+{
+  "type": "way",
+  "id": 529039308,
+  "center": {
+    "lat": 32.0721035,
+    "lon": 34.7843181
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "ביכורים",
+    "name:en": "Bikurim",
+    "name:he": "ביכורים"
+  }
+},
+{
+  "type": "way",
+  "id": 508027626,
+  "center": {
+    "lat": 32.0636704,
+    "lon": 34.7880923
+  },
+  "tags": {
+    "leisure": "park"
+  }
+},
+{
+  "type": "way",
+  "id": 608724712,
+  "center": {
+    "lat": 32.0637770,
+    "lon": 34.7926304
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "גן לנדס",
+    "name:en": "Gan Landes",
+    "wikidata": "Q16132300",
+    "wikipedia": "he:גן לנדס"
+  }
+},
+{
+  "type": "way",
+  "id": 183250785,
+  "center": {
+    "lat": 32.0608037,
+    "lon": 34.7890340
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "פארק גלית",
+    "name:en": "Galit Park",
+    "name:he": "פארק גלית",
+    "wikidata": "Q6960897",
+    "wikipedia": "he:בריכת גלית"
+  }
+},
+{
+  "type": "way",
+  "id": 1178591873,
+  "center": {
+    "lat": 32.0676113,
+    "lon": 34.7884660
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "בית ספר עירוני ו רוגוזין",
+    "name:en": "Rogozin",
+    "name:he": "בית ספר עירוני ו רוגוזין",
+    "wikidata": "Q6853415",
+    "wikipedia": "he:קמפוס ביאליק-רוגוזין"
+  }
+},
+{
+  "type": "way",
+  "id": 198646466,
+  "center": {
+    "lat": 32.0672451,
+    "lon": 34.7943176
+  },
+  "tags": {
+    "building": "yes",
+    "building:levels": "3",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "way",
+  "id": 358486464,
+  "center": {
+    "lat": 32.0700547,
+    "lon": 34.7904227
+  },
+  "tags": {
+    "leisure": "park"
+  }
+},
+{
+  "type": "way",
+  "id": 32635200,
+  "center": {
+    "lat": 32.0747248,
+    "lon": 34.7918107
+  },
+  "tags": {
+    "building": "yes",
+    "building:colour": "snow",
+    "building:min_level": "1",
+    "building:part": "yes",
+    "layer": "1",
+    "min_height": "9.25",
+    "name": "קניון עזריאלי",
+    "name:en": "Azrieli Mall",
+    "name:he": "קניון עזריאלי",
+    "shop": "mall",
+    "source:min_height": "estimated",
+    "wheelchair": "yes",
+    "wikidata": "Q555350",
+    "wikipedia": "en:Azrieli Center",
+    "wikipedia:en": "Azrieli Center"
+  }
+},
+{
+  "type": "way",
+  "id": 125616166,
+  "center": {
+    "lat": 32.0751769,
+    "lon": 34.7870487
+  },
+  "tags": {
+    "leisure": "park"
+  }
+},
+{
+  "type": "way",
+  "id": 442749407,
+  "center": {
+    "lat": 32.0751241,
+    "lon": 34.7893173
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "park",
+    "name": "עיר הומיה",
+    "name:en": "Eir Humiya",
+    "name:he": "עיר הומיה"
+  }
+},
+{
+  "type": "way",
+  "id": 517972065,
+  "center": {
+    "lat": 32.0716597,
+    "lon": 34.7907271
+  },
+  "tags": {
+    "leisure": "park"
+  }
+},
+{
+  "type": "way",
+  "id": 246391163,
+  "center": {
+    "lat": 32.0735806,
+    "lon": 34.7979606
+  },
+  "tags": {
+    "addr:housenumber": "18",
+    "building": "public",
+    "building:colour": "#A79E8F",
+    "layer": "1",
+    "name": "מגדלי תל אביב",
+    "name:he": "מגדלי תל אביב",
+    "shop": "mall",
+    "wikidata": "Q7695553"
+  }
+},
+{
+  "type": "way",
+  "id": 35160039,
+  "center": {
+    "lat": 32.0815190,
+    "lon": 34.7696203
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "גן פינצ'וק",
+    "name:en": "Pinchuck Park",
+    "name:he": "גן פינצ'וק"
+  }
+},
+{
+  "type": "way",
+  "id": 35193699,
+  "center": {
+    "lat": 32.0782706,
+    "lon": 34.7672387
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "גן לונדון",
+    "name:en": "London garden",
+    "name:he": "גן לונדון",
+    "place": "square",
+    "wikidata": "Q2909214",
+    "wikipedia": "he:כיכר לונדון",
+    "wikipedia:he": "כיכר לונדון"
+  }
+},
+{
+  "type": "way",
+  "id": 1574188920,
+  "center": {
+    "lat": 32.0794296,
+    "lon": 34.7712102
+  },
+  "tags": {
+    "amenity": "school",
+    "education": "school",
+    "name": "בי\"ס תל נורדאו",
+    "name:en": "Tel Nordau School",
+    "name:he": "בי\"ס תל נורדאו",
+    "school": "elementary",
+    "wikidata": "Q126363569",
+    "wikipedia": "he:בית הספר תל נורדאו"
+  }
+},
+{
+  "type": "way",
+  "id": 35159932,
+  "center": {
+    "lat": 32.0830879,
+    "lon": 34.7695941
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "גן ערן",
+    "name:en": "Eran garden",
+    "name:he": "גן ערן"
+  }
+},
+{
+  "type": "way",
+  "id": 35160270,
+  "center": {
+    "lat": 32.0823827,
+    "lon": 34.7733494
+  },
+  "tags": {
+    "leisure": "park"
+  }
+},
+{
+  "type": "way",
+  "id": 37573238,
+  "center": {
+    "lat": 32.0899453,
+    "lon": 34.7691442
+  },
+  "tags": {
+    "name": "חוף הילטון",
+    "name:en": "Hilton Beach",
+    "name:he": "חוף הילטון",
+    "natural": "beach",
+    "supervised": "yes",
+    "wheelchair": "yes",
+    "wikidata": "Q56376795"
+  }
+},
+{
+  "type": "way",
+  "id": 152326514,
+  "center": {
+    "lat": 32.0805462,
+    "lon": 34.7666486
+  },
+  "tags": {
+    "access": "yes",
+    "alt_name:en": "French Beach",
+    "name": "חוף פרישמן",
+    "name:en": "Frishman Beach",
+    "name:he": "חוף פרישמן",
+    "name:ru": "Пляж Фришман",
+    "natural": "beach",
+    "supervised": "yes",
+    "surface": "sand",
+    "wikidata": "Q136117836"
+  }
+},
+{
+  "type": "way",
+  "id": 183536462,
+  "center": {
+    "lat": 32.0831521,
+    "lon": 34.7674665
+  },
+  "tags": {
+    "access": "yes",
+    "name": "חוף גורדון",
+    "name:en": "Gordon Beach",
+    "name:he": "חוף גורדון",
+    "name:ru": "Пляж Гордон",
+    "natural": "beach",
+    "supervised": "yes",
+    "surface": "sand"
+  }
+},
+{
+  "type": "way",
+  "id": 766457856,
+  "center": {
+    "lat": 32.0846512,
+    "lon": 34.7733792
+  },
+  "tags": {
+    "leisure": "park"
+  }
+},
+{
+  "type": "way",
+  "id": 42562319,
+  "center": {
+    "lat": 32.0876187,
+    "lon": 34.7692296
+  },
+  "tags": {
+    "name": "חוף הילטון",
+    "name:en": "Hilton Beach",
+    "name:he": "חוף הילטון",
+    "natural": "beach",
+    "surface": "sand",
+    "wikidata": "Q56376795"
+  }
+},
+{
+  "type": "way",
+  "id": 263974294,
+  "center": {
+    "lat": 32.0841116,
+    "lon": 34.7701540
+  },
+  "tags": {
+    "leisure": "park"
+  }
+},
+{
+  "type": "way",
+  "id": 766457857,
+  "center": {
+    "lat": 32.0851920,
+    "lon": 34.7713667
+  },
+  "tags": {
+    "leisure": "park"
+  }
+},
+{
+  "type": "way",
+  "id": 24893732,
+  "center": {
+    "lat": 32.0784496,
+    "lon": 34.7784980
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "כיכר מסריק",
+    "name:en": "Masaryk Square",
+    "name:he": "כיכר מסריק",
+    "place": "square",
+    "wikidata": "Q2776314",
+    "wikipedia": "he:כיכר מסריק",
+    "wikipedia:he": "כיכר מסריק"
+  }
+},
+{
+  "type": "way",
+  "id": 30742281,
+  "center": {
+    "lat": 32.0819656,
+    "lon": 34.7751769
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "גן פורסט היל",
+    "name:en": "Forest Hill",
+    "name:he": "גן פורסט היל"
+  }
+},
+{
+  "type": "way",
+  "id": 35169732,
+  "center": {
+    "lat": 32.0787248,
+    "lon": 34.7758304
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "גינת רות",
+    "name:en": "Ruth Garden",
+    "name:he": "גינת רות",
+    "wikidata": "Q26769318"
+  }
+},
+{
+  "type": "way",
+  "id": 149276694,
+  "center": {
+    "lat": 32.0772790,
+    "lon": 34.7793803
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "ישורון",
+    "name:en": "Yashuron",
+    "name:he": "ישורון",
+    "religion": "jewish"
+  }
+},
+{
+  "type": "way",
+  "id": 766457855,
+  "center": {
+    "lat": 32.0820221,
+    "lon": 34.7789606
+  },
+  "tags": {
+    "leisure": "park"
+  }
+},
+{
+  "type": "way",
+  "id": 30146258,
+  "center": {
+    "lat": 32.0777653,
+    "lon": 34.7844353
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "גינת דובנוב",
+    "name:en": "Dubnov",
+    "name:he": "גינת דובנוב",
+    "name:ro": "Parcul Dubnov",
+    "wikidata": "Q5311048",
+    "wikipedia": "he:גינת דובנוב"
+  }
+},
+{
+  "type": "way",
+  "id": 149276622,
+  "center": {
+    "lat": 32.0783935,
+    "lon": 34.7807804
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "בית הכנסת המרכזי היכל מאיר",
+    "name:en": "Heichal Me'ir Central Synagogue",
+    "name:he": "בית הכנסת המרכזי היכל מאיר",
+    "religion": "jewish"
+  }
+},
+{
+  "type": "way",
+  "id": 167780827,
+  "center": {
+    "lat": 32.0811617,
+    "lon": 34.7849867
+  },
+  "tags": {
+    "addr:city": "תל אביב-יפו",
+    "amenity": "school",
+    "name": "בית ספר היובל",
+    "name:en": "Hayovel school",
+    "name:he": "בית ספר היובל"
+  }
+},
+{
+  "type": "way",
+  "id": 683470518,
+  "center": {
+    "lat": 32.0817002,
+    "lon": 34.7845693
+  },
+  "tags": {
+    "amenity": "kindergarten",
+    "name": "גן אורי",
+    "name:en": "Gan Or",
+    "name:he": "גן אורי"
+  }
+},
+{
+  "type": "way",
+  "id": 686409729,
+  "center": {
+    "lat": 32.0807694,
+    "lon": 34.7803222
+  },
+  "tags": {
+    "leisure": "park"
+  }
+},
+{
+  "type": "way",
+  "id": 733464835,
+  "center": {
+    "lat": 32.0817833,
+    "lon": 34.7849298
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "גינת אורי",
+    "name:en": "Uri Garden",
+    "name:he": "גינת אורי"
+  }
+},
+{
+  "type": "way",
+  "id": 623856901,
+  "center": {
+    "lat": 32.0805397,
+    "lon": 34.7862362
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "גן זאב",
+    "name:en": "Zeev Garden"
+  }
+},
+{
+  "type": "way",
+  "id": 642846732,
+  "center": {
+    "lat": 32.0785852,
+    "lon": 34.7864140
+  },
+  "tags": {
+    "amenity": "kindergarten"
+  }
+},
+{
+  "type": "way",
+  "id": 642846736,
+  "center": {
+    "lat": 32.0782595,
+    "lon": 34.7862344
+  },
+  "tags": {
+    "leisure": "park"
+  }
+},
+{
+  "type": "way",
+  "id": 766457854,
+  "center": {
+    "lat": 32.0830677,
+    "lon": 34.7770895
+  },
+  "tags": {
+    "leisure": "park"
+  }
+},
+{
+  "type": "way",
+  "id": 842380485,
+  "center": {
+    "lat": 32.0805299,
+    "lon": 34.7799726
+  },
+  "tags": {
+    "leisure": "park"
+  }
+},
+{
+  "type": "way",
+  "id": 149237931,
+  "center": {
+    "lat": 32.0858537,
+    "lon": 34.7774549
+  },
+  "tags": {
+    "building": "yes",
+    "building:levels": "1",
+    "building:part": "yes",
+    "shop": "mall"
+  }
+},
+{
+  "type": "way",
+  "id": 766456230,
+  "center": {
+    "lat": 32.0839610,
+    "lon": 34.7753132
+  },
+  "tags": {
+    "leisure": "park"
+  }
+},
+{
+  "type": "way",
+  "id": 1126753856,
+  "center": {
+    "lat": 32.0848305,
+    "lon": 34.7766379
+  },
+  "tags": {
+    "amenity": "school",
+    "education": "school",
+    "name": "בית ספר יסודי גרץ",
+    "name:en": "Gertz Elementary School",
+    "name:he": "בית ספר יסודי גרץ"
+  }
+},
+{
+  "type": "way",
+  "id": 1056659673,
+  "center": {
+    "lat": 32.0839521,
+    "lon": 34.7804138
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Hemda"
+  }
+},
+{
+  "type": "way",
+  "id": 26599740,
+  "center": {
+    "lat": 32.0803252,
+    "lon": 34.7901815
+  },
+  "tags": {
+    "addr:city": "תל אביב-יפו",
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "בי\"ח איכילוב",
+    "name:en": "Ichilov Hospital",
+    "name:he": "בי\"ח איכילוב",
+    "name:ro": "Spitalul Ichilov",
+    "name:ru": "Больница Ихилов",
+    "wikidata": "Q2561450"
+  }
+},
+{
+  "type": "way",
+  "id": 96637603,
+  "center": {
+    "lat": 32.0814853,
+    "lon": 34.7898811
+  },
+  "tags": {
+    "alt_name": "Weizman Mall",
+    "alt_name:he": "קניון ויצמן",
+    "building": "hospital",
+    "building:levels": "2",
+    "building:part": "yes",
+    "layer": "1",
+    "name": "מרכז ויצמן",
+    "name:en": "Weizman Centre",
+    "name:he": "מרכז ויצמן",
+    "shop": "mall",
+    "wikidata": "Q7217370",
+    "wikipedia": "he:מרכז ויצמן"
+  }
+},
+{
+  "type": "way",
+  "id": 203811045,
+  "center": {
+    "lat": 32.0785954,
+    "lon": 34.7879421
+  },
+  "tags": {
+    "leisure": "park"
+  }
+},
+{
+  "type": "way",
+  "id": 382072592,
+  "center": {
+    "lat": 32.0829083,
+    "lon": 34.8029214
+  },
+  "tags": {
+    "layer": "-2",
+    "light_rail": "yes",
+    "location": "underground",
+    "name": "אבא הלל",
+    "name:en": "Aba Hilel Station",
+    "name:he": "אבא הלל",
+    "operator": "NTA",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "no",
+    "wheelchair": "yes",
+    "wikidata": "Q25494925"
+  }
+},
+{
+  "type": "relation",
+  "id": 15311025,
+  "center": {
+    "lat": 32.0752356,
+    "lon": 34.7749737
+  },
+  "tags": {
+    "building": "yes",
+    "name": "דיזנגוף סנטר",
+    "name:en": "Dizengoff Center",
+    "name:fr": "Dizengoff Center",
+    "name:he": "דיזנגוף סנטר",
+    "name:ro": "Dizengoff Center",
+    "shop": "mall",
+    "type": "multipolygon",
+    "website": "https://dizengof-center.co.il",
+    "wikidata": "Q2910753",
+    "wikipedia": "en:Dizengoff Center",
+    "wikipedia:en": "Dizengoff Center"
+  }
+},
+{
+  "type": "relation",
+  "id": 8662271,
+  "center": {
+    "lat": 32.0799085,
+    "lon": 34.7849345
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "שדרות דוד המלך",
+    "name:en": "Sderot King David",
+    "name:he": "שדרות דוד המלך",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 15020537,
+  "center": {
+    "lat": 32.0825366,
+    "lon": 34.7804767
+  },
+  "tags": {
+    "addr:city": "תל אביב-יפו",
+    "building": "yes",
+    "building:levels": "2",
+    "building:part": "yes",
+    "check_date": "2023-03-07",
+    "name": "קניון גן העיר",
+    "name:en": "City Garden Mall",
+    "name:he": "קניון גן העיר",
+    "shop": "mall",
+    "type": "multipolygon",
+    "wheelchair": "yes",
+    "wikidata": "Q7190035",
+    "wikipedia": "he:גן העיר (תל אביב)",
+    "wikipedia:he": "גן העיר (תל אביב)"
+  }
+}
+
+  ]
+}
