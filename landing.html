@@ -262,6 +262,9 @@
   .acard .a-tags span { font-family: var(--f-mono); font-size: 10px; border: 1px solid var(--line-strong); padding: .12rem .4rem; color: var(--ink-soft); }
 
   /* ============ DRAWER ============ */
+  .d-plan-g { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .d-plan-g div { background: var(--surface); padding: .55rem .7rem; } .d-plan-g span { display: block; font-size: var(--s--2); color: var(--ink-faint); } .d-plan-g b { font-family: var(--f-mono); font-feature-settings: "tnum"; }
+  .d-plan-wait, .d-plan-x { font-size: var(--s--1); color: var(--ink-soft); margin: .5rem 0 0; }
   .d-3d { display: flex; align-items: center; gap: .9rem; padding: .85rem 1rem; border-radius: 16px; text-decoration: none; color: #fff; background: linear-gradient(135deg, #121735 0%, #2148d8 60%, #6a5cf5 100%); box-shadow: 0 14px 30px -16px rgba(33,72,216,.8); transition: transform .15s ease, box-shadow .15s ease; }
   .d-3d:hover { transform: translateY(-2px); box-shadow: 0 18px 34px -16px rgba(33,72,216,.9); }
   .d-3d:focus-visible { outline: 3px solid #ffb02e; outline-offset: 3px; }
@@ -406,6 +409,7 @@
       <a href="#top">בית</a>
       <a href="#search">חיפוש</a>
       <a href="#areas">אזורים</a>
+      <a href="area.html">תכנון והתחדשות</a>
       <a href="#kns">כונס נכסים</a>
       <a href="#calc">משכנתא</a>
       <a href="#live">נתונים חיים</a>
@@ -629,6 +633,7 @@
         </div>
         <div class="dt-panel" id="ar-renewal" role="tabpanel" hidden>
           <p class="lead">בניין ישן באזור מבוקש יכול להפוך לדירה חדשה וגדולה יותר. אבל זה תהליך ארוך, ולא כדאי לקנות רק בגלל הבטחה.</p>
+          <p class="lead"><a href="area.html"><b>תיק שכונה ←</b></a> לכל שכונה: כל מתחמי ההתחדשות והתכניות החדשות ממנהל התכנון, הצפי עד האכלוס, ומצב תמ״א 38 אחרי הפקיעה (מאי 2026). כולל הדמיה בתלת־ממד.</p>
           <div class="dt-cards two">
             <div class="dt-card"><h3>חיזוק ותוספת בנייה</h3><p>היזם מחזק את הבניין, מוסיף ממ״ד ולעיתים מעלית ומרפסת, ובתמורה מקבל זכויות לבנות דירות נוספות. הדיירים נשארים או חוזרים לאותו בניין. תמ״א 38 הוחלפה ברוב הערים בתכניות מקומיות, ולכן בודקים מה חל בעיר הספציפית.</p></div>
             <div class="dt-card"><h3>פינוי־בינוי</h3><p>הורסים בניין או מתחם שלם ובונים מחדש, והבעלים מקבלים דירה חדשה וגדולה יותר. התהליך לוקח לרוב 8–15 שנה מהחתימה ועד המפתח, ודורש רוב מבעלי הדירות לפי החוק.</p></div>
@@ -1791,6 +1796,7 @@
     id("apSrc").innerHTML =
       '<a class="src-btn" target="_blank" rel="noopener noreferrer" href="' + madlanUrl(S.deal, S.city, S.hood) + '">מדלן — האזור ↗</a>' +
       '<a class="src-btn" target="_blank" rel="noopener noreferrer" href="' + nadlanUrl(q) + '">עסקאות בשכונה ↗</a>' +
+      '<a class="src-btn" href="area.html?k=' + encodeURIComponent(S.city + "|" + S.hood) + '"><b>תיק שכונה</b> · תכניות, התחדשות ותמ״א 38 ←</a>' +
       '<a class="src-btn" target="_blank" rel="noopener noreferrer" href="https://www.govmap.gov.il/">תב״ע · govmap ↗</a>';
   }
 
@@ -1926,9 +1932,34 @@
     var g = window.HOOD_GEO && window.HOOD_GEO[d.city + "|" + d.hood]; if (!g) return "";
     var q = { l: d.id, lat: g.lat, lon: g.lon, g: g.p, k: d.kind, r: d.rooms || "", s: d.sqm || "", f: d.floor || 0, p: d.price, d: d.deal, c: d.city, h: d.hood };
     if (d.real) { q.real = 1; if (d.real.id) q.lid = d.real.id; if (d.real.street) q.st = d.real.street; }
+    var pi = Object.keys(window.HOOD_GEO).indexOf(d.city + "|" + d.hood); if (pi >= 0) { q.pl = pi; q.pk = d.city + "|" + d.hood; }
     return "projects3d.html#" + Object.keys(q).map(function (k) { return k + "=" + encodeURIComponent(q[k]); }).join("&");
   }
   window.DF_P3D_HREF = p3dHref;
+  /* neighbourhood planning summary (tools/fetch-plans.mjs → plans-data branch, bundled fallback) */
+  var plansP = null;
+  function escH(x) { return String(x == null ? "" : x).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function plansData() {
+    if (!plansP) plansP = fetch("https://raw.githubusercontent.com/devopsdevopshaim-wq/housing-system/plans-data/plans.json").then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .catch(function () { return fetch("assets/data/plans/plans.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }); });
+    return plansP;
+  }
+  function fillPlan(box, key) {
+    plansData().then(function (D) {
+      var h = D.hoods.filter(function (x) { return x.key === key; })[0];
+      if (!h) { box.innerHTML = '<p class="d-plan-wait">לשכונה הזו עדיין אין תיק תכנון אוטומטי.</p>'; return; }
+      var S = h.s || {}, u = S.u || { approved: 0, deposit: 0, planning: 0 };
+      var rn = S.rn || 0, rnAdd = S.rnAdd || 0, bld = S.build || 0, t38 = S.t38 || 0;
+      var n = function (x) { return x ? "+" + fmt(x) : "—"; };
+      box.innerHTML = '<div class="d-plan-g">' +
+        "<div><span>יח״ד בתכניות מאושרות</span><b>" + n(u.approved) + "</b></div>" +
+        "<div><span>בהפקדה / בתכנון</span><b>" + n(u.deposit + u.planning) + "</b></div>" +
+        "<div><span>מתחמי התחדשות עירונית</span><b>" + (rn ? rn + " · " + n(rnAdd) : "—") + "</b></div>" +
+        "<div><span>פרויקטים בבנייה" + (t38 ? " · תמ״א 38" : "") + "</span><b>" + (bld || "—") + (t38 ? " · " + t38 : "") + "</b></div></div>" +
+        (S.rnTop ? '<p class="d-plan-x">מתחם התחדשות בשכונה: <b>' + escH(S.rnTop[0]) + "</b> — " + escH(S.rnTop[1]) + "</p>" : "") +
+        (h.p !== "hood" ? '<p class="d-plan-x">השכונה לא אותרה במדויק במפה — הנתונים סביב מרכז העיר.</p>' : "");
+    }).catch(function () { box.innerHTML = '<p class="d-plan-wait">נתוני התכנון לא נטענו כרגע.</p>'; });
+  }
   function openDrawer(idx) {
     var d = DATA[idx]; if (!d) return;
     var ppm = ppmOf(d), gap = gapOf(d), cur = d.cur, single = d.deal === "sale";
@@ -1954,9 +1985,8 @@
         (yieldPct ? '<div class="r"><span>תשואת שכירות ברוטו משוערת</span><b>' + (yieldPct * 100).toFixed(1) + "%</b></div>" : "") +
         '</div><div class="d-src" style="margin-top:.5rem"><a href="#calc" data-close data-setprice="' + Math.round(d.price) + '">חישוב מלא במרכז המשכנתא ←</a></div></div>';
     }
-    html += '<div class="d-block"><h4>מצב תכנוני</h4><div class="d-warn" style="background:var(--surface);border-color:var(--line);color:var(--ink-soft)">' +
-      "במערכת המלאה: תב״ע תקפה, ייעוד קרקע, זכויות בנייה מול המצב הבנוי, תוכניות בהפקדה ותמ״א 38 / פינוי־בינוי — אוטומטית מול iplan / mavat." +
-      '</div><div class="d-src" style="margin-top:.5rem"><a target="_blank" rel="noopener noreferrer" href="https://www.govmap.gov.il/">מפת תב״ע · govmap ↗</a><a target="_blank" rel="noopener noreferrer" href="https://mavat.iplan.gov.il/">מנהל התכנון ↗</a></div></div>';
+    if (d.country === "IL") html += '<div class="d-block"><h4>תכנון, התחדשות ובנייה בשכונה</h4><div class="d-plan" data-hk="' + encodeURIComponent(d.city + "|" + d.hood) + '"><p class="d-plan-wait">טוען נתוני תכנון…</p></div>' +
+      '<div class="d-src" style="margin-top:.5rem"><a href="area.html?k=' + encodeURIComponent(d.city + "|" + d.hood) + '">תיק השכונה המלא · צפי, תמ״א 38 וכל התכניות ←</a><a target="_blank" rel="noopener noreferrer" href="https://www.govmap.gov.il/">מפת תב״ע · govmap ↗</a></div></div>';
     if (d.country === "IL") {
       html += '<div class="d-block"><h4>עסקאות דומות באזור <span style="color:var(--ink-faint)">(דוגמה)</span></h4><div class="d-comps">' +
         comps(d).map(function (c) { return "<div><span>" + c.t + "</span><b>" + ils(c.p) + "</b></div>"; }).join("") + "</div></div>";
@@ -1974,6 +2004,7 @@
     if (p3) html = html.replace('<div class="d-block"><h4>מפרט</h4>', '<div class="d-block"><a class="d-3d" href="' + p3 + '"><span class="d-3d-art" aria-hidden="true"><i></i><i></i><i></i></span><span><b>הדמיה בתלת־ממד · הדירה והאזור</b><small>' +
       (d.kind && /וילה|קוטג|בית פרטי|משפחתי/.test(d.kind) ? "הבית בתוך השכונה האמיתית" : "הבניין והקומה, שעות שמש, הנוף מהחלון") + " · מנתוני מפה אמיתיים</small></span><em>←</em></a></div>" + '<div class="d-block"><h4>מפרט</h4>');
     dBody.innerHTML = html;
+    var dp = dBody.querySelector(".d-plan"); if (dp) fillPlan(dp, decodeURIComponent(dp.getAttribute("data-hk")));
     if (window.DF_DECIDE) window.DF_DECIDE.drawer(d, dBody);
     if (window.DF_POST) window.DF_POST.drawer(d, dBody);
     var b3 = dBody.querySelector(".d-3d"), pr = dBody.querySelector(".d-price");

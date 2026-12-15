@@ -17,6 +17,7 @@ import { HDRLoader } from "three/addons/loaders/HDRLoader.js";
 import { PROJECTS } from "./projects.js";
 import * as REAL from "./real.js";
 import * as OSM from "./osmcore.js";
+import * as PLANS from "./plans3d.js";
 
 const FH = 3.25, BAL = 1.5, LAT = 32 * Math.PI / 180;
 const ST = { free: ["פנויה", "#14b47a"], hold: ["בשריון", "#f2a516"], sold: ["נמכרה", "#9aa1b8"] };
@@ -434,7 +435,7 @@ function loop() {
   if (cars) { const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), qz = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI / 2), sc = new THREE.Vector3(1, 1, 1);
     carData.forEach((c, k) => { if (c.lane) { c.s += c.v * dt; const [x, z, a] = REAL.along(c.lane, c.s, c.side); m4.compose(tmp.set(x, hAt(x, z), z), q.setFromAxisAngle(UP, a), sc); cars.setMatrixAt(k, m4); return; } c.s += c.v * dt; if (c.s > 600) c.s = c.lo; if (c.s < c.lo) c.s = 600; const p = c.ax === "x" ? new THREE.Vector3(c.s, 0.9, c.c) : new THREE.Vector3(c.c, 0.9, c.s); m4.compose(p, c.ax === "x" ? q : qz, sc); cars.setMatrixAt(k, m4); }); cars.instanceMatrix.needsUpdate = true; }
   if (sky.material.uniforms.time) sky.material.uniforms.time.value += dt;
-  if (LM && LM.sb) LM.sb.aptMesh.userData.pulse.emissiveIntensity = 0.35 + 0.3 * (0.5 + 0.5 * Math.sin(now / 520));
+  if (LM && LM.sb && LM.sb.aptMesh) LM.sb.aptMesh.userData.pulse.emissiveIntensity = 0.35 + 0.3 * (0.5 + 0.5 * Math.sin(now / 520));
   if (waves) { waves.offset.x += dt * 0.004; waves.offset.y += dt * 0.0025; }
   composer.render(dt);
   const w = renderer.domElement.clientWidth, h = renderer.domElement.clientHeight, v = new THREE.Vector3();
@@ -697,7 +698,7 @@ function parseListing() {
   const num = k => { const v = parseFloat(q.get(k)); return isFinite(v) ? v : 0; };
   const kind = q.get("k") || "דירה";
   return { id: q.get("l"), lid: q.get("lid") || "", lat: num("lat"), lon: num("lon"), kind, rooms: num("r"), sqm: num("s"), floor: Math.max(0, Math.round(num("f"))), price: num("p"), deal: q.get("d") || "sale",
-    city: q.get("c") || "", hood: q.get("h") || "", street: q.get("st") || "", g: q.get("g") || "hood", cur: q.get("cur") || "₪", real: q.get("real") === "1", top: /פנטהאוז/.test(kind), house: HOUSE_K.test(kind) && !/דירת גן/.test(kind) };
+    city: q.get("c") || "", hood: q.get("h") || "", street: q.get("st") || "", g: q.get("g") || "hood", cur: q.get("cur") || "₪", real: q.get("real") === "1", area: q.get("area") === "1", pl: q.get("pl") || "", pk: q.get("pk") || "", top: /פנטהאוז/.test(kind), house: HOUSE_K.test(kind) && !/דירת גן/.test(kind) };
 }
 async function overpassJson(q) {
   let err;
@@ -742,11 +743,44 @@ async function bootListing(L) {
   buildListingWorld(L, D);
   setTime(); paintListingPanel();
   const h = LM.sb.top; camera.position.set(-420, h + 300, 520); controls.target.set(0, h * 0.4, 0);
-  home(REDUCED ? 0 : 3); idleAt = performance.now();
+  if (L.area) { controls.maxDistance = 900; flyTo(new THREE.Vector3(-330, 380, 420), new THREE.Vector3(0, 0, 0), REDUCED ? 0 : 3); } else home(REDUCED ? 0 : 3);
+  idleAt = performance.now();
   requestAnimationFrame(() => setTimeout(() => $("#p3Load").classList.add("done"), 300));
-  setTimeout(() => { LM.sun = sunHours(); paintSun(); }, 900);
+  if (!L.area) setTimeout(() => { LM.sun = sunHours(); paintSun(); }, 900);
+  loadPlans(L, D);
 }
-function backHref(L) { return "landing.html?l=" + encodeURIComponent(L.id) + (L.lid ? "&lid=" + encodeURIComponent(L.lid) : "") + "#search"; }
+/* planning layer: blue lines, renewal complexes with indicative volume, construction sites (tools/fetch-plans.mjs) */
+const PLANS_RAW = "https://raw.githubusercontent.com/devopsdevopshaim-wq/housing-system/plans-data/";
+async function planJSON(path) {
+  try { const r = await fetch(PLANS_RAW + path); if (r.ok) return await r.json(); } catch (e) {}
+  const r = await fetch("assets/data/plans/" + path); if (!r.ok) throw new Error("plans"); return r.json();
+}
+async function loadPlans(L, D) {
+  if (L.pl === "") { paintPlanPane(null); return; }
+  let geo; try { geo = await planJSON("geo/" + L.pl + ".json"); } catch (e) { paintPlanPane(null); return; }
+  try { const idx = await planJSON("plans.json"); const e = idx.hoods.find(h => String(h.i) === String(L.pl)); if (e) geo.sum = e.s; } catch (e) {}
+  if (!LM || LM.D !== D) return;
+  const { L: G, tags } = PLANS.buildPlanLayers(geo, D.pr, hAt);
+  LM.planG = G; LM.geo = geo;
+  Object.values(G).forEach(g => world.add(g));
+  tags.forEach(t => { addLabel(t.html, new THREE.Vector3(t.x, t.y, t.z), "pl " + t.cls); labels[labels.length - 1].layer = t.layer; });
+  paintPlanPane(geo);
+}
+function planLayer(k, on) { if (!LM.planG) return; LM.planG[k].visible = on; labels.forEach(l => { if (l.layer === k) l.d.classList.toggle("off", !on); }); }
+function paintPlanPane(geo) {
+  const box = $("#p3PlanBox"); if (!box) return;
+  const L = LM.L, link = "area.html?k=" + encodeURIComponent(L.pk || (L.city + "|" + L.hood));
+  if (!geo) { box.innerHTML = '<p class="p3-hint">נתוני התכנון לשכונה הזו לא זמינים כאן. אפשר לפתוח את תיק השכונה המלא.</p><a class="p3-btn" href="' + link + '">תיק השכונה ←</a>'; return; }
+  const n = { plans: geo.plans.length, renew: geo.renewal.length, sites: geo.sites.length + geo.permits.length };
+  const du = (ph) => geo.sum && geo.sum.u ? geo.sum.u[ph] || 0 : geo.plans.filter(p => p.ph === ph).reduce((s, p) => s + Math.max(0, p.du || 0), 0);
+  const row = (key, c, t, cnt) => '<label class="p3-plrow"><input type="checkbox" data-pl="' + key + '" checked' + (cnt ? "" : " disabled") + '><i style="background:#' + c.toString(16).padStart(6, "0") + '"></i><span>' + t + "</span><b>" + cnt + "</b></label>";
+  box.innerHTML = '<div class="p3-pls">' + row("plans", PLANS.PH.planning.c, "קווי תכניות (תב״ע)", n.plans) + row("renew", PLANS.PH.renew.c, "מתחמי התחדשות עירונית", n.renew) + row("sites", PLANS.PH.site.c, "אתרי בנייה והיתרים", n.sites) + "</div>" +
+    '<dl class="p3-facts">' + [["מאושרות", du("approved")], ["בהפקדה", du("deposit")], ["בתכנון", du("planning")]].map(r => "<div><dt>יח״ד · " + r[0] + "</dt><dd>" + (r[1] ? "+" + r[1].toLocaleString("he-IL") : "—") + "</dd></div>").join("") + "</dl>" +
+    '<p class="p3-hint">קווים ירוקים: תכניות מאושרות · כתומים: בהפקדה · כחולים מקווקווים: בתכנון. הנפח הסגול מעל מתחם התחדשות הוא <b>המחשה של היקף</b> לפי מספר הדירות בתכנית (כ־115 מ״ר ברוטו לדירה על כשליש מהשטח), לא התכנון האדריכלי. מקורות: מנהל התכנון (XPLAN), משרד הבינוי והשיכון, עיריית תל אביב-יפו, OpenStreetMap.</p>' +
+    '<a class="p3-btn" href="' + link + '">תיק השכונה המלא: צפי, תמ״א 38 וכל התכניות ←</a>';
+  $$("#p3PlanBox [data-pl]").forEach(c => c.onchange = () => planLayer(c.dataset.pl, c.checked));
+}
+function backHref(L) { if (L.area) return "area.html?k=" + encodeURIComponent(L.pk || (L.city + "|" + L.hood)); return "landing.html?l=" + encodeURIComponent(L.id) + (L.lid ? "&lid=" + encodeURIComponent(L.lid) : "") + "#search"; }
 function buildListingWorld(L, D) {
   if (world) { scene.remove(world); world.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
   world = new THREE.Group(); scene.add(world);
@@ -756,15 +790,19 @@ function buildListingWorld(L, D) {
   const P = { id: D.id, listing: true, buildings: [], pois: [], subject: D.subject };
   S.P = P; S.units = []; S.sel = null;
   buildReal(P, D, bb, rng(D.id), new THREE.Color());
-  const sb = REAL.subjectBuilding(D.subject, { seed: L.lid || L.id, floor: L.floor, house: L.house, rooms: L.rooms, top: L.top }, facMats);
-  sb.meshes.forEach(m => world.add(m)); LM.sb = sb; rankFaces(sb);
-  occluders = occluders.concat([sb.meshes[0]]);
+  if (L.area) { LM.sb = { top: 40, faces: [], aBot: 0, aTop: 0, ax: 0, az: 0, area: 400, nF: 0, meshes: [] }; }
+  else {
+    const sb = REAL.subjectBuilding(D.subject, { seed: L.lid || L.id, floor: L.floor, house: L.house, rooms: L.rooms, top: L.top }, facMats);
+    sb.meshes.forEach(m => world.add(m)); LM.sb = sb; rankFaces(sb);
+    occluders = occluders.concat([sb.meshes[0]]);
+  }
+  const sb = LM.sb;
   controls.maxDistance = 520; controls.minDistance = 12; scene.fog.near = 520; scene.fog.far = 1700;
   $("#p3Labels").innerHTML = ""; labels = [];
   const fl = L.floor === 0 ? (L.house ? "הבית" : "קומת קרקע") : "קומה " + L.floor;
-  addLabel('<span class="i">★</span><b>' + esc(L.house ? "הבית" : "הדירה") + "</b><small>" + esc(L.house ? (sb.nF + " קומות") : fl) + "</small>", new THREE.Vector3(sb.ax, sb.aTop + 3, sb.az), "apt");
+  if (!L.area) addLabel('<span class="i">★</span><b>' + esc(L.house ? "הבית" : "הדירה") + "</b><small>" + esc(L.house ? (sb.nF + " קומות") : fl) + "</small>", new THREE.Vector3(sb.ax, sb.aTop + 3, sb.az), "apt");
   D.pois.slice(0, 9).forEach(p => addLabel('<span class="i">' + esc(p.i) + "</span><b>" + esc(p.n) + "</b><small>" + esc(KM(p.d)) + "</small>", new THREE.Vector3(p.x, hAt(p.x, p.z) + 6, p.z), "poi"));
-  document.title = L.kind + " ב" + L.hood + " · הדמיה בתלת־ממד · DiraFinder";
+  document.title = (L.area ? "תכנון ובנייה ב" + L.hood : L.kind + " ב" + L.hood) + " · הדמיה בתלת־ממד · DiraFinder";
 }
 function listingHome(dur) {
   const sb = LM.sb, f = sb.faces[0] || { nx: 0.6, nz: 0.8, mx: 0, mz: 0 }, r = Math.min(420, Math.max(110, sb.top * 3, Math.sqrt(sb.area) * 4.5)) * (camera.aspect < 1 ? 1.3 : 1);
@@ -881,20 +919,22 @@ function paintListingPanel() {
   $("#p3Tag").textContent = (L.street ? L.street + ", " : "") + L.hood + ", " + L.city;
   const price = L.price ? L.cur + Math.round(L.price).toLocaleString("he-IL") + (L.deal === "rent" ? " לחודש" : "") : "—";
   const fl = L.house ? "—" : (L.floor === 0 ? "קרקע" : L.floor) + " מתוך " + (sb.nF - 1 || 0);
-  const tabs = [["ov", "סקירה"], ["sun", "שמש ונוף"], ["loc", "מיקום"]];
+  const tabs = L.area ? [["pl", "תכנון ובנייה"], ["loc", "מיקום"]] : [["ov", "סקירה"], ["sun", "שמש ונוף"], ["pl", "תכנון"], ["loc", "מיקום"]];
   $("#p3Tabs").innerHTML = tabs.map(([k, t], i) => '<button role="tab" type="button" data-t="' + k + '" aria-selected="' + !i + '">' + t + "</button>").join("");
   const where = precise => precise
     ? "הבניין אותר במפה לפי הכתובת שבמודעה. המיקום של הדירה בתוך הקומה משוער."
     : (L.house ? "המודעה מציינת שכונה בלבד, ולכן מוצג בית צמוד קרקע אמיתי ומייצג בשכונה, לא הבית עצמו." : "המודעה מציינת שכונה בלבד, ולכן מוצג בניין מגורים אמיתי ומייצג בשכונה, בגובה שמתאים לקומה, ולא הבניין עצמו.");
   const facts = [["מחיר", price], ["חדרים", L.rooms || "—"], ["שטח", L.sqm ? L.sqm + " מ״ר" : "—"], ["קומה", fl], ["גובה הבניין", "כ־" + Math.round(sb.top) + " מ׳ · " + sb.nF + " קומות"], ["כיוון עיקרי", sb.faces[0] ? compassHe(sb.faces[0].nx, sb.faces[0].nz) : "—"]];
-  $("#p3Panes").innerHTML =
-    '<section class="p3-pane" data-t="ov"><dl class="p3-facts">' + facts.map(f => "<div><dt>" + f[0] + "</dt><dd>" + esc(String(f[1])) + "</dd></div>").join("") + "</dl>" +
+  if (L.area) { $(".p3-demo").textContent = "תיק שכונה"; $("#p3Name").textContent = "תכנון ובנייה · " + L.hood; $("#p3Tag").textContent = L.city + " · סביב מרכז השכונה"; }
+  const planPane = '<section class="p3-pane" data-t="pl"' + (L.area ? "" : " hidden") + '><h3 class="p3-h">מה מתוכנן ונבנה סביב</h3><div id="p3PlanBox"><p class="p3-hint">טוענים תכניות…</p></div></section>';
+  $("#p3Panes").innerHTML = (L.area ? planPane : "") +
+    (L.area ? "" : '<section class="p3-pane" data-t="ov"><dl class="p3-facts">' + facts.map(f => "<div><dt>" + f[0] + "</dt><dd>" + esc(String(f[1])) + "</dd></div>").join("") + "</dl>" +
       '<div id="p3Money">' + (L.deal === "sale" && L.price && L.cur === "₪" ? money({ price: L.price }) : "") + "</div>" +
       '<div class="p3-cta"><button type="button" id="p3AptView" class="p3-btn">הנוף מהחלון</button><a class="p3-btn ghost" href="' + backHref(L) + '">חזרה למודעה</a></div>' +
       '<p class="p3-hint">' + esc(where(LM.precise)) + " " + (sb.fromMap ? "מספר הקומות נלקח מהמפה." : "מספר הקומות לא מסומן במפה, ולכן הוא משוער.") + " הסביבה (בניינים, רחובות, פארקים ותבליט) אמיתית ומגיעה מ־OpenStreetMap ומנתוני גובה" + (D.flat ? " (נתוני הגובה לא נטענו, ולכן הקרקע מוצגת שטוחה)" : "") + ".</p></section>" +
     '<section class="p3-pane" data-t="sun" hidden><h3 class="p3-h">שעות שמש ישירה על חלונות הדירה</h3><div id="p3SunBox" class="p3-sunbox"><p class="p3-hint">מחשבים…</p></div><p id="p3SunSum" class="p3-sunsum"></p>' + (sb.faces[0] ? '<p class="p3-viewsum"><b>הנוף:</b> ' + (sb.faces[0].open >= 240 ? "פתוח למרחק של יותר מ־250 מ׳" : sb.faces[0].open < 25 ? "קרוב לבניין שממול (כ־" + Math.round(sb.faces[0].open) + " מ׳)" : "פתוח לכ־" + Math.round(sb.faces[0].open) + " מ׳ עד הבניין הקרוב") + " לכיוון " + compassHe(sb.faces[0].nx, sb.faces[0].nz) + ", בגובה הקומה.</p>" : "") +
       '<p class="p3-hint">החישוב: מסלול השמש האמיתי לקו רוחב 32° כל רבע שעה, והצללה מהבניינים שמסביב לפי גובהם במפה. זה אומדן: עצים, מרפסות ומיקום החלונות המדויק לא נכללים. אפשר לראות את הצל בכל שעה עם הסרגל למטה.</p>' +
-      '<div class="p3-cta"><button type="button" class="p3-btn" data-view>הנוף מהחלון</button></div></section>' +
+      '<div class="p3-cta"><button type="button" class="p3-btn" data-view>הנוף מהחלון</button></div></section>' + planPane) +
     '<section class="p3-pane" data-t="loc" hidden><iframe class="p3-map" title="מפה" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=' + (D.lon - 0.01) + "%2C" + (D.lat - 0.007) + "%2C" + (D.lon + 0.01) + "%2C" + (D.lat + 0.007) + "&layer=mapnik&marker=" + D.lat + "%2C" + D.lon + '"></iframe>' +
       '<ul class="p3-pois">' + D.pois.map(p => '<li><span class="i">' + esc(p.i) + "</span>" + (p.c !== p.n ? "<small>" + esc(p.c) + "</small> " : "") + esc(p.n) + "<b>" + esc(KM(p.d)) + "</b></li>").join("") + "</ul>" +
       '<p class="p3-hint">מרחקים בקו אווירי.</p><p class="p3-attr">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · תבליט: AWS Terrain Tiles · שמיים: <a href="https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky" target="_blank" rel="noopener">Poly Haven</a> (CC0)</p>' +

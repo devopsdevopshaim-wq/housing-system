@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>תיק שכונה · DiraFinder</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="לכל שכונה: תכניות בנייה עתידיות (תב״ע), התחדשות עירונית ופינוי־בינוי, תמ״א 38 וחלופת שקד, ומה נבנה עכשיו — ממקורות רשמיים.">
+<meta name="theme-color" content="#f2f3f6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c3a8c'/%3E%3Cpath d='M8 24V14l8-6 8 6v10h-5v-6h-6v6z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --paper:      #f2f3f6;
+    --surface:    #fbfbfd;
+    --surface-2:  #e6e8ee;
+    --surface-3:  #edeff4;
+    --ink:        #0d1524;
+    --ink-soft:   #3f4a64;
+    --ink-faint:  #79839b;
+    --line:       rgba(19, 40, 110, 0.17);
+    --line-strong:rgba(19, 40, 110, 0.36);
+    --line-soft:  rgba(19, 40, 110, 0.065);
+    --blueprint:  #1c3a8c;
+    --live:       #2148d8;
+    --live-ink:   #ffffff;
+    --dim:        #b23a2f;   /* construction red — dimension lines & critical markers ONLY */
+    --brass:      #8a5808;
+    --ok:         #0c7a55;
+    --warn:       #a5540a;
+    --bad:        #ab2318;
+    --ok-bg:      rgba(12,122,85,0.12);
+    --warn-bg:    rgba(165,84,10,0.12);
+    --bad-bg:     rgba(171,35,24,0.12);
+    --shadow:     0 1px 2px rgba(13,21,36,.05), 0 16px 40px -16px rgba(13,21,36,.22);
+    --shadow-lg:  0 2px 8px rgba(13,21,36,.09), 0 48px 90px -28px rgba(13,21,36,.34);
+
+    --maxw: 1240px;
+    --gutter: clamp(1.1rem, 4vw, 3rem);
+    --s--2: .7rem; --s--1: .8rem; --s-0: 1rem; --s-1: 1.16rem; --s-2: 1.45rem;
+    --s-3: 1.95rem; --s-4: clamp(1.9rem, 1.2rem + 3vw, 3rem); --s-5: clamp(2.6rem, 1.4rem + 4.6vw, 4.9rem);
+
+    --f-display: "Secular One", "IBM Plex Sans Hebrew", system-ui, sans-serif;
+    --f-body: "IBM Plex Sans Hebrew", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --f-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper:#080b14; --surface:#0f1420; --surface-2:#181e2c; --surface-3:#121826;
+      --ink:#e8ecf7; --ink-soft:#a3adc6; --ink-faint:#69728c;
+      --line:rgba(122,150,255,.16); --line-strong:rgba(122,150,255,.34); --line-soft:rgba(122,150,255,.07);
+      --blueprint:#8ba4ff; --live:#6d8bf7; --live-ink:#080b14; --dim:#e0776b; --brass:#dda63c;
+      --ok:#33d59d; --warn:#f2b45c; --bad:#f38b7f;
+      --ok-bg:rgba(51,213,157,.14); --warn-bg:rgba(242,180,92,.14); --bad-bg:rgba(243,139,127,.14);
+      --shadow:0 1px 2px rgba(0,0,0,.42), 0 22px 48px -18px rgba(0,0,0,.64);
+      --shadow-lg:0 2px 10px rgba(0,0,0,.5), 0 56px 100px -28px rgba(0,0,0,.76);
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper:#080b14; --surface:#0f1420; --surface-2:#181e2c; --surface-3:#121826;
+    --ink:#e8ecf7; --ink-soft:#a3adc6; --ink-faint:#69728c;
+    --line:rgba(122,150,255,.16); --line-strong:rgba(122,150,255,.34); --line-soft:rgba(122,150,255,.07);
+    --blueprint:#8ba4ff; --live:#6d8bf7; --live-ink:#080b14; --dim:#e0776b; --brass:#dda63c;
+    --ok:#33d59d; --warn:#f2b45c; --bad:#f38b7f;
+    --ok-bg:rgba(51,213,157,.14); --warn-bg:rgba(242,180,92,.14); --bad-bg:rgba(243,139,127,.14);
+    --shadow:0 1px 2px rgba(0,0,0,.42), 0 22px 48px -18px rgba(0,0,0,.64);
+    --shadow-lg:0 2px 10px rgba(0,0,0,.5), 0 56px 100px -28px rgba(0,0,0,.76);
+  }
+
+</style>
+<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="assets/area.css">
+</head>
+<body>
+<a class="skip" href="#aBody">דילוג לתוכן</a>
+<header class="a-top">
+  <a class="brand" href="landing.html" aria-label="DiraFinder, לדף הבית"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8"/><path d="M8 24V14l8-6 8 6v10h-5v-6h-6v6z"/></svg></span><span class="wm" dir="ltr">Dira<b>Finder</b></span></a>
+  <form class="a-pick" onsubmit="return false">
+    <label>עיר <select id="aCity"></select></label>
+    <label>שכונה <select id="aHood"></select></label>
+  </form>
+</header>
+<main id="aBody" class="a-main" tabindex="-1"><p class="a-empty">טוען את תיק השכונה…</p></main>
+<script src="assets/vendor/leaflet/leaflet.js"></script>
+<script src="assets/area.js"></script>
+</body>
+</html>

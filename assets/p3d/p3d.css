@@ -287,3 +287,12 @@ body.p3-busy .p3-stage{cursor:progress}
 .p3-lbl.apt{background:linear-gradient(135deg,#2148d8,#6a5cf5);color:#fff;border:0}
 .p3-lbl.apt .i{background:#fff;color:#6a5cf5}.p3-lbl.apt small{color:rgba(255,255,255,.85)}
 .p3-viewsum{font-size:.85rem;color:#121735;margin:.2rem 0 .6rem}
+/* V14 planning layer */
+.p3-pls{display:grid;gap:.35rem;margin:.2rem 0 .8rem}
+.p3-plrow{display:grid;grid-template-columns:auto 14px 1fr auto;align-items:center;gap:.55rem;padding:.45rem .6rem;border:1px solid rgba(18,23,53,.12);border-radius:10px;cursor:pointer;font-size:.85rem}
+.p3-plrow i{width:14px;height:10px;border-radius:3px}.p3-plrow b{font-variant-numeric:tabular-nums}
+.p3-plrow input{accent-color:#2148d8;width:16px;height:16px;margin:0}
+.p3-lbl.pl{padding:.25rem .7rem;flex-direction:column;align-items:flex-start;gap:0;line-height:1.25}
+.p3-lbl.pl.ph-approved{border-inline-start:4px solid #1c9a6e}.p3-lbl.pl.ph-deposit{border-inline-start:4px solid #e39a1a}.p3-lbl.pl.ph-planning{border-inline-start:4px solid #3d63f0}
+.p3-lbl.pl.rnw{background:#5d2a86;color:#fff}.p3-lbl.pl.rnw::after{background:#5d2a86}.p3-lbl.pl.rnw small{color:rgba(255,255,255,.82)}
+.p3-lbl.off{display:none}
