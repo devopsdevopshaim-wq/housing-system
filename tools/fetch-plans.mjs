@@ -17,18 +17,20 @@ const PREV = process.argv[3] && existsSync(process.argv[3]) ? JSON.parse(readFil
 const UA = { "User-Agent": "DiraFinder/1.0" };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const q = encodeURIComponent;
+const T0 = Date.now(), DEADLINE = T0 + 40 * 60000; // publish what we have well inside the job limit
+const log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0) + "s", ...a);
 async function get(url, opt = {}) {
   let err;
-  for (let a = 0; a < 4; a++) {
+  for (let a = 0; a < 3; a++) {
     try {
-      const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(90000), ...opt });
+      const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(40000), ...opt });
       if (!r.ok) throw new Error(r.status + " " + url.slice(0, 140));
       const t = await r.text();
       if (t[0] !== "{" && t[0] !== "[") throw new Error("not json " + url.slice(0, 100));
       const j = JSON.parse(t);
       if (j.error) throw new Error("arcgis " + JSON.stringify(j.error).slice(0, 160));
       return j;
-    } catch (e) { err = e; await sleep(2500 * (a + 1)); }
+    } catch (e) { err = e; await sleep(2000 * (a + 1)); }
   }
   throw err;
 }
@@ -147,18 +149,25 @@ async function tlvSites(b) {
 
 // ---------- OSM construction sites ----------
 const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
-async function osmSites(c) {
+let osmSlots = 2; const osmWait = [];
+async function osmLimit(fn) {
+  if (osmSlots <= 0) await new Promise((r) => osmWait.push(r));
+  osmSlots--;
+  try { return await fn(); } finally { osmSlots++; const w = osmWait.shift(); if (w) w(); }
+}
+async function osmSites(c) { return osmLimit(() => osmSites0(c)); }
+async function osmSites0(c) {
   const body = "data=" + q(`[out:json][timeout:40];(way["landuse"="construction"](around:750,${c[1]},${c[0]});way["building"="construction"](around:750,${c[1]},${c[0]}););out tags geom;`);
   for (const u of OVERPASS) {
     try {
-      const r = await fetch(u, { method: "POST", headers: { ...UA, "Content-Type": "application/x-www-form-urlencoded" }, body, signal: AbortSignal.timeout(60000) });
+      const r = await fetch(u, { method: "POST", headers: { ...UA, "Content-Type": "application/x-www-form-urlencoded" }, body, signal: AbortSignal.timeout(35000) });
       const t = await r.text(); if (t[0] !== "{") throw new Error("html");
       return JSON.parse(t).elements.filter((e) => e.geometry && e.geometry.length > 3).map((e) => {
         const ring = e.geometry.map((p) => [p.lon, p.lat]), t2 = e.tags || {};
         return { id: e.id, name: t2.name || t2["name:he"] || "", kind: t2.construction || t2.building || "", lv: +t2["building:levels"] || null,
           area: Math.round(Math.abs(ringArea(ring.map((p) => [p[0] * 111320 * Math.cos(c[1] * rad), p[1] * 110540])))), c: r5(centroid([ring])), g: [simplify(ring).map(r5)] };
       }).filter((s) => s.area > 300);
-    } catch (e) { await sleep(4000); }
+    } catch (e) { await sleep(1500); }
   }
   throw new Error("overpass failed");
 }
@@ -168,7 +177,7 @@ const status = {};
 const job = async (k, fn, fb) => { try { const v = await fn(); status[k] = { ok: true }; return v; } catch (e) { console.warn("FAIL", k, e.message); status[k] = { ok: false, error: String(e.message).slice(0, 200) }; return fb; } };
 
 const renewal = await job("renewal", renewalRows, []);
-console.log("renewal rows", renewal.length);
+log("renewal rows", renewal.length);
 // locate renewal complexes through XPlan
 const byMp = new Map();
 const mps = [...new Set(renewal.map((r) => r.mp).filter(Boolean))];
@@ -176,8 +185,9 @@ await job("renewal_geo", async () => {
   for (let i = 0; i < mps.length; i += 40) {
     const f = await xplanWhere("mp_id IN (" + mps.slice(i, i + 40).join(",") + ")");
     f.forEach((x) => { const p = plan(x); if (p.c && (!byMp.has(p.mp) || (p.g && p.g[0].length > byMp.get(p.mp).g[0].length))) byMp.set(p.mp, p); });
-    await sleep(400);
+    await sleep(200);
   }
+  log("renewal by mp", byMp.size);
   const miss = renewal.filter((r) => r.plan && !(r.mp && byMp.has(r.mp)));
   for (let i = 0; i < miss.length; i += 25) { // fallback: by plan number (old-style numbers are often absent from XPlan)
     const nums = miss.slice(i, i + 25).map((r) => "'" + r.plan.replace(/'/g, "''") + "'");
@@ -187,12 +197,12 @@ await job("renewal_geo", async () => {
   }
 });
 renewal.forEach((r) => { const p = (r.mp && byMp.get(r.mp)) || byMp.get("n:" + r.plan); if (p) { r.c = p.c; r.g = p.g; r.xst = p.st; r.xupd = p.upd; } });
-console.log("renewal located", renewal.filter((r) => r.c).length);
+log("renewal located", renewal.filter((r) => r.c).length);
 
 const prevHood = new Map(((PREV.hoods) || []).map((h) => [h.key, h]));
 const out = { updated: new Date().toISOString(), sources: {}, hoods: [] };
 mkdirSync(join(DIR, "geo"), { recursive: true });
-for (const h of hoods) {
+async function doHood(h) {
   const b = bbox(h.c, h.p === "hood" ? 700 : 1100), rad0 = h.p === "hood" ? 900 : 1400;
   const rec = { i: h.i, key: h.key, city: h.city, hood: h.hood, c: h.c, p: h.p };
   const geo = { plans: [], renewal: [], permits: [], sites: [] };
@@ -231,10 +241,22 @@ for (const h of hoods) {
   if (osm) { rec.osm = osm.map(({ g, ...s }) => s); osm.forEach((s) => geo.sites.push({ addr: s.name, stage: "אתר בנייה (OSM)", lv: s.lv, osm: 1, g: s.g })); }
   else rec.osm = (prevHood.get(h.key) || {}).osm || [];
   writeFileSync(join(DIR, "geo", h.i + ".json"), JSON.stringify(geo));
-  out.hoods.push(rec);
-  console.log(h.i, h.key, "plans", (rec.plans || []).length, "renewal", rec.renewal.length, "permits", (rec.permits || []).length, "osm", rec.osm.length);
-  await sleep(900);
+  log(h.i, h.key, "plans", (rec.plans || []).length, "renewal", rec.renewal.length, "permits", (rec.permits || []).length, "osm", rec.osm.length);
+  return rec;
 }
+const results = new Array(hoods.length);
+let next = 0;
+async function worker() {
+  while (next < hoods.length) {
+    const h = hoods[next++];
+    if (Date.now() > DEADLINE) { const pv = prevHood.get(h.key); if (pv) results[h.i] = pv; continue; }
+    try { results[h.i] = await doHood(h); } catch (e) { console.warn("hood", h.key, e.message); const pv = prevHood.get(h.key); if (pv) results[h.i] = pv; }
+    await sleep(300);
+  }
+}
+await Promise.all(Array.from({ length: 6 }, worker));
+out.hoods = results.filter(Boolean);
+
 out.status = status;
 out.renewalTotal = renewal.length; out.renewalLocated = renewal.filter((r) => r.c).length;
 writeFileSync(OUT, JSON.stringify(out));
