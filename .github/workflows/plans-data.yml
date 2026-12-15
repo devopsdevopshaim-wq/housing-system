@@ -29,8 +29,8 @@ jobs:
       - name: Collect
         if: ${{ github.event.inputs.mode != 'probe' }}
         run: |
-          curl -sf --max-time 30 -o prev.json "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/plans-data/plans.json" || echo '{}' > prev.json
-          node tools/fetch-plans.mjs out/plans.json prev.json
+          git clone -q --depth 1 -b plans-data "https://github.com/${GITHUB_REPOSITORY}.git" prev || mkdir -p prev
+          node tools/fetch-plans.mjs out/plans.json prev
       - name: Publish
         run: |
           cd out

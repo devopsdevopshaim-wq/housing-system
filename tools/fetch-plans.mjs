@@ -13,7 +13,8 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 const OUT = process.argv[2] || "out/plans.json", DIR = dirname(OUT);
-const PREV = process.argv[3] && existsSync(process.argv[3]) ? JSON.parse(readFileSync(process.argv[3], "utf8")) : {};
+const PREVDIR = process.argv[3] || ""; // a checkout of the previous plans-data branch, for per-source fallback
+const PREV = PREVDIR && existsSync(join(PREVDIR, "plans.json")) ? JSON.parse(readFileSync(join(PREVDIR, "plans.json"), "utf8")) : {};
 const UA = { "User-Agent": "DiraFinder/1.0" };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const q = encodeURIComponent;
@@ -75,16 +76,19 @@ function plan(f) {
     du: Math.round(a.quantity_delta_120 || 0), auth: Math.round(a.pq_authorised_quantity_120 || 0), type: a.entity_subtype_desc || "",
     dunam: a.pl_area_dunam ? +a.pl_area_dunam.toFixed(1) : null, url: a.pl_url || "", city: a.plan_county_name || "",
     recv: day(a.receiving_date), dep: day(a.depositing_date), appr: day(a.pl_date_8), upd: day(a.last_update_date),
-    use: (a.pl_landuse_string || "").slice(0, 160), goal: (a.pl_objectives || "").replace(/\s+/g, " ").slice(0, 320),
+    use: (a.pl_landuse_string || "").slice(0, 160), goal: (a.pl_objectives || "").replace(/^[^^]{0,90}\^\s*/, "").replace(/\s+/g, " ").slice(0, 320),
     c: rings.length ? r5(centroid(rings)) : null, g: rings.length ? outline(rings) : null
   };
 }
 // phase of a plan in buyer terms
+// XPlan station_desc values seen: אישור · הפקדה להתנגדויות/השגות · הכרעה בהתנגדויות / אישור · במילוי תנאים להפקדה ·
+// בבדיקה תכנונית · בהליך אישור (with internet_short_status "בתהליך הפקדה" = before deposit) · הכנת תכנית · מסמך מדיניות
 function phase(p) {
-  const s = p.st + " " + p.stage;
-  if (/אישור|תוקף|פרסום למתן תוקף|מאושר/.test(s) && !/דיון|לקראת|בהליך|החלטה בדבר/.test(p.st)) return "approved";
-  if (/הפקדה|התנגדויות|מופקד/.test(s)) return "deposit";
-  if (/נדחת|נדחה|ביטול|גנוז|לא אושר|נסגר/.test(s)) return "dead";
+  const st = p.st.trim();
+  if (/נדח|ביטול|בוטל|גנוז|לא אושר|נסגר/.test(st + p.stage)) return "dead";
+  if (st === "אישור" || /^פרסום (ל)?מתן תוקף|^מאושרת/.test(st)) return "approved";
+  if (/הפקדה להתנגדויות|הכרעה בהתנגדויות|^מופקדת/.test(st)) return "deposit";
+  if (/מסמך מדיניות|תמ"א/.test(st)) return "dead";
   return "planning";
 }
 async function xplanBox(b) {
@@ -149,27 +153,22 @@ async function tlvSites(b) {
 
 // ---------- OSM construction sites ----------
 const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
-let osmSlots = 2; const osmWait = [];
-async function osmLimit(fn) {
-  if (osmSlots <= 0) await new Promise((r) => osmWait.push(r));
-  osmSlots--;
-  try { return await fn(); } finally { osmSlots++; const w = osmWait.shift(); if (w) w(); }
-}
-async function osmSites(c) { return osmLimit(() => osmSites0(c)); }
-async function osmSites0(c) {
-  const body = "data=" + q(`[out:json][timeout:40];(way["landuse"="construction"](around:750,${c[1]},${c[0]});way["building"="construction"](around:750,${c[1]},${c[0]}););out tags geom;`);
-  for (const u of OVERPASS) {
+async function osmBox(b, c) {
+  const bb = b.map((v) => v.toFixed(5)).join(",");
+  const body = "data=" + q(`[out:json][timeout:60];(way["landuse"="construction"](${bb});way["building"="construction"](${bb}););out tags geom;`);
+  let err;
+  for (let a = 0; a < 2; a++) for (const u of OVERPASS) {
     try {
-      const r = await fetch(u, { method: "POST", headers: { ...UA, "Content-Type": "application/x-www-form-urlencoded" }, body, signal: AbortSignal.timeout(35000) });
-      const t = await r.text(); if (t[0] !== "{") throw new Error("html");
+      const r = await fetch(u, { method: "POST", headers: { ...UA, "Content-Type": "application/x-www-form-urlencoded" }, body, signal: AbortSignal.timeout(70000) });
+      const t = await r.text(); if (t[0] !== "{") throw new Error("HTTP " + r.status);
       return JSON.parse(t).elements.filter((e) => e.geometry && e.geometry.length > 3).map((e) => {
         const ring = e.geometry.map((p) => [p.lon, p.lat]), t2 = e.tags || {};
         return { id: e.id, name: t2.name || t2["name:he"] || "", kind: t2.construction || t2.building || "", lv: +t2["building:levels"] || null,
           area: Math.round(Math.abs(ringArea(ring.map((p) => [p[0] * 111320 * Math.cos(c[1] * rad), p[1] * 110540])))), c: r5(centroid([ring])), g: [simplify(ring).map(r5)] };
       }).filter((s) => s.area > 300);
-    } catch (e) { await sleep(1500); }
+    } catch (e) { err = e; await sleep(6000 * (a + 1)); }
   }
-  throw new Error("overpass failed");
+  throw err || new Error("overpass failed");
 }
 
 // ---------- run ----------
@@ -199,9 +198,25 @@ await job("renewal_geo", async () => {
 renewal.forEach((r) => { const p = (r.mp && byMp.get(r.mp)) || byMp.get("n:" + r.plan); if (p) { r.c = p.c; r.g = p.g; r.xst = p.st; r.xupd = p.upd; } });
 log("renewal located", renewal.filter((r) => r.c).length);
 
-const prevHood = new Map(((PREV.hoods) || []).map((h) => [h.key, h]));
+const prevIdx = new Map(((PREV.hoods) || []).map((h) => [h.key, h.i]));
+const prevHood = { get(key) { const i = prevIdx.get(key); if (i == null) return null; try { return JSON.parse(readFileSync(join(PREVDIR, "h", i + ".json"), "utf8")); } catch (e) { return null; } } };
 const out = { updated: new Date().toISOString(), sources: {}, hoods: [] };
-mkdirSync(join(DIR, "geo"), { recursive: true });
+mkdirSync(join(DIR, "geo"), { recursive: true }); mkdirSync(join(DIR, "h"), { recursive: true });
+// OSM construction sites: one query per city (bbox around its neighbourhoods), one at a time, with backoff
+const osmByCity = new Map();
+{
+  const byCity = {}; hoods.forEach((h) => (byCity[h.city] = byCity[h.city] || []).push(h));
+  let fails = 0;
+  for (const [city, hs] of Object.entries(byCity)) {
+    if (fails >= 6 || Date.now() > T0 + 12 * 60000) break;
+    const pad = 850, bx = hs.map((h) => bbox(h.c, pad));
+    const b = [Math.min(...bx.map((x) => x[1])), Math.min(...bx.map((x) => x[0])), Math.max(...bx.map((x) => x[3])), Math.max(...bx.map((x) => x[2]))];
+    try { osmByCity.set(city, await osmBox(b, hs[0].c)); fails = 0; } catch (e) { fails++; console.warn("osm", city, e.message); await sleep(8000); }
+    await sleep(1500);
+  }
+  status.osm = { ok: osmByCity.size > 0, cities: osmByCity.size };
+  log("osm cities", osmByCity.size, "of", Object.keys(byCity).length);
+}
 async function doHood(h) {
   const b = bbox(h.c, h.p === "hood" ? 700 : 1100), rad0 = h.p === "hood" ? 900 : 1400;
   const rec = { i: h.i, key: h.key, city: h.city, hood: h.hood, c: h.c, p: h.p };
@@ -242,10 +257,11 @@ async function doHood(h) {
     rec.permits = all.filter((p) => /בבניה|קיים היתר/.test(p.stage) && (p.t38 || p.du >= 8)).sort((a, b) => (b.du || 0) - (a.du || 0)).slice(0, 40).map(({ g, ...p }) => p);
     rec.sites = rec.sites.slice(0, 40).map(({ g, ...s }) => s);
   }
-  const osm = await job("osm", () => osmSites(h.c), null);
+  const osm = osmByCity.has(h.city) ? osmByCity.get(h.city).filter((x) => dist(x.c, h.c) < (h.p === "hood" ? 750 : 1150)) : null;
   if (osm) { rec.osm = osm.map(({ g, ...s }) => s); osm.forEach((s) => geo.sites.push({ addr: s.name, stage: "אתר בנייה (OSM)", lv: s.lv, osm: 1, g: s.g })); }
   else rec.osm = (prevHood.get(h.key) || {}).osm || [];
   writeFileSync(join(DIR, "geo", h.i + ".json"), JSON.stringify(geo));
+  writeFileSync(join(DIR, "h", h.i + ".json"), JSON.stringify(rec));
   log(h.i, h.key, "plans", (rec.plans || []).length, "renewal", rec.renewal.length, "permits", (rec.permits || []).length, "osm", rec.osm.length);
   return rec;
 }
@@ -260,7 +276,16 @@ async function worker() {
   }
 }
 await Promise.all(Array.from({ length: 6 }, worker));
-out.hoods = results.filter(Boolean);
+// lean index for the main site: one line per neighbourhood
+const Y = new Date().getUTCFullYear();
+out.hoods = results.filter(Boolean).map((r) => {
+  const u = { built: 0, approved: 0, deposit: 0, planning: 0 };
+  (r.plans || []).forEach((p) => { if (p.du > 0 && u[p.ph] != null && !(p.ph === "approved" && +(p.appr || p.upd || "0").slice(0, 4) < Y - 8)) u[p.ph] += p.du; });
+  const rn = r.renewal || [];
+  return { i: r.i, key: r.key, city: r.city, hood: r.hood, c: r.c, p: r.p,
+    s: { u, plans: (r.plans || []).length, rn: rn.length, rnAdd: rn.reduce((a, x) => a + (x.add || 0), 0), rnTop: rn[0] ? [rn[0].name, rn[0].status || rn[0].track] : null,
+      t38: r.permitStats ? r.permitStats.t38 : null, build: (r.sites || []).length + (r.permits || []).filter((p) => /בבניה/.test(p.stage)).length + ((r.sites || []).length ? 0 : (r.osm || []).length) } };
+});
 
 out.status = status;
 out.renewalTotal = renewal.length; out.renewalLocated = renewal.filter((r) => r.c).length;
