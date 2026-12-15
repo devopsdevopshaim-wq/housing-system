@@ -1,0 +1,42 @@
+name: plans-data
+# Collects planning (XPlan), urban-renewal and new-project data per neighbourhood and publishes it
+# as an orphan commit on the `plans-data` branch. The site reads it from raw.githubusercontent.com.
+on:
+  schedule:
+    - cron: "41 3 * * 1"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "probe | full"
+        default: full
+permissions:
+  contents: write
+concurrency:
+  group: plans-data
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Probe
+        if: ${{ github.event.inputs.mode == 'probe' }}
+        run: node tools/probe-plans.mjs
+      - name: Collect
+        if: ${{ github.event.inputs.mode != 'probe' }}
+        run: |
+          curl -sf --max-time 30 -o prev.json "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/plans-data/plans.json" || echo '{}' > prev.json
+          node tools/fetch-plans.mjs out/plans.json prev.json
+      - name: Publish
+        run: |
+          cd out
+          git init -q -b plans-data
+          git config user.name "plans-data bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "plans data $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" plans-data
