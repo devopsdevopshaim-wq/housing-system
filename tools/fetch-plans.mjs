@@ -233,9 +233,14 @@ async function doHood(h) {
   if (/תל אביב/.test(h.city)) {
     rec.permits = await job("tlv_permits", () => tlvPermits(b), (prevHood.get(h.key) || {}).permits || []);
     rec.sites = await job("tlv_sites", () => tlvSites(b), (prevHood.get(h.key) || {}).sites || []);
-    geo.permits = rec.permits.filter((p) => p.g && /בבניה|קיים היתר/.test(p.stage)).map((p) => ({ addr: p.addr, stage: p.stage, du: p.du, t38: p.t38, g: p.g }));
+    geo.permits = rec.permits.filter((p) => p.g && /בבניה|קיים היתר/.test(p.stage) && (p.t38 || p.du >= 4)).map((p) => ({ addr: p.addr, stage: p.stage, du: p.du, t38: p.t38, g: p.g }));
     geo.sites = rec.sites.filter((s) => s.g).map((s) => ({ addr: s.addr, stage: s.stage, g: s.g }));
-    rec.permits = rec.permits.map(({ g, ...p }) => p); rec.sites = rec.sites.map(({ g, ...s }) => s);
+    // keep the summary lean: counts for everything, details for TAMA 38 and active construction only
+    const all = rec.permits;
+    rec.permitStats = { total: all.length, t38: all.filter((p) => p.t38).length, t38new: all.filter((p) => p.t38new).length, du: all.reduce((a, p) => a + (p.du || 0), 0),
+      byStage: all.reduce((m, p) => ((m[p.stage || "אחר"] = (m[p.stage || "אחר"] || 0) + 1), m), {}), t38ByStage: all.filter((p) => p.t38).reduce((m, p) => ((m[p.stage || "אחר"] = (m[p.stage || "אחר"] || 0) + 1), m), {}) };
+    rec.permits = all.filter((p) => /בבניה|קיים היתר/.test(p.stage) && (p.t38 || p.du >= 8)).sort((a, b) => (b.du || 0) - (a.du || 0)).slice(0, 40).map(({ g, ...p }) => p);
+    rec.sites = rec.sites.slice(0, 40).map(({ g, ...s }) => s);
   }
   const osm = await job("osm", () => osmSites(h.c), null);
   if (osm) { rec.osm = osm.map(({ g, ...s }) => s); osm.forEach((s) => geo.sites.push({ addr: s.name, stage: "אתר בנייה (OSM)", lv: s.lv, osm: 1, g: s.g })); }
