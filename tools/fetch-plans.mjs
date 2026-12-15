@@ -291,4 +291,4 @@ out.status = status;
 out.renewalTotal = renewal.length; out.renewalLocated = renewal.filter((r) => r.c).length;
 writeFileSync(OUT, JSON.stringify(out));
 console.log("wrote", OUT, (JSON.stringify(out).length / 1024).toFixed(0) + " KB");
-if (!out.hoods.some((h) => (h.plans || []).length)) process.exit(1);
+if (!out.hoods.some((h) => h.s && h.s.plans)) process.exit(1);
