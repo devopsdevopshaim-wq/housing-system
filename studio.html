@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>סטודיו תכנון · DiraFinder</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="מתכננים דירה בדפדפן, נכנסים אליה בתלת־ממד, מקבלים כתב כמויות וקובצי IFC, DXF ו־Pascal, ופותחים מודל IFC אמיתי של אדריכל.">
+<meta name="theme-color" content="#f6f4ef">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a4d5b'/%3E%3Cpath d='M8 24V14l8-6 8 6v10h-5v-6h-6v6z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/studio/studio.css">
+</head>
+<body>
+<a class="skip" href="#sMain">דילוג לתוכן</a>
+<header class="s-top"><a class="brand" href="landing.html" aria-label="DiraFinder, לדף הבית"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8"/><path d="M8 24V14l8-6 8 6v10h-5v-6h-6v6z"/></svg></span><span class="wm" dir="ltr">Dira<b>Finder</b></span></a><nav aria-label="ניווט"><a href="landing.html#search">חיפוש</a><a href="area.html">תכנון והתחדשות</a><a href="projects3d.html">3D</a><a href="landing.html">לאתר הראשי</a></nav></header>
+<main id="sMain" tabindex="-1">
+<section class="s-intro"><h1>מתכננים את הדירה,<br>ונכנסים אליה</h1><p>גוררים חדרים, רואים מיד את השטח, הכמויות והבדיקות, ומוציאים קבצים שאדריכל וקבלן פותחים בתוכנות שלהם.</p></section>
+<p class="from" id="sFrom" hidden></p>
+<div class="s-bar" role="group" aria-label="סקיצה"><label class="nm"><span class="vh">שם התכנית</span><input id="sName" maxlength="60"></label><span class="tp"><button type="button" data-tpl="2">2 חד׳</button><button type="button" data-tpl="3">3 חד׳</button><button type="button" data-tpl="4">4 חד׳</button><button type="button" data-tpl="5">5 חד׳</button><label>שטח<input type="number" id="sSqm" min="35" max="400" inputmode="numeric" placeholder="מ״ר"></label></span><select id="sAdd" aria-label="הוספת חדר"></select><button type="button" id="sUndo">ביטול</button><button type="button" id="sRedo">שחזור</button></div>
+<p class="print-only pn" id="sPn"></p><div class="s-work"><section class="s-2d" aria-label="תכנית"><svg id="sPlan" role="group" aria-label="תכנית הדירה. חיצים מזיזים חדר, Shift וחיצים משנים גודל"></svg></section>
+<section class="s-3d" aria-label="תלת־ממד"><div id="s3d" aria-label="תצוגת תלת־ממד. במצב כניסה לדירה: חיצים להליכה, Escape ליציאה"></div><span id="s3dTag" class="tag" hidden></span><div class="walkpad" aria-hidden="true"><button type="button" tabindex="-1" data-pad="l">↺</button><button type="button" tabindex="-1" data-pad="f">▲</button><button type="button" tabindex="-1" data-pad="b">▼</button><button type="button" tabindex="-1" data-pad="r">↻</button></div>
+<div class="v-bar"><button type="button" id="sWalk" class="pri" aria-pressed="false">כניסה לדירה</button><button type="button" id="sHome">מבט מלא</button><label>שמש <output id="sHourT">13:00</output><input type="range" id="sHour" min="5" max="21" step="0.5" value="13"></label></div></section></div>
+<div class="s-sums" id="sSums" aria-live="polite"></div>
+<div class="s-low"><section class="s-room" aria-label="החדר הנבחר"><h2>החדר</h2><div id="sRoom"></div><details><summary>מידות כלליות וכיוון צפון</summary><div class="rg" id="sPar"></div></details></section>
+<section class="s-tabs"><div id="sTabs" role="tablist" aria-label="תוצרים"><button role="tab" id="tQ" aria-controls="pQ" aria-selected="true">כמויות</button><button role="tab" id="tC" aria-controls="pC" aria-selected="false" tabindex="-1">בדיקות</button><button role="tab" id="tF" aria-controls="pF" aria-selected="false" tabindex="-1">קבצים</button><button role="tab" id="tI" aria-controls="pI" aria-selected="false" tabindex="-1">מודל מאדריכל</button></div>
+<div role="tabpanel" id="pQ" aria-labelledby="tQ"><p class="mini">הכמויות מחושבות מהגיאומטריה של התכנית. מחירים אין כאן בכוונה: הזינו הצעת מחיר אמיתית מקבלן.</p><div class="tw" id="sBoq"></div></div>
+<div role="tabpanel" id="pC" aria-labelledby="tC" hidden><div id="sChecks"></div></div>
+<div role="tabpanel" id="pF" aria-labelledby="tF" hidden><p class="err" id="sFileWarn" hidden>יש חדרים חופפים. תקנו לפני שמוציאים קבצים, אחרת הכמויות שגויות.</p><ul class="files"><li><button type="button" data-file="ifc"><b>IFC</b><span>מודל תלת־ממדי עם קירות, פתחים וחדרים. ל־Revit, ל־ArchiCAD ול־OpenConstructionERP</span></button></li><li><button type="button" data-file="boq"><b>כתב כמויות</b><span>CSV לאקסל ול־OpenConstructionERP</span></button></li><li><button type="button" data-file="pascal"><b>Pascal</b><span>סצנה להמשך עריכה ב־Pascal Editor</span></button></li><li><button type="button" data-file="dxf"><b>DXF</b><span>שרטוט דו־ממדי ל־AutoCAD</span></button></li><li><button type="button" data-file="print"><b>PDF</b><span>דף מסודר להדפסה או לשמירה</span></button></li><li><button type="button" data-file="link"><b>קישור</b><span>שיתוף עותק של הסקיצה</span></button></li></ul></div>
+<div role="tabpanel" id="pI" aria-labelledby="tI" hidden><p>קונים מקבלן או משפצים? בקשו קובץ IFC מהאדריכל. כאן רואים אותו בתלת־ממד, עם שטח של כל חדר, ומשווים למה שכתוב במודעה.</p><label class="drop" id="sDrop"><input type="file" id="sIfc" accept=".ifc"><b>בחירת קובץ IFC</b><span>או גרירה לכאן. הקובץ נקרא במכשיר שלכם ולא נשלח לשום שרת.</span></label><div id="sIfcOut"></div></div></section></div>
+<section class="s-pro" aria-labelledby="proT"><h2 id="proT">ממשיכים בכלים מקצועיים</h2><p class="lead">הסטודיו מדבר בפורמטים פתוחים, ולכן העבודה לא נתקעת כאן. אלה הכלים שהקבצים מתאימים להם, ומה צריך כדי להפעיל כל אחד.</p>
+<div class="pros">
+<article><h3>Pascal Editor</h3><p>עורך בניינים תלת־ממדי בקוד פתוח, רץ בדפדפן.</p><p class="how"><b>החיבור:</b> מורידים קובץ Pascal מלשונית הקבצים, וטוענים בעורך דרך Settings ‹ Load build.</p><p class="lic">רישיון MIT · <a href="https://editor.pascal.app" target="_blank" rel="noopener">פתיחת העורך ↗</a> · <a href="https://github.com/pascalorg/editor" target="_blank" rel="noopener">קוד ↗</a></p></article>
+<article><h3>OpenConstructionERP</h3><p>ניהול פרויקט בנייה: כתבי כמויות, תמחיר, לוח זמנים ומכרזים.</p><p class="how"><b>החיבור:</b> מייבאים את כתב הכמויות או את ה־IFC. רץ על המחשב שלכם, דורש Python 3.12 ומעלה.</p><div class="cmd"><code dir="ltr">pip install openconstructionerp</code><button type="button" data-copy>העתקה</button></div><p class="lic">רישיון AGPL-3.0 · <a href="https://github.com/datadrivenconstruction/OpenConstructionERP" target="_blank" rel="noopener">קוד ↗</a></p></article>
+<article><h3>Model MCP ל־Revit</h3><p>מחבר את Claude לפרויקט פתוח ב־Revit: שאלות, בדיקות מודל ודוחות.</p><p class="how"><b>החיבור:</b> פותחים את ה־IFC ב־Revit, ומשם עובדים בשיחה. דורש Windows, רישיון Revit והתקנת התוסף. פעולות עריכה מופעלות כברירת מחדל, אז התחילו עם מתג Read-only.</p><div class="cmd"><code dir="ltr">claude mcp add revit-model-mcp -e REVIT_MCP_HOST=local -- uvx revit-model-mcp</code><button type="button" data-copy>העתקה</button></div><p class="lic">רישיון MIT · <a href="https://sharafutdinovdi.github.io/revit-model-mcp/install/" target="_blank" rel="noopener">התקנה ↗</a> · <a href="https://github.com/sharafutdinovdi/revit-model-mcp" target="_blank" rel="noopener">קוד ↗</a></p></article>
+<article><h3>BIMwright rvt-mcp</h3><p>גשר נוסף בין עוזרי AI ל־Revit 2022 עד 2027, כולל ייצוא IFC, ‏PDF ו־DWG מהמודל.</p><p class="how"><b>החיבור:</b> מייצאים IFC מ־Revit ופותחים כאן בלשונית "מודל מאדריכל". דורש Windows ורישיון Revit. מספיק גשר אחד מהשניים.</p><p class="lic">רישיון Apache-2.0 · <a href="https://github.com/bimwright/rvt-mcp/releases/latest" target="_blank" rel="noopener">הורדה ↗</a> · <a href="https://github.com/bimwright/rvt-mcp" target="_blank" rel="noopener">קוד ↗</a></p></article>
+<article><h3>Architectural Concept Design</h3><p>סקיל לסוכני קוד, שהופך פרוגרמה כתובה לסקיצת קונספט עם שרטוטים וטבלת שטחים.</p><p class="how"><b>החיבור:</b> כלי נפרד שמריצים אצלכם. את שלב הקונספט באתר בנינו בעצמנו, בלי הקוד שלו.</p><p class="lic"><a href="https://github.com/Mhrnqaruni/ai-agent-skill-architectural-concept-design" target="_blank" rel="noopener">קוד ↗</a></p></article>
+</div><p class="mini">אלה פרויקטים עצמאיים. אין לנו שותפות איתם ואנחנו לא אחראים להם. Revit הוא סימן מסחרי של Autodesk. קריאת IFC: <a href="https://github.com/ThatOpen/engine_web-ifc" target="_blank" rel="noopener">web-ifc ↗</a> (MPL-2.0).</p></section>
+<div class="print-only"><img id="sShot" alt=""></div>
+<p class="fine">הסטודיו הוא כלי לסקיצות. הוא אינו תכנית להיתר, אינו מחליף אדריכל, מהנדס או שמאי, ואינו הצעת מחיר.</p>
+</main><div id="sSay" role="status"></div>
+<script type="module" src="assets/studio/studio.js"></script>
+</body>
+</html>

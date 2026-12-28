@@ -4,6 +4,22 @@
 
 Site: https://devopsdevopshaim-wq.github.io/housing-system/
 
+## V16 — planning studio (`studio.html`)
+
+A static, in-browser concept planner. One model (`src/studio/model.js`: rooms as rectangles on wall centre-lines) drives the 2D editor, the 3D walk-through (`view3d.js`), quantities, checks and every file, so they cannot disagree.
+
+| Tool | What is connected | What it needs |
+|---|---|---|
+| Pascal Editor (MIT) | exports a scene JSON; checked with `validateBuildJson` from `@pascal-app/core` 1.1.6 | a browser |
+| OpenConstructionERP (AGPL-3.0) | exports a bill of quantities whose headers its spreadsheet importer reads (checked against 21.2.0), and IFC | runs on the user's machine; no code of it is included here |
+| Model MCP / BIMwright rvt-mcp (MIT / Apache-2.0) | IFC in both directions through Revit | Windows + a Revit licence; cannot run on a website |
+| Architectural Concept Design skill | link only; our concept stage is our own code | an agent on the user's machine |
+
+- IFC4 export checked with IfcOpenShell (schema validation, geometry volume = recorded quantity); DXF with ezdxf.
+- IFC import uses web-ifc in the browser; files are never uploaded. Area source is shown per room (recorded in the model / computed from geometry).
+- No unit prices are supplied: the user types real quotes.
+- Build: `npm run build:studio`.
+
 ## V15 — the living layer
 
 - **Hero that follows the real sun** (`assets/alive.js`, `alive.css`): clock and sun elevation for Tel Aviv drive day / golden hour / night over the hero photo, with drifting clouds, traffic lights on the motorway and gulls on a canvas. A slider previews any hour. `hero-night.jpg`, `hero-sky.webp` (sky mask) and `clouds.webp` are derived from the CC BY-SA hero photo.
