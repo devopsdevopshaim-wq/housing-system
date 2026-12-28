@@ -12,12 +12,15 @@ import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { GTAOPass } from "three/addons/postprocessing/GTAOPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { HDRLoader } from "three/addons/loaders/HDRLoader.js";
 import { PROJECTS } from "./projects.js";
 import * as REAL from "./real.js";
 import * as OSM from "./osmcore.js";
 import * as PLANS from "./plans3d.js";
+import * as LIFE from "./life.js";
+import * as SOUND from "./sound.js";
 
 const FH = 3.25, BAL = 1.5, LAT = 32 * Math.PI / 180;
 const ST = { free: ["פנויה", "#14b47a"], hold: ["בשריון", "#f2a516"], sold: ["נמכרה", "#9aa1b8"] };
@@ -147,19 +150,20 @@ function bayBox(w, h, d, bay, flo) {
 
 /* ============================================================ sun */
 function sunDir(hour, season) {
-  const dec = { winter: -23.4, spring: 0, summer: 23.4 }[season] * Math.PI / 180;
+  const N = season === "now" ? LIFE.nowIL() : null, dec = (N ? N.dec : { winter: -23.4, spring: 0, summer: 23.4 }[season]) * Math.PI / 180;
   // solar noon on the clock in Israel (34.8°E, equation of time; summer is on daylight-saving time)
-  const H = (hour - { winter: 11.65, spring: 11.82, summer: 12.7 }[season]) * 15 * Math.PI / 180;
+  const H = (hour - (N ? N.noon : { winter: 11.65, spring: 11.82, summer: 12.7 }[season])) * 15 * Math.PI / 180;
   const el = Math.asin(Math.sin(LAT) * Math.sin(dec) + Math.cos(LAT) * Math.cos(dec) * Math.cos(H));
   const A = Math.atan2(Math.sin(H), Math.cos(H) * Math.sin(LAT) - Math.tan(dec) * Math.cos(LAT));
   return { v: new THREE.Vector3(-Math.sin(A) * Math.cos(el), Math.sin(el), Math.cos(A) * Math.cos(el)).normalize(), el };
 }
 
 /* ============================================================ app */
-const S = { P: null, units: [], sel: null, hover: null, floor: null, bld: 0, mode: "aerial", avail: true, pois: true, rot: !REDUCED, hour: 16.5, season: "spring", filt: null, rates: null };
+const S = { P: null, units: [], sel: null, hover: null, floor: null, bld: 0, mode: "aerial", avail: true, pois: true, rot: !REDUCED, hour: 16.5, season: "spring", filt: null, rates: null, live: false, wx: null, play: false, snd: false };
 let renderer, scene, camera, controls, sky, envSky, pmrem, envRT, sun, hemi, clock;
 let composer, gtao, bloom, hdrEnv = null, facMats = null, waves = null, realD = null;
 const DATA = {};
+let life = null, rainFx = null, grade = null, dome = null;
 let world, unitMeshes = [], overlays = [], labels = [], cars = null, carData = [], glassMat, cityMat, waterMat;
 const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
 const OV = {};
@@ -179,13 +183,19 @@ function init() {
   controls.enableDamping = true; controls.dampingFactor = 0.07;
   controls.maxPolarAngle = Math.PI / 2 - 0.03; controls.minDistance = 25; controls.maxDistance = 1100;
   controls.autoRotateSpeed = 0.45;
-  controls.addEventListener("start", () => { idleAt = performance.now(); fly = null; controls.autoRotate = false; });
+  controls.addEventListener("start", () => { idleAt = performance.now(); fly = null; if (S.street === 1) { S.street = 0; Object.assign(controls, AERIAL()); } controls.autoRotate = false; });
   pmrem = new THREE.PMREMGenerator(renderer);
   composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(host.clientWidth, host.clientHeight, { type: THREE.HalfFloatType, samples: 4 }));
   composer.addPass(new RenderPass(scene, camera));
-  if (!MOBILE) { gtao = new GTAOPass(scene, camera, host.clientWidth, host.clientHeight); gtao.updateGtaoMaterial({ radius: 2.2, distanceExponent: 1.4, thickness: 2, scale: 1.1, samples: 12 }); gtao.blendIntensity = 0.85; composer.addPass(gtao); }
+  if (!MOBILE) { gtao = new GTAOPass(scene, camera, host.clientWidth, host.clientHeight); gtao.updateGtaoMaterial({ radius: 2.2, distanceExponent: 1.4, thickness: 2, scale: 1.1, samples: 12 }); gtao.blendIntensity = 0.85; composer.addPass(gtao);
+    // see-through overlays (plan curtains, light pools) must not cast ambient occlusion
+    const run = gtao.render.bind(gtao); gtao.render = (...a) => { const off = []; world && world.traverse(o => { if (o.visible && (o.userData.noAO || (o.material && o.material.transparent && !o.material.depthWrite))) { o.visible = false; off.push(o); } }); run(...a); off.forEach(o => { o.visible = true; }); };  }
   bloom = new UnrealBloomPass(new THREE.Vector2(host.clientWidth, host.clientHeight), 0, 0.5, 0.82); composer.addPass(bloom);
   composer.addPass(new OutputPass());
+  grade = new ShaderPass({ uniforms: { tDiffuse: { value: null }, sat: { value: 1.2 }, con: { value: 1.1 }, tint: { value: new THREE.Vector3(1, 1, 1) } },
+    vertexShader: "varying vec2 u; void main(){ u=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }",
+    fragmentShader: "uniform sampler2D tDiffuse; uniform float sat, con; uniform vec3 tint; varying vec2 u; void main(){ vec3 c=texture2D(tDiffuse,u).rgb*tint; float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,sat); c=clamp(c,0.,1.); vec3 k=c*c*(3.-2.*c); c=mix(c,k,con-1.); vec2 d=u-.5; c*=1.-dot(d,d)*.32; gl_FragColor=vec4(c,1.); }" });
+  composer.addPass(grade);
   new HDRLoader().load("assets/p3d/hdri/sky_1k.hdr", t => { t.mapping = THREE.EquirectangularReflectionMapping; hdrEnv = pmrem.fromEquirectangular(t).texture; t.dispose(); setTime(); }, undefined, () => {});
   facMats = REAL.facadeMaterials();
 
@@ -193,6 +203,10 @@ function init() {
   envSky = new Sky(); envSky.scale.setScalar(8000);
   [sky, envSky].forEach(s => { const u = s.material.uniforms; u.turbidity.value = 3.2; u.rayleigh.value = 1.25; u.mieCoefficient.value = 0.004; u.mieDirectionalG.value = 0.82; });
   if (sky.material.uniforms.cloudCoverage) { sky.material.uniforms.cloudCoverage.value = 0.32; sky.material.uniforms.cloudDensity.value = 0.35; envSky.material.uniforms.cloudCoverage.value = 0; }
+  // dusk and night dome: fades in over the analytic sky, which goes black below the horizon
+  dome = new THREE.Mesh(new THREE.SphereGeometry(3900, 32, 20), new THREE.ShaderMaterial({ side: THREE.BackSide, transparent: true, depthWrite: false, fog: false, uniforms: { hz: { value: new THREE.Color() }, sd: { value: new THREE.Vector3() }, a: { value: 0 }, gl: { value: 0 }, st: { value: 1 } },
+    vertexShader: "varying vec3 d; void main(){ d=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }",
+    fragmentShader: "varying vec3 d; uniform vec3 hz, sd; uniform float a, gl, st; float h(vec3 p){ return fract(sin(dot(p,vec3(12.9,78.2,37.7)))*43758.5); } void main(){ vec3 n=normalize(d); float y=max(n.y,0.); vec3 c=mix(hz,vec3(.012,.024,.07),smoothstep(0.,.5,y)); float s=pow(max(dot(normalize(n.xz+1e-4),normalize(sd.xz+1e-4)),0.),2.5); c+=gl*(vec3(1.1,.42,.14)*exp(-y*7.)*(.25+s)+vec3(.35,.14,.3)*exp(-y*3.)*.35); vec3 g=floor(n*230.); float r=h(g); c+=st*step(.9985,r)*smoothstep(.06,.3,y)*(1.-smoothstep(.1,.5,length(fract(n*230.)-.5)))*.9; float m=.92*exp(-y*16.)*(1.-a); gl_FragColor=vec4(mix(c,hz,m/(m+a+1e-4)*step(a,.999)),a+m); }" })); dome.renderOrder = -1; scene.add(dome);
   hemi = new THREE.HemisphereLight(0xd8e6ff, 0xbca98a, 0.7); scene.add(hemi);
   sun = new THREE.DirectionalLight(0xfff1dc, 2.6); sun.castShadow = true;
   sun.shadow.mapSize.set(MOBILE ? 1024 : 2048, MOBILE ? 1024 : 2048);
@@ -236,7 +250,7 @@ function buildWorld(P) {
   const R = rng(P.id + "city"), bb = bbox(P), seaX = P.sea === "west" ? P.seaX : -1e9;
   const mat = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.95, envMapIntensity: 0.4 });
   const m4 = new THREE.Matrix4(), col = new THREE.Color();
-  waves = null; hAt = () => 0;
+  waves = null; hAt = () => 0; life = null; cars = null;
   if (realD && realD.id === P.id) buildReal(P, realD, bb, R, col); else {
   const gx0 = P.sea === "west" ? seaX + 52 : -3000;                            // no ground under the sea: avoids z-fighting at distance
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(3000 - gx0, 6000), mat(0xcdc7b8)); ground.rotation.x = -Math.PI / 2; ground.position.x = (3000 + gx0) / 2; ground.receiveShadow = true; world.add(ground);
@@ -322,7 +336,7 @@ function buildWorld(P) {
   P.pois.forEach(p => addLabel('<span class="i">' + esc(p.i) + "</span><b>" + esc(p.n) + "</b><small>" + esc(p.d) + "</small>", new THREE.Vector3(p.x, hAt(p.x, p.z) + 6, p.z), "poi"));
   P.buildings.forEach(b => { if (P.buildings.length > 1) addLabel("<b>" + esc(b.label) + "</b>", new THREE.Vector3(b.x, b.lobby + b.floors * FH + 8, b.z), "bld"); });
 }
-let hAt = () => 0, occluders = [];
+let hAt = () => 0, occluders = [], roads = [];
 function buildReal(P, D, bb, R, col) {
   const T = REAL.terrain(D, bb); hAt = T.hAt;
   const gtex = REAL.groundMap(D, P, bb, T.E, MOBILE ? 2048 : 4096);
@@ -338,17 +352,19 @@ function buildReal(P, D, bb, R, col) {
   const apron = new THREE.Mesh(new THREE.RingGeometry(T.E * 0.5, 9000, 4, 1, Math.PI / 4), new THREE.MeshStandardMaterial({ color: 0xbfb7a3, roughness: 1 })); apron.rotation.x = -Math.PI / 2; apron.scale.set(Math.SQRT2, Math.SQRT2, 1); apron.position.y = w ? Math.max(lo, D.sea) - 1 : lo - 1; world.add(apron);
   const bm = REAL.buildings(D, hAt, facMats, bb); bm.forEach(m => world.add(m));
   occluders = bm.filter(m => !m.isInstancedMesh).concat([ground]);
-  REAL.vegetation(D, P, hAt, bb, MOBILE).forEach(m => world.add(m));
+  const veg = REAL.vegetation(D, P, hAt, bb, MOBILE); veg.forEach(m => world.add(m)); LIFE.sway(veg[0].material, 0.02); LIFE.sway(veg[2].material, 0.022);
+  LIFE.cloudShadow(ground.material); Object.values(facMats).forEach(LIFE.cloudShadow); bm.forEach(m => { if (!m.isInstancedMesh) LIFE.cloudShadow(m.material); });
   // traffic on the real street network
-  const L = REAL.lanes(D, bb), NC = L.length ? (MOBILE ? 60 : 120) : 0;
+  const L = roads = REAL.lanes(D, bb), NC = L.length ? (MOBILE ? 60 : 120) : 0;
   if (NC) {
-    const body = new THREE.BoxGeometry(4.3, 0.85, 1.85); body.translate(0, 0.62, 0); const cab = new THREE.BoxGeometry(2.3, 0.62, 1.68); cab.translate(-0.25, 1.35, 0);
-    cars = new THREE.InstancedMesh(mergeGeometries([body, cab]), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3, metalness: 0.45 }), NC);
-    const cc = [0xf4f4f4, 0x23262d, 0x9ea4ad, 0x7a1f24, 0x2d4f8a, 0xd6d1c6, 0x4b4f55, 0xf4f4f4, 0x9ea4ad];
+    cars = new THREE.InstancedMesh(LIFE.carGeometry(), new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, roughness: 0.3, metalness: 0.4 }), NC); cars.frustumCulled = false;
+    const cc = LIFE.CAR_COLORS;
     const tot = L.reduce((a, l) => a + l.len * (l.main ? 2 : 1), 0);
     for (let k = 0; k < NC; k++) { let r = R() * tot, lane = L[0]; for (const l of L) { r -= l.len * (l.main ? 2 : 1); if (r <= 0) { lane = l; break; } } const side = R() < 0.5 ? 1 : -1; carData.push({ lane, side, s: R() * lane.len, v: side * (lane.main ? 11 + R() * 6 : 6 + R() * 5) }); cars.setColorAt(k, col.set(cc[Math.floor(R() * cc.length)])); }
     cars.castShadow = true; world.add(cars);
   }
+  const top = P.listing ? 34 : Math.max(...P.buildings.map(b => b.lobby + b.floors * FH));
+  life = LIFE.build({ D, P, hAt, plot: bb, lanes: L, along: REAL.along, cars, mobile: MOBILE, reduced: REDUCED, top }); world.add(life.group);
 }
 function buildTower(P, b, bi) {
   const slabMat = new THREE.MeshStandardMaterial({ color: 0xf4f2ee, roughness: 0.6, envMapIntensity: 0.6 });
@@ -389,39 +405,86 @@ function buildTower(P, b, bi) {
 function addLabel(html, pos, cls) { const d = document.createElement("div"); d.className = "p3-lbl " + cls; d.innerHTML = html; $("#p3Labels").appendChild(d); labels.push({ d, pos, cls }); }
 
 /* ---------------------------------------------------------- light & time */
-let envTimer = 0;
+const fogDay = new THREE.Color(0.58, 0.68, 0.8), fogDusk = new THREE.Color(0.5, 0.33, 0.29);
+let envTimer = 0, envAt = 0, liveTimer = 0;
+/* the real moment: Israel clock, today's sun, and the weather at the point */
+function goLive(on) {
+  S.live = on; clearInterval(liveTimer); $("#p3Now").setAttribute("aria-pressed", on);
+  if (!on) { paintNow(); return; }
+  S.play = false; $("#p3Play").setAttribute("aria-pressed", false);
+  const tick = () => { S.season = "now"; S.hour = LIFE.nowIL().hour; $("#p3Time").value = S.hour; setTime(); paintNow(); };
+  $$("#p3Season button").forEach(x => x.setAttribute("aria-pressed", false)); tick(); liveTimer = setInterval(tick, 30000);
+}
+function stopLive() { if (S.live) { goLive(false); if (S.season === "now") { const d = LIFE.nowIL().dec; S.season = d > 12 ? "summer" : d < -12 ? "winter" : "spring"; $$("#p3Season button").forEach(x => x.setAttribute("aria-pressed", x.dataset.s === S.season)); } } }
+function paintNow() { $("#p3Now span").textContent = "עכשיו" + (S.wx ? " " + S.wx.t + "°" : ""); $("#p3Now").title = S.wx ? "השעה, השמש ומזג האוויר כרגע: " + S.wx.txt + ", " + S.wx.t + "° · Open-Meteo" : "השעה והשמש כרגע בישראל"; $("#p3Wx").textContent = S.live && S.wx ? S.wx.txt : ""; }
+function loadWx(lat, lon) { S.wx = null; paintNow(); LIFE.weather(lat, lon).then(w => { S.wx = w; paintNow(); if (S.live) setTime(); }).catch(() => {}); }
+function startMoment(lat, lon) { const n = LIFE.nowIL(); if (!S.booted) { S.booted = true; if (sunDir(n.hour, "now").el > 0.03) goLive(true); } loadWx(lat, lon); }
 function setTime() {
   const { v, el } = sunDir(S.hour, S.season), day = THREE.MathUtils.smoothstep(el, -0.08, 0.12), dusk = 1 - THREE.MathUtils.smoothstep(Math.abs(el - 0.06), 0, 0.22);
   [sky, envSky].forEach(s => s.material.uniforms.sunPosition.value.copy(v));
   sun.position.copy(v).multiplyScalar(900); sun.target.position.set(0, 0, 0);
-  sun.intensity = 2.3 * day; sun.color.setHSL(0.09, 0.6 * dusk + 0.1, 0.5 + 0.42 * (1 - dusk));
-  hemi.intensity = 0.12 + 0.36 * day; hemi.color.setHSL(0.6, 0.5, 0.35 + 0.5 * day);
-  renderer.toneMappingExposure = 0.36 + (0.2 - 0.07 * Math.max(0, Math.sin(el) - 0.4)) * day;
+  const cc = S.wx && S.live ? S.wx.cloud : 0.3, wet = !!(S.wx && S.live && S.wx.rain); sun.intensity = 3.1 * day * (1 - 0.6 * dusk) * (1 - 0.72 * Math.max(0, cc - 0.35) / 0.65); sun.color.setHSL(0.075, 0.8 * dusk + 0.2, 0.62 + 0.28 * (1 - dusk));
+  hemi.intensity = 1.5 - 0.75 * day; hemi.color.setHSL(0.61, 0.32, 0.42 + 0.43 * day); hemi.groundColor.setHSL(0.09, 0.3, 0.14 + 0.45 * day);
+  renderer.toneMappingExposure = 0.62 - 0.19 * day - 0.07 * Math.max(0, Math.sin(el) - 0.4) * day;
+  grade.uniforms.con.value = 1 + 0.28 * day; grade.uniforms.sat.value = 1.12 + 0.22 * day * (1 - dusk);
   const night = 1 - day;
+  LIFE.U.day.value = day * (cc > 0.85 ? 0.25 : 1); LIFE.U.cloud.value = Math.min(cc, 0.8); LIFE.U.wind.value = S.wx && S.live ? 0.5 + Math.min(2.2, S.wx.wind / 14) : 1;
+  if (sky.material.uniforms.cloudCoverage) sky.material.uniforms.cloudCoverage.value = 0.12 + 0.68 * cc;
+  if (life) life.setNight(night);
+  if (wet && !rainFx) { rainFx = LIFE.rain(); scene.add(rainFx); } if (rainFx) rainFx.visible = wet && S.mode !== "tour";
+  SOUND.set({ night, rain: wet, sea: !!waves, wind: S.wx && S.live ? S.wx.wind : 9 });
   glassMat.emissiveIntensity = night * 1.6; cityMat.emissiveIntensity = night * 1.3;
   if (facMats) Object.values(facMats).forEach(m => m.emissiveIntensity = night * m.userData.night);
-  if (bloom) { bloom.strength = 0.08 + 0.55 * night; bloom.threshold = 0.82 - 0.3 * night; }
-  world && world.traverse(o => { if (o.userData.night) o.material.emissiveIntensity = night * 0.9; if (o.userData.street) o.material.emissiveIntensity = night * 0.22; });
-  scene.fog.color.setHSL(0.6 - 0.5 * dusk * day, 0.32, 0.1 + 0.62 * day - 0.1 * dusk);
+  if (bloom) { bloom.strength = 0.06 + 0.5 * night * night; bloom.threshold = 0.95 - 0.42 * night * night; }
+  world && world.traverse(o => { if (o.userData.night) o.material.emissiveIntensity = night * 0.9; if (o.userData.street) o.material.emissiveIntensity = night * 0.14; });
+  scene.fog.color.setRGB(0.05, 0.062, 0.105).lerp(fogDay, day).lerp(fogDusk, dusk * 0.75 * day);
+  { const u = dome.material.uniforms; u.a.value = 1 - THREE.MathUtils.smoothstep(el, -0.05, 0.1); u.gl.value = (1 - THREE.MathUtils.smoothstep(-el, 0.02, 0.24)) * 0.75; u.st.value = THREE.MathUtils.smoothstep(-el, 0.06, 0.2); u.hz.value.copy(scene.fog.color); u.sd.value.copy(v); dome.visible = true; }
   $("#p3Clock").textContent = String(Math.floor(S.hour)).padStart(2, "0") + ":" + String(Math.round((S.hour % 1) * 60) % 60).padStart(2, "0");
   const sunTxt = el < -0.02 ? "לילה" : el < 0.12 ? (S.hour < 12 ? "זריחה" : "שקיעה") : "גובה השמש " + Math.round(el * 180 / Math.PI) + "°";
   $("#p3SunTxt").textContent = sunTxt;
   // daylight: a real captured sky (Poly Haven HDRI) for reflections and ambient; dusk/night: the analytic sky
-  if (hdrEnv && el > 0.2) { clearTimeout(envTimer); scene.environment = hdrEnv; scene.environmentIntensity = 0.55 + 0.35 * Math.min(1, el / 0.8); return; }
-  scene.environmentIntensity = 1;
-  clearTimeout(envTimer); envTimer = setTimeout(() => { if (envRT) envRT.dispose(); envRT = pmrem.fromScene(envSky, 0, 0.1, 9000); scene.environment = envRT.texture; }, 60);
+  if (hdrEnv && el > 0.2) { clearTimeout(envTimer); scene.environment = hdrEnv; scene.environmentIntensity = 0.5 + 0.12 * Math.min(1, el / 0.8); return; }
+  scene.environmentIntensity = 1 - 0.68 * day;
+  clearTimeout(envTimer); if (S.play && performance.now() - envAt < 450) return; envTimer = setTimeout(() => { envAt = performance.now(); if (envRT) envRT.dispose(); envRT = pmrem.fromScene(envSky, 0, 0.1, 9000); scene.environment = envRT.texture; }, 60);
 }
 
 /* ---------------------------------------------------------- camera */
 let fly = null, idleAt = performance.now(), frame = 0;
 const occRay = new THREE.Raycaster(), tmp = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
-function flyTo(pos, tgt, dur = 1.6, done) { if (REDUCED) dur = 0.01; fly = { p0: camera.position.clone(), t0: controls.target.clone(), p1: pos, t1: tgt, s: performance.now(), d: dur * 1000, done }; controls.autoRotate = false; }
+// a spot on a real road from which the building can actually be seen; dense blocks hide it from most angles
+function streetView(sb) {
+  const fs = sb.faces.length ? sb.faces : [{ mx: 0, mz: 0, nx: 0, nz: 1 }], look0 = Math.max(4, sb.aBot + 1);
+  let best = null; const rc = new THREE.Raycaster(), d = new THREE.Vector3();
+  const seen = (x, z, f) => { const eye = new THREE.Vector3(x, hAt(x, z) + 1.8, z), look = new THREE.Vector3(f.mx, look0, f.mz); d.subVectors(look, eye); const len = d.length(); rc.set(eye, d.normalize()); rc.far = len - 1.5; return { eye, look: new THREE.Vector3(f.mx, eye.y + (look0 - eye.y) * 0.55, f.mz), open: !rc.intersectObjects(occluders, false).length, len }; };
+  const cand = []; roads.forEach(l => l.seg.forEach(g => { const n = Math.max(1, Math.round(g[5] / 9)); for (let i = 0; i <= n; i++) { const x = g[0] + (g[2] - g[0]) * i / n, z = g[1] + (g[3] - g[1]) * i / n; fs.forEach(f => { const dx = x - f.mx, dz = z - f.mz, r = Math.hypot(dx, dz); if (r < 12 || r > 110) return; const c = (dx * f.nx + dz * f.nz) / r; if (c > 0.3) cand.push({ x, z, f, s: Math.abs(r - 52) + (1 - c) * 26 }); }); } }));
+  cand.sort((p, q) => p.s - q.s);
+  for (const c of cand.slice(0, 60)) { const v = seen(c.x, c.z, c.f); if (v.open) return v; best = best || v; }
+  if (best) return best;
+  const f = fs[0], v = seen(f.mx + f.nx * 30, f.mz + f.nz * 30, f); return v;
+}
+const AERIAL = () => ({ enableZoom: true, enablePan: true, rotateSpeed: 1, minDistance: LM ? 12 : 25, maxDistance: LM ? 520 : realD ? 720 : 1100, maxPolarAngle: Math.PI / 2 - 0.03, minPolarAngle: 0 });
+// street level: the orbit limits forbid looking up, so standing on the pavement uses look-around controls instead
+function standAt(eye, look) {
+  const near = eye.clone().add(new THREE.Vector3().subVectors(look, eye).normalize().multiplyScalar(0.6));
+  flyTo(eye, near, 1.8, () => { S.street = 2; Object.assign(controls, { enableZoom: false, enablePan: false, rotateSpeed: -0.35, minDistance: 0.3, maxDistance: 0.8, minPolarAngle: 0.2 }); });
+  S.street = 1; controls.maxPolarAngle = Math.PI * 0.86; controls.minDistance = 0.3;
+}
+function flyTo(pos, tgt, dur = 1.6, done) { if (S.street) { S.street = 0; Object.assign(controls, AERIAL()); } if (REDUCED) dur = 0.01; fly = { p0: camera.position.clone(), t0: controls.target.clone(), p1: pos, t1: tgt, s: performance.now(), d: dur * 1000, done }; controls.autoRotate = false; }
 function home(dur) {
   if (LM) return listingHome(dur);
   let P = S.P, h = Math.max(...P.buildings.map(b => b.lobby + b.floors * FH)), span = Math.max(...P.buildings.map(b => Math.hypot(b.x, b.z) + b.w)), r = Math.max(170, h * 2.3, span * 3.2);
   const az = P.sea === "west" ? 0.55 : 0.9; if (camera.aspect < 1) r *= 1.15 / Math.max(0.45, camera.aspect) * 0.75;                                // from the south-east: sea and sunset behind the building
   if (realD) { r = Math.max(250, h * 2.6, span * 3.4); let az2 = az; if (P.sea === "west") { az2 = Math.PI - 0.5; r = Math.max(r, h * 4); } if (camera.aspect < 1) r *= 1.25; r = Math.min(r, 640); flyTo(new THREE.Vector3(Math.cos(az2) * r, Math.max(150, h * 1.25 + 60), Math.sin(az2) * r), new THREE.Vector3(0, h * 0.35, 0), dur); return; }
   flyTo(new THREE.Vector3(Math.cos(az) * r, h * 0.55 + 34, Math.sin(az) * r), new THREE.Vector3(0, h * 0.4, 0), dur);
+}
+let playAt = 0, qT = 0, qN = 0, qL = 0;
+// keep it moving on weak GPUs: drop resolution, then ambient occlusion
+function quality(now) {
+  if (document.hidden || fly || S.hq) { qT = now; qN = 0; return; }
+  if (++qN < 45) return; const ms = (now - qT) / qN; qT = now; qN = 0;
+  if (ms < 42 || ms > 900 || qL >= 3) return; qL++;
+  if (qL === 2 && gtao) { gtao.enabled = false; return; }
+  const pr = Math.max(0.8, renderer.getPixelRatio() * 0.75); renderer.setPixelRatio(pr); composer.setPixelRatio(pr);
 }
 function loop() {
   const dt = Math.min(clock.getDelta(), 0.05), now = performance.now();
@@ -430,11 +493,16 @@ function loop() {
     camera.position.lerpVectors(fly.p0, fly.p1, e); controls.target.lerpVectors(fly.t0, fly.t1, e);
     if (k >= 1) { const d = fly.done; fly = null; d && d(); }
   }
-  if (S.mode === "aerial" && S.rot && !fly && !S.sel && now - idleAt > 9000) controls.autoRotate = true;
-  controls.update();
+  if (S.mode === "aerial" && S.rot && !S.street && !fly && !S.sel && now - idleAt > 9000) controls.autoRotate = true;
+  controls.update(); dome.position.copy(camera.position);
   if (cars) { const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), qz = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI / 2), sc = new THREE.Vector3(1, 1, 1);
     carData.forEach((c, k) => { if (c.lane) { c.s += c.v * dt; const [x, z, a] = REAL.along(c.lane, c.s, c.side); m4.compose(tmp.set(x, hAt(x, z), z), q.setFromAxisAngle(UP, a), sc); cars.setMatrixAt(k, m4); return; } c.s += c.v * dt; if (c.s > 600) c.s = c.lo; if (c.s < c.lo) c.s = 600; const p = c.ax === "x" ? new THREE.Vector3(c.s, 0.9, c.c) : new THREE.Vector3(c.c, 0.9, c.s); m4.compose(p, c.ax === "x" ? q : qz, sc); cars.setMatrixAt(k, m4); }); cars.instanceMatrix.needsUpdate = true; }
   if (sky.material.uniforms.time) sky.material.uniforms.time.value += dt;
+  if (life) life.update(dt, now);
+  if (LM && LM.planG && (frame & 15) === 0) { const hi = camera.position.y > 45; if (hi !== LM.ribOn) { LM.ribOn = hi; Object.values(LM.planG).forEach(g => g.traverse(o => { if (o.userData.ribbon) o.visible = hi; })); } }
+  if (rainFx && rainFx.visible) rainFx.material.uniforms.c.value.copy(camera.position);
+  if (S.play) { S.hour = (S.hour + dt * 0.9) % 24; if (now - playAt > 70) { playAt = now; $("#p3Time").value = S.hour; setTime(); } }
+  quality(now);
   if (LM && LM.sb && LM.sb.aptMesh) LM.sb.aptMesh.userData.pulse.emissiveIntensity = 0.35 + 0.3 * (0.5 + 0.5 * Math.sin(now / 520));
   if (waves) { waves.offset.x += dt * 0.004; waves.offset.y += dt * 0.0025; }
   composer.render(dt);
@@ -494,7 +562,7 @@ function enterView(u) {
 function exitView(instant) {
   if (S.mode !== "view") return;
   S.mode = "aerial"; document.body.classList.remove("p3-viewing");
-  Object.assign(controls, { enableZoom: true, enablePan: true, rotateSpeed: 1, minDistance: LM ? 12 : 25, maxDistance: LM ? 520 : realD ? 720 : 1100, maxPolarAngle: Math.PI / 2 - 0.03, minPolarAngle: 0 });
+  Object.assign(controls, AERIAL());
   paintOverlays();
   if (saved && !instant) flyTo(saved.p, saved.t, 1.4);
 }
@@ -640,12 +708,15 @@ function paintFloorPane() {
 
 /* dock */
 function wireDock() {
-  const t = $("#p3Time"); t.value = S.hour; t.oninput = () => { S.hour = +t.value; setTime(); };
-  $$("#p3Season button").forEach(b => b.onclick = () => { S.season = b.dataset.s; $$("#p3Season button").forEach(x => x.setAttribute("aria-pressed", x === b)); setTime(); });
+  const t = $("#p3Time"); t.value = S.hour; t.oninput = () => { S.play = false; $("#p3Play").setAttribute("aria-pressed", false); stopLive(); S.hour = +t.value; setTime(); };
+  $("#p3Now").onclick = () => S.live ? stopLive() : goLive(true);
+  $("#p3Play").onclick = () => { stopLive(); S.play = !S.play; $("#p3Play").setAttribute("aria-pressed", S.play); };
+  $("#p3Snd").onclick = () => { const on = !S.snd; if (SOUND.toggle(on)) { S.snd = on; $("#p3Snd").setAttribute("aria-pressed", on); } };
+  $$("#p3Season button").forEach(b => b.onclick = () => { if (S.live) goLive(false); S.season = b.dataset.s; $$("#p3Season button").forEach(x => x.setAttribute("aria-pressed", x === b)); setTime(); });
   const tog = (id, key, fn) => { const b = $(id); b.setAttribute("aria-pressed", S[key]); b.onclick = () => { S[key] = !S[key]; b.setAttribute("aria-pressed", S[key]); fn && fn(); }; };
-  tog("#p3Avail", "avail", paintOverlays); tog("#p3Pois", "pois"); tog("#p3Rot", "rot", () => { controls.autoRotate = S.rot && !S.sel; idleAt = 0; });
+  tog("#p3Avail", "avail", paintOverlays); tog("#p3Pois", "pois"); tog("#p3Rot", "rot", () => { controls.autoRotate = S.rot && !S.sel && !S.street; idleAt = 0; });
   $("#p3Home").onclick = () => { if (LM) { exitView(true); home(1.4); return; } exitView(true); S.sel = null; S.floor = null; S.filt = null; paintOverlays(); paintCard(); paintStack(); home(1.4); };
-  $("#p3Street").onclick = () => { exitView(true); if (LM) { const f = LM.sb.faces[0] || { mx: 0, mz: 0, nx: 0, nz: 1 }; flyTo(new THREE.Vector3(f.mx + f.nx * 30, 1.7, f.mz + f.nz * 30), new THREE.Vector3(f.mx, LM.sb.aBot + 2, f.mz), 1.6); return; } const b = S.P.buildings[S.bld], dir = new THREE.Vector3().subVectors(camera.position, controls.target).setY(0).normalize(); const r = Math.max(b.w, b.d) / 2 + 34; flyTo(new THREE.Vector3(b.x + dir.x * r, 1.7, b.z + dir.z * r), new THREE.Vector3(b.x, b.top * 0.45, b.z), 1.6); };
+  $("#p3Street").onclick = () => { exitView(true); if (LM && LM.L.area && life && life.spot) { const a = life.spot; standAt(new THREE.Vector3(a.x, a.y + 1.9, a.z), new THREE.Vector3(a.tx, a.ty + 4.4, a.tz)); return; } if (LM) { const v = streetView(LM.sb); standAt(v.eye, v.look); return; } const b = S.P.buildings[S.bld], dir = new THREE.Vector3().subVectors(camera.position, controls.target).setY(0).normalize(); const r = Math.max(b.w, b.d) / 2 + 34, ex = b.x + dir.x * r, ez = b.z + dir.z * r; standAt(new THREE.Vector3(ex, hAt(ex, ez) + 1.8, ez), new THREE.Vector3(b.x, b.top * 0.3, b.z)); };
   $("#p3ExitView").onclick = () => exitView();
   $("#p3Compass").onclick = () => { const d = camera.position.distanceTo(controls.target), t2 = controls.target.clone(), el = Math.asin((camera.position.y - t2.y) / d); flyTo(new THREE.Vector3(t2.x, t2.y + Math.sin(el) * d, t2.z + Math.cos(el) * d), t2, 1); };
   $("#p3Full").onclick = () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); };
@@ -677,7 +748,7 @@ async function loadProject(id, unitId) {
   const P = P0;
   S.P = P; S.sel = null; S.floor = null; S.filt = null; S.bld = 0; exitView(true);
   S.units = buildUnits(P);
-  buildWorld(P); setTime(); paintPanel(); paintStack(); paintCard(); showTab("ov"); document.body.classList.remove("p3-sheet-open");
+  buildWorld(P); startMoment(P.lat, P.lon); setTime(); paintPanel(); paintStack(); paintCard(); showTab("ov"); document.body.classList.remove("p3-sheet-open");
   $$("#p3Projects button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === P.id));
   document.title = P.name + " · DiraFinder 3D";
   const h = Math.max(...P.buildings.map(b => b.lobby + b.floors * FH));
@@ -740,7 +811,7 @@ async function bootListing(L) {
   // footprint counter-clockwise like the rest
   LM = { L, D, precise, sb: null, sun: null };
   step("מרכיבים את הסצנה…");
-  buildListingWorld(L, D);
+  buildListingWorld(L, D); startMoment(L.lat, L.lon);
   setTime(); paintListingPanel();
   const h = LM.sb.top; camera.position.set(-420, h + 300, 520); controls.target.set(0, h * 0.4, 0);
   if (L.area) { controls.maxDistance = 900; flyTo(new THREE.Vector3(-330, 380, 420), new THREE.Vector3(0, 0, 0), REDUCED ? 0 : 3); } else home(REDUCED ? 0 : 3);
@@ -762,6 +833,7 @@ async function loadPlans(L, D) {
   if (!LM || LM.D !== D) return;
   const { L: G, tags } = PLANS.buildPlanLayers(geo, D.pr, hAt);
   LM.planG = G; LM.geo = geo;
+  if (life) life.addCranes(PLANS.craneSpots(geo, D.pr));
   Object.values(G).forEach(g => world.add(g));
   tags.forEach(t => { addLabel(t.html, new THREE.Vector3(t.x, t.y, t.z), "pl " + t.cls); labels[labels.length - 1].layer = t.layer; });
   paintPlanPane(geo);
@@ -784,7 +856,7 @@ function backHref(L) { if (L.area) return "area.html?k=" + encodeURIComponent(L.
 function buildListingWorld(L, D) {
   if (world) { scene.remove(world); world.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
   world = new THREE.Group(); scene.add(world);
-  unitMeshes = []; overlays = []; carData = []; waves = null; realD = D;
+  unitMeshes = []; overlays = []; carData = []; waves = null; realD = D; life = null; cars = null;
   const sp = D.subject.p; let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (let i = 0; i < sp.length; i += 2) { x0 = Math.min(x0, sp[i]); x1 = Math.max(x1, sp[i]); z0 = Math.min(z0, sp[i + 1]); z1 = Math.max(z1, sp[i + 1]); }
   const bb = { x0: x0 - 4, x1: x1 + 4, z0: z0 - 4, z1: z1 + 4 };
   const P = { id: D.id, listing: true, buildings: [], pois: [], subject: D.subject };
@@ -950,11 +1022,11 @@ function boot() {
   $$("#p3Projects button").forEach(b => b.onclick = () => loadProject(b.dataset.p));
   init(); wireDock();
   const LP = parseListing();
-  if (LP) { bootListing(LP); loadRates(); window.DF_P3D = { S, camera, controls, get L() { return LM; }, get renderer() { return renderer; }, aptView, exitView }; return; }
+  if (LP) { bootListing(LP); loadRates(); window.DF_P3D = { streetView: () => LM && streetView(LM.sb), S, camera, controls, setTime, get life() { return life; }, get L() { return LM; }, get renderer() { return renderer; }, aptView, exitView }; return; }
   const hp = new URLSearchParams(location.hash.slice(1));
   loadProject(hp.get("p") || PROJECTS[0].id, hp.get("u")).then(() => requestAnimationFrame(() => setTimeout(() => $("#p3Load").classList.add("done"), 350)));
   loadRates();
-  window.DF_P3D = { S, selectUnit, enterView, exitView, loadProject, camera, controls, get real() { return realD; }, get renderer() { return renderer; } };
+  window.DF_P3D = { S, selectUnit, enterView, exitView, loadProject, camera, controls, setTime, get life() { return life; }, get real() { return realD; }, get renderer() { return renderer; } };
 }
 function loadRates() {
   const RAW = "https://raw.githubusercontent.com/devopsdevopshaim-wq/housing-system/live-data/live.json";

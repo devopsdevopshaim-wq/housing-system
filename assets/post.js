@@ -400,7 +400,7 @@
 
   /* ---------- hooks for landing.html ---------- */
   function cardImg(d) {
-    if (!d.real) return "";
+    if (!d.real) return d.country === "IL" && window.DF_CITY_PHOTO ? window.DF_CITY_PHOTO(d) : "";
     var ph = d.real.photos && d.real.photos[0];
     return '<div class="c-img"' + (ph ? ' style="background-image:url(&quot;' + photoUrl(ph.t) + '&quot;)"' : "") + ">" + (ph ? "" : "<span>אין תמונה</span>") + "</div>";
   }
@@ -437,6 +437,7 @@
   }
 
   window.DF_POST = { cardImg: cardImg, cardTag: cardTag, drawer: drawer, ready: READY, photoUrl: photoUrl };
+  if (window.DF_DATA && window.DF_DATA.refresh) window.DF_DATA.refresh();   // the first paint ran before the tags and photos existed
   function init() {
     var f = $("postForm"); if (f) buildForm(f);
     paintMine(); importLink(); loadPublic();

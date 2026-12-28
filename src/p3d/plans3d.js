@@ -50,7 +50,7 @@ function ribbon(pts, hAt, color, dashed, w = 2.4) {
   }
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
   const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.85, depthTest: false, depthWrite: false, side: THREE.DoubleSide, fog: false }));
-  m.renderOrder = 6; return m;
+  m.renderOrder = 6; m.userData.ribbon = true; return m;
 }
 // indicative massing: total units × ~115 m² gross, spread over ~35% of the complex at 3.1 m a floor
 function ghost(pts, hAt, units, color) {
@@ -66,6 +66,18 @@ function ghost(pts, hAt, units, color) {
   return [m, e];
 }
 const centre = (pts) => { let x = 0, z = 0; pts.forEach((p) => { x += p[0]; z += p[1]; }); return [x / pts.length, z / pts.length]; };
+
+// where a tower crane is plausible: registered sites with work under way (not finished, not paperwork), largest and nearest first
+export function craneSpots(geo, pr) {
+  const out = [];
+  (geo.sites || []).concat(geo.permits || []).forEach((s) => {
+    if (!/תחילת עבודות|עפר|יסודות|שלד|בבניה|OSM/.test(s.stage || "") || /גמר שלד|גמר בניה/.test(s.stage || "")) return;
+    const pts = s.g[0].map(([lon, lat]) => pr.to(lat, lon)), A = area(pts), [x, z] = centre(pts), d = Math.hypot(x, z);
+    if (A < 350 || A > 60000 || d > 520 || out.some((o) => Math.hypot(o.x - x, o.z - z) < 70)) return;
+    out.push({ x, z, A, d, h: Math.min(62, 34 + Math.sqrt(A) * 0.35) });
+  });
+  return out.sort((a, b) => a.d - b.d).slice(0, 9);
+}
 
 // geo = assets/data/plans/geo/<i>.json · returns groups by layer plus label anchors
 export function buildPlanLayers(geo, pr, hAt) {

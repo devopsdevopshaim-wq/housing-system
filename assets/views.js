@@ -17,6 +17,7 @@
     { id: "faq", sections: ["faq"], title: "שאלות נפוצות" },
     { id: "sources", sections: ["sources"], title: "מקורות" }
   ];
+  var booting = true;
   var BASE_TITLE = document.title, current = null;
   var nav = $("topNav");
   var navLinks = nav ? nav.querySelectorAll('a[href^="#"]') : [];
@@ -36,7 +37,7 @@
   function show(vid) {
     if (vid === current) return false;
     current = vid;
-    document.querySelectorAll("main [data-view]").forEach(function (s) { s.hidden = s.getAttribute("data-view") !== vid; });
+    document.querySelectorAll("main [data-view]").forEach(function (s) { s.hidden = s.getAttribute("data-view") !== vid; s.classList.toggle("enter", !booting && !s.hidden); });
     navLinks.forEach(function (a) {
       var h = a.getAttribute("href").slice(1), v = linkView[h] || h;
       if (v === vid) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
@@ -69,7 +70,6 @@
     return nativeSIV.call(this, o);
   };
 
-  var booting = true;
   function scrollToEl(el, isRoot) {
     if (isRoot) { window.scrollTo(0, 0); return; }
     nativeSIV.call(el, { behavior: reduceMotion || booting ? "auto" : "smooth", block: "start" });

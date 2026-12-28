@@ -181,7 +181,7 @@ export function buildings(D, hAt, mats, plot) {
   }
   const meshes = [];
   for (const k of Object.keys(groups)) if (groups[k].length) { const m = new THREE.Mesh(mergeGeometries(groups[k]), mats[k]); m.castShadow = m.receiveShadow = true; meshes.push(m); }
-  if (roofs.length) { const m = new THREE.Mesh(mergeGeometries(roofs), new THREE.MeshStandardMaterial({ color: 0xd8d5ce, roughness: 0.95, envMapIntensity: 0.4 })); m.castShadow = m.receiveShadow = true; meshes.push(m); }
+  if (roofs.length) { const m = new THREE.Mesh(mergeGeometries(roofs), new THREE.MeshStandardMaterial({ color: 0xbdb6a9, roughness: 0.95, envMapIntensity: 0.4 })); m.castShadow = m.receiveShadow = true; meshes.push(m); }
   if (boilers.length) {
     const tank = new THREE.CylinderGeometry(0.32, 0.32, 1.5, 10); tank.rotateZ(Math.PI / 2); tank.translate(0, 0.75, -0.6);
     const panel = new THREE.BoxGeometry(1.1, 0.06, 1.9); panel.rotateX(-0.55); panel.translate(0, 0.65, 0.45);
@@ -211,18 +211,30 @@ export function vegetation(D, P, hAt, plot, mobile) {
   // plot landscaping
   if (!P.listing) for (let k = 0; k < 34; k++) { const t = R(), side = k % 4, x = side < 2 ? plot.x0 + 4 + t * (plot.x1 - plot.x0 - 8) : side === 2 ? plot.x0 + 3 : plot.x1 - 3, z = side < 2 ? (side ? plot.z1 - 3 : plot.z0 + 3) : plot.z0 + 4 + t * (plot.z1 - plot.z0 - 8); (k % 5 === 0 ? palms : trees).push([x, z, 0.85 + R() * 0.25]); }
   const T = mobile ? trees.filter((_, i) => i % 2 === 0) : trees;
-  // tree: three displaced blobs + trunk
-  const blob = (r, x, y, z) => { const g = new THREE.IcosahedronGeometry(r, 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const f = 0.82 + R() * 0.3; p.setXYZ(i, p.getX(i) * f + x, p.getY(i) * f * 0.9 + y, p.getZ(i) * f + z); } return g; };
-  const crown = mergeGeometries([blob(2.3, 0, 5.4, 0), blob(1.7, 1.3, 4.6, 0.6), blob(1.8, -1.1, 4.8, -0.7)].map(g => g.toNonIndexed())); crown.computeVertexNormals();
+  // crown: leaf-cluster cards on an ellipsoid, lit with round normals so they read as one volume
+  const leafT = cv(256, 256), lg = leafT.getContext("2d");
+  for (let i = 0; i < 520; i++) { const a = R() * 6.283, r = Math.pow(R(), 0.6) * 112, k = r / 112; lg.save(); lg.translate(128 + Math.cos(a) * r, 128 + Math.sin(a) * r); lg.rotate(R() * 6.283); lg.fillStyle = `hsl(${76 + R() * 30},${20 + R() * 20}%,${32 + R() * 32 + k * 6}%)`; lg.beginPath(); lg.ellipse(0, 0, 5 + R() * 6, 2.4 + R() * 2.6, 0, 0, 6.283); lg.fill(); lg.restore(); }
+  const leafTex = new THREE.CanvasTexture(leafT); leafTex.colorSpace = THREE.SRGBColorSpace; leafTex.anisotropy = 4;
+  const cards = [], cq = new THREE.Quaternion(), ce = new THREE.Euler(), NQ = mobile ? 20 : 32;
+  for (let k = 0; k < NQ; k++) {
+    const u = k / NQ * 2 - 1 + 1 / NQ, an = k * 2.39996, rr = Math.sqrt(1 - u * u), rad = 0.62 + R() * 0.35, cx = Math.cos(an) * rr * 2.35 * rad, cy = 5.1 + u * 1.75 * rad, cz = Math.sin(an) * rr * 2.35 * rad, g = new THREE.PlaneGeometry(2.5 + R(), 2.5 + R());
+    g.applyQuaternion(cq.setFromEuler(ce.set(R() * 3.14, R() * 6.28, R() * 3.14))); g.translate(cx, cy, cz);
+    const p = g.attributes.position, n = g.attributes.normal; for (let i = 0; i < 4; i++) { const v = new THREE.Vector3(p.getX(i), (p.getY(i) - 4.3) * 1.25, p.getZ(i)).normalize(); n.setXYZ(i, v.x, v.y, v.z); }
+    cards.push(g);
+  }
+  const crown = mergeGeometries(cards);
   const trunk = new THREE.CylinderGeometry(0.16, 0.26, 4.2, 6); trunk.translate(0, 2.1, 0);
-  const cm = new THREE.InstancedMesh(crown, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.92, flatShading: true, envMapIntensity: 0.4 }), T.length);
+  const cm = new THREE.InstancedMesh(crown, new THREE.MeshStandardMaterial({ map: leafTex, alphaTest: 0.42, side: THREE.DoubleSide, roughness: 0.9, envMapIntensity: 0.4 }), T.length);
   const tm = new THREE.InstancedMesh(trunk, new THREE.MeshStandardMaterial({ color: 0x6b5843, roughness: 0.95 }), T.length);
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), c = new THREE.Color();
-  T.forEach(([x, z, s], i) => { m4.compose(new THREE.Vector3(x, hAt(x, z), z), q.setFromAxisAngle(up, R() * 6.28), new THREE.Vector3(s, s * (0.9 + R() * 0.25), s)); cm.setMatrixAt(i, m4); tm.setMatrixAt(i, m4); cm.setColorAt(i, c.setHSL(0.22 + R() * 0.09, 0.35 + R() * 0.2, 0.26 + R() * 0.1)); });
+  T.forEach(([x, z, s], i) => { m4.compose(new THREE.Vector3(x, hAt(x, z), z), q.setFromAxisAngle(up, R() * 6.28), new THREE.Vector3(s, s * (0.9 + R() * 0.25), s)); cm.setMatrixAt(i, m4); tm.setMatrixAt(i, m4); cm.setColorAt(i, c.setHSL(0.2 + R() * 0.1, 0.18 + R() * 0.2, 0.62 + R() * 0.2)); });
   // palm: tall trunk + drooping fronds
-  const fr = []; for (let k = 0; k < 9; k++) { const f = new THREE.BoxGeometry(0.5, 0.05, 3.2); f.translate(0, 0, 1.6); f.rotateX(0.5 + (k % 2) * 0.25); f.rotateY(k / 9 * Math.PI * 2); f.translate(0, 9, 0); fr.push(f); }
+  const pt = cv(64, 256), pg = pt.getContext("2d"); pg.lineCap = "round"; pg.strokeStyle = "#7d8a4a"; pg.lineWidth = 4; pg.beginPath(); pg.moveTo(32, 256); pg.lineTo(32, 6); pg.stroke();
+  for (let y = 8; y < 236; y += 5) for (const sd of [-1, 1]) { const w = 28 * Math.sin(Math.PI * Math.min(0.98, (y + 14) / 262)); pg.strokeStyle = `hsl(${84 + R() * 16},${36 + R() * 14}%,${30 + R() * 16}%)`; pg.lineWidth = 3.4; pg.beginPath(); pg.moveTo(32, y + 14); pg.lineTo(32 + sd * w, y); pg.stroke(); }
+  const frondTex = new THREE.CanvasTexture(pt); frondTex.colorSpace = THREE.SRGBColorSpace;
+  const fr = []; for (let k = 0; k < 15; k++) { const f = new THREE.PlaneGeometry(1.25, 3.9, 1, 4), p = f.attributes.position, up0 = 0.75 - (k % 3) * 0.55; for (let i = 0; i < p.count; i++) { const t = (p.getY(i) + 1.95) / 3.9; p.setXYZ(i, p.getX(i), up0 * t * 1.7 - t * t * 2.1, t * 3.5); } f.computeVertexNormals(); f.rotateY(k * 2.39996); f.translate(0, 9, 0); fr.push(f); }
   const frond = mergeGeometries(fr), ptr = new THREE.CylinderGeometry(0.2, 0.3, 9, 7); ptr.translate(0, 4.5, 0);
-  const fm = new THREE.InstancedMesh(frond, new THREE.MeshStandardMaterial({ color: 0x5f8a3c, roughness: 0.85, side: THREE.DoubleSide }), palms.length);
+  const fm = new THREE.InstancedMesh(frond, new THREE.MeshStandardMaterial({ map: frondTex, alphaTest: 0.4, roughness: 0.85, side: THREE.DoubleSide }), palms.length);
   const pm = new THREE.InstancedMesh(ptr, new THREE.MeshStandardMaterial({ color: 0x8a7a62, roughness: 0.95 }), palms.length);
   palms.forEach(([x, z, s], i) => { m4.compose(new THREE.Vector3(x, hAt(x, z), z), q.setFromAxisAngle(up, R() * 6.28), new THREE.Vector3(s, s, s)); fm.setMatrixAt(i, m4); pm.setMatrixAt(i, m4); });
   [cm, tm, fm, pm].forEach(m => { m.castShadow = true; m.receiveShadow = true; });

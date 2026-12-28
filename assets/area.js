@@ -88,7 +88,7 @@
   var lmap = null;
   function cssv(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
   function leafletMap(h, geo) {
-    if (lmap) { lmap.remove(); lmap = null; }
+    if (lmap) { lmap.remove(); lmap = null; } layers = [];
     var R = h.p === "hood" ? 760 : 1150;
     $("#aMap").innerHTML = '<div id="aLeaf" class="a-leaf"></div><figcaption>קווים כחולים: גבולות התכניות כפי שהן רשומות במנהל התכנון. לחיצה על תכנית מציגה אותה ברשימה.</figcaption>';
     lmap = L.map("aLeaf", { scrollWheelZoom: false, attributionControl: true }).setView([h.c[1], h.c[0]], h.p === "hood" ? 15 : 14);
@@ -97,12 +97,14 @@
     var col = { approved: cssv("--a-appr"), deposit: cssv("--a-dep"), planning: cssv("--a-plan") };
     var order = { planning: 0, deposit: 1, approved: 2 };
     (geo.plans || []).slice().sort(function (a, b) { return (order[a.ph] || 0) - (order[b.ph] || 0); }).forEach(function (p) {
-      L.polygon(ll(p.g), { color: col[p.ph], weight: 2, fillOpacity: 0.08, dashArray: p.ph === "planning" ? "3 4" : p.ph === "deposit" ? "8 4" : null })
+      var P0 = L.polygon(ll(p.g), { color: col[p.ph], weight: 2, fillOpacity: 0.08, dashArray: p.ph === "planning" ? "3 4" : p.ph === "deposit" ? "8 4" : null });
+      if (p.du > 0 && !stale(p) && !(p.dunam > 350)) reg(P0, p.ph, { weight: 2, fillOpacity: 0.08, opacity: 1 });
+      P0
         .bindTooltip(esc(p.name) + "<br>" + PH[p.ph].he + (p.du ? " · +" + fmt(p.du) + ' יח״ד' : ""), { sticky: true, direction: "top" })
         .on("click", function () { focusPlan(p.num); }).addTo(lmap);
     });
-    (geo.renewal || []).forEach(function (r) { L.polygon(ll(r.g), { color: cssv("--a-renew"), weight: 2.5, fillOpacity: 0.22 }).bindTooltip(esc(r.name) + "<br>התחדשות עירונית · +" + fmt(r.add) + ' יח״ד', { sticky: true }).addTo(lmap); });
-    (geo.permits || []).concat(geo.sites || []).forEach(function (p) { L.polygon(ll(p.g), { color: p.t38 ? cssv("--brass") : cssv("--a-built"), weight: 1, fillOpacity: 0.65 }).bindTooltip(esc(p.addr || "אתר בנייה") + "<br>" + esc(p.stage) + (p.t38 ? " · תמ״א 38" : ""), { sticky: true }).addTo(lmap); });
+    (geo.renewal || []).forEach(function (r) { reg(L.polygon(ll(r.g), { color: cssv("--a-renew"), weight: 2.5, fillOpacity: 0.22 }), renewalPhase(r), { weight: 2.5, fillOpacity: 0.22, opacity: 1 }).bindTooltip(esc(r.name) + "<br>התחדשות עירונית · +" + fmt(r.add) + ' יח״ד', { sticky: true }).addTo(lmap); });
+    (geo.permits || []).concat(geo.sites || []).forEach(function (p) { L.polygon(ll(p.g), { color: p.t38 ? cssv("--brass") : cssv("--a-built"), weight: 1, fillOpacity: 0.65, className: /בבניה|תחילת|עפר|יסודות/.test(p.stage || "") ? "m-active" : "" }).bindTooltip(esc(p.addr || "אתר בנייה") + "<br>" + esc(p.stage) + (p.t38 ? " · תמ״א 38" : ""), { sticky: true }).addTo(lmap); });
     L.circle([h.c[1], h.c[0]], { radius: R, color: cssv("--ink"), weight: 1, dashArray: "2 6", fill: false, interactive: false }).addTo(lmap);
     L.circleMarker([h.c[1], h.c[0]], { radius: 6, color: "#fff", weight: 2, fillColor: cssv("--ink"), fillOpacity: 1 }).bindTooltip("מרכז השכונה").addTo(lmap);
   }
@@ -110,6 +112,42 @@
     var li = document.querySelector('#aPlans .pl[data-num="' + (window.CSS && CSS.escape ? CSS.escape(num) : num) + '"]'); if (!li) return;
     li.hidden = false; li.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     li.classList.add("flash"); setTimeout(function () { li.classList.remove("flash"); }, 1600);
+  }
+
+  /* ---------- the decade ahead: polygons switch on as their typical range arrives ---------- */
+  var layers = [], END = NOW + 16, HASY = NOW, playT = 0;
+  function reg(l, ph, base, kind) { layers.push({ l: l, ph: ph, base: base, kind: kind }); return l; }
+  function unitsAt(o, y) { return ["built", "approved", "deposit", "planning"].reduce(function (a, k) { var h = HORIZON[k]; return a + o.u[k] * Math.max(0, Math.min(1, (y - NOW - h[0]) / (h[1] - h[0]))); }, 0); }
+  function setYear(y, o) {
+    HASY = y; var t = y - NOW;
+    layers.forEach(function (x) {
+      var h = HORIZON[x.ph], st = t < h[0] ? 0 : t < h[1] ? 1 : 2; if (x.st === st && x.tt === (t > 0)) return; x.st = st; x.tt = t > 0;
+      if (!t) x.l.setStyle(x.base);
+      else if (st === 0) x.l.setStyle({ weight: x.base.weight, fillOpacity: x.base.fillOpacity * 0.5, opacity: 0.45 });
+      else if (st === 1) x.l.setStyle({ weight: x.base.weight + 1, fillOpacity: 0.42, opacity: 1 });
+      else x.l.setStyle({ weight: 1, fillOpacity: 0.72, opacity: 0.9 });
+    });
+    var r = $("#aYear"); if (!r) return; r.value = y; r.style.setProperty("--f", ((y - NOW) / 16 * 100) + "%"); r.setAttribute("aria-valuetext", Math.floor(y));
+    $("#aYr").textContent = Math.floor(y); $("#aYu").textContent = "+" + fmt(unitsAt(o, y));
+    var act = ["built", "approved", "deposit", "planning"].filter(function (k) { var h = HORIZON[k]; return o.u[k] && t >= h[0] && t < h[1]; }).map(function (k) { return PH[k].he; });
+    $("#aYs").textContent = !t ? "היום" : act.length ? "בטווח האכלוס הטיפוסי: " + act.join(" · ") : t < 1 ? "" : "אין תכניות שמגיעות לאכלוס בטווח הזה";
+    var c = $(".tl-now"); if (c) c.style.insetInlineStart = (t / 16 * 100) + "%";
+  }
+  function stopPlay() { if (playT) cancelAnimationFrame(playT); playT = 0; var b = $("#aPlay"); if (b) { b.setAttribute("aria-pressed", "false"); b.setAttribute("aria-label", "ניגון העשור הקרוב"); } }
+  function wireYears(o) {
+    stopPlay(); var r = $("#aYear"), b = $("#aPlay"); if (!r) return;
+    r.addEventListener("input", function () { stopPlay(); setYear(+r.value, o); });
+    b.addEventListener("click", function () {
+      if (playT) { stopPlay(); return; }
+      var y = HASY >= END - 0.1 ? NOW : HASY, last = 0; b.setAttribute("aria-pressed", "true"); b.setAttribute("aria-label", "עצירה");
+      playT = requestAnimationFrame(function go(ts) { if (!r.isConnected) { playT = 0; return; } if (last) y += (ts - last) / 1000 * 1.5; last = ts; if (y >= END) { setYear(END, o); stopPlay(); return; } setYear(y, o); playT = requestAnimationFrame(go); });
+    });
+    setYear(NOW, o);
+  }
+  var CITY_IMG = { "תל אביב יפו": "telaviv", "רמת גן": "ramatgan", "גבעתיים": "givatayim", "ירושלים": "jerusalem", "חיפה": "haifa", "רעננה": "raanana", "מודיעין מכבים רעות": "modiin", "ראשון לציון": "rishon", "אשקלון": "ashkelon", "קרית גת": "kiryatgat", "באר שבע": "beersheva" };
+  function countUp(root) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    root.querySelectorAll(".a-sig b").forEach(function (b) { var to = +b.textContent.replace(/[^\d]/g, ""), t0 = 0; if (!to) return; requestAnimationFrame(function go(t) { t0 = t0 || t; var k = Math.min(1, (t - t0) / 1000); b.textContent = fmt(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(go); }); });
   }
 
   /* ---------- sections ---------- */
@@ -122,7 +160,7 @@
         '</span><span class="tl-u">' + (u ? "+" + fmt(u) : "—") + "</span></div>";
     }).join("");
     var axis = [0, 5, 10, 15].map(function (y) { return '<span style="inset-inline-start:' + (y / max * 100) + '%">' + (NOW + y) + "</span>"; }).join("");
-    return '<div class="tl">' + rows + '<div class="tl-axis"><span class="tl-k"></span><span class="tl-track">' + axis + '</span><span class="tl-u"></span></div></div>';
+    return '<div class="tl"><span class="tl-cur" aria-hidden="true"><span class="tl-k"></span><span class="tl-track"><i class="tl-now"></i></span><span class="tl-u"></span></span>' + rows + '<div class="tl-axis"><span class="tl-k"></span><span class="tl-track">' + axis + '</span><span class="tl-u"></span></div></div>';
   }
   function planRow(p) {
     var dates = [p.recv && "הוגשה " + yr(p.recv), p.dep && "הופקדה " + yr(p.dep), p.appr && "אושרה " + yr(p.appr)].filter(Boolean).join(" · ");
@@ -183,12 +221,12 @@
     var now = buildingNow(h);
     document.title = "תיק שכונה · " + h.hood + ", " + h.city + " · DiraFinder";
     $("#aBody").innerHTML =
-      '<header class="a-head"><p class="kicker">תיק שכונה · תכנון, התחדשות ובנייה</p><h1>' + esc(h.hood) + " <span>" + esc(h.city) + "</span></h1>" +
+      '<header class="a-head' + (CITY_IMG[h.city] ? ' has-img" style="--img:url(img/cities/' + CITY_IMG[h.city] + '.jpg)' : "") + '"><p class="kicker">תיק שכונה · תכנון, התחדשות ובנייה</p><h1>' + esc(h.hood) + " <span>" + esc(h.city) + "</span></h1>" +
       '<p class="a-lede">' + esc(lv[0]) + " — " + esc(lv[1]) + "</p>" +
       '<div class="a-sigs">' + chip(fmt(o.total), 'יח״ד בדרך — בכל השלבים', "") + chip((h.renewal || []).length, "מתחמי התחדשות עירונית", "") + chip(plans.length, "תכניות מגורים פעילות", "") + chip(now.length, "פרויקטים בבנייה / בהיתר", o.sites ? "hot" : "") + "</div>" +
-      '<div class="a-cta"><a class="a-3d" href="' + href3d(h) + '"><b>השכונה בתלת־ממד</b><small>עם קווי התכניות, מתחמי ההתחדשות ואתרי הבנייה</small></a><a class="a-back" href="landing.html#search">← חזרה לחיפוש דירות</a></div></header>' +
+      '<div class="a-cta"><a class="a-3d" href="' + href3d(h) + '"><b>השכונה בתלת־ממד</b><small>עם קווי התכניות, מתחמי ההתחדשות ואתרי הבנייה</small></a><a class="a-back" href="landing.html#search">← חזרה לחיפוש דירות</a>' + (CITY_IMG[h.city] ? '<span class="a-pc">צילום: ' + esc(h.city) + " · Wikimedia Commons · " + '<a href="landing.html#sources">קרדיטים</a></span>' : "") + '</div></header>' +
       '<section class="a-grid"><figure class="a-map" id="aMap"><div class="a-map-wait">טוען קווי תכניות…</div></figure>' +
-      '<div class="a-side"><h2>הצפי</h2><p class="a-note">כמה יחידות דיור חדשות צפויות, ומתי בערך יאוכלסו — לפי השלב שבו כל תכנית נמצאת היום.</p>' + timeline(o) +
+      '<div class="a-side"><div class="a-years"><button type="button" id="aPlay" aria-pressed="false" aria-label="ניגון העשור הקרוב"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M8 5v14l11-7z"/><path class="pa" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg></button><div class="ay-n"><b id="aYr">' + NOW + '</b><span><strong id="aYu">+0</strong> יח״ד חדשות עד אז, אם הטווחים הטיפוסיים יתממשו</span></div><input type="range" id="aYear" min="' + NOW + '" max="' + (NOW + 16) + '" step="0.1" value="' + NOW + '" aria-label="שנה במפה"><small id="aYs"></small></div><h2>הצפי</h2><p class="a-note">כמה יחידות דיור חדשות צפויות, ומתי בערך יאוכלסו — לפי השלב שבו כל תכנית נמצאת היום.</p>' + timeline(o) +
       '<p class="a-fine">הטווחים הם ממוצעים בישראל (אישור → היתר → אכלוס), לא הבטחה. תכניות נתקעות, משתנות ולפעמים נדחות.</p>' +
       '<div class="a-legend"><span><i class="lg-appr"></i>מאושרת</span><span><i class="lg-dep"></i>בהפקדה</span><span><i class="lg-plan"></i>בתכנון</span><span><i class="lg-renew"></i>מתחם התחדשות</span><span><i class="lg-site"></i>בבנייה</span><span><i class="lg-me"></i>מרכז השכונה</span></div></div></section>' +
       '<section class="a-sec"><h2>התחדשות עירונית <small>פינוי־בינוי · מסלול רשויות · מסלול מיסוי</small></h2>' +
@@ -213,8 +251,10 @@
       f.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
       document.querySelectorAll("#aPlans .pl").forEach(function (li) { li.hidden = !!b.dataset.f && !li.classList.contains("ph-" + b.dataset.f); });
     });
+    countUp($("#aBody"));
     load("geo/" + h.i + ".json").then(function (geo) {
-      if (window.L && L.map) { leafletMap(h, geo); return; }
+      if (window.L && L.map) { leafletMap(h, geo); wireYears(o); return; }
+      var ab = $(".a-years"); if (ab) ab.hidden = true;
       $("#aMap").innerHTML = drawMap(h, geo) + '<figcaption>קווים כחולים: גבולות התכניות כפי שהן רשומות במנהל התכנון. רדיוס ' + (h.p === "hood" ? "760" : "1,150") + " מ׳.</figcaption>";
       $("#aMap svg").addEventListener("click", function (e) {
         var p = e.target.closest(".m-plan"); if (!p) return;

@@ -97,3 +97,40 @@ h2 small { font-family: var(--f-body); font-size: var(--s--1); color: var(--ink-
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .a-leaf .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) saturate(.4) brightness(.85); } }
 .pls > li.stale { opacity: .72; }
 @media (max-width: 600px) { .a-top { position: static; } .a-pick select { max-width: 60vw; } }
+
+/* ---------- V15: same sea-and-sandstone palette as the main site, a photo header, the decade on the map ---------- */
+:root { --paper:#f6f4ef; --surface:#ffffff; --surface-2:#efebe3; --surface-3:#faf8f4; --ink:#15232a; --ink-soft:#46555c; --ink-faint:#6f7c82; --line:rgba(21,35,42,.12); --line-strong:rgba(21,35,42,.22); --line-soft:rgba(21,35,42,.05); --live:#0d6577; --blueprint:#0a4d5b; --a-plan:#2a62c9; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper:#0a1417; --surface:#101e22; --surface-2:#16272c; --surface-3:#0d191c; --ink:#e8efef; --ink-soft:#b4c3c5; --ink-faint:#8a9b9e; --line:rgba(232,239,239,.12); --line-strong:rgba(232,239,239,.22); --line-soft:rgba(232,239,239,.05); --live:#5cc4d4; --blueprint:#8fd3de; --a-plan:#86aaff; } }
+.a-3d { background: linear-gradient(135deg, #0a3b47, #0d6577 60%, #1690a6); box-shadow: 0 14px 30px -16px rgba(13,101,119,.9); }
+.a-sigs { border-block: 1px solid var(--line-strong); }
+.a-sig b { font-family: var(--f-display); font-weight: 400; }
+.a-head { animation: a-in .6s cubic-bezier(.2,.8,.2,1); }
+@keyframes a-in { from { opacity: 0; transform: translateY(12px); } }
+.a-head.has-img { position: relative; isolation: isolate; overflow: hidden; border-radius: 26px; padding: clamp(1.6rem, 4vw, 3rem) clamp(1.1rem, 3.4vw, 2.6rem) 1.3rem; margin-bottom: 1.8rem; color: #fff; }
+.a-head.has-img::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--img) center / cover; animation: a-kb 40s ease-in-out infinite alternate; }
+.a-head.has-img::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(270deg, rgba(5,20,26,.86), rgba(5,20,26,.55) 60%, rgba(5,20,26,.3)), linear-gradient(0deg, rgba(5,20,26,.8), transparent 60%); }
+@keyframes a-kb { to { transform: scale(1.09) translateX(1.4%); } }
+.has-img .kicker { color: #ffd2bd; } .has-img h1, .has-img h1 span, .has-img .a-lede { color: #fff; } .has-img .a-lede { opacity: .92; }
+.has-img .a-sigs { border-block-color: rgba(255,255,255,.3); } .has-img .a-sig, .has-img .a-sig:nth-child(n+3) { border-color: rgba(255,255,255,.2); } .has-img .a-sig span { color: rgba(255,255,255,.82); } .has-img .a-sig.hot b { color: #ffb08c; }
+.has-img .a-cta { margin-bottom: 0; } .has-img .a-back { color: #fff; } .a-pc { margin-inline-start: auto; font-size: .72rem; color: rgba(255,255,255,.7); } .a-pc a { color: inherit; }
+
+.a-years { display: grid; grid-template-columns: auto 1fr; gap: .2rem .9rem; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1rem 1.1rem; margin-bottom: 1.5rem; }
+.a-years[hidden] { display: none; }
+.a-years button { width: 54px; height: 54px; border: 0; border-radius: 50%; background: var(--live); color: var(--paper); cursor: pointer; display: grid; place-items: center; transition: transform .15s; } .a-years button:hover { transform: scale(1.06); }
+.a-years button svg { width: 26px; fill: currentColor; } .a-years .pa, .a-years [aria-pressed="true"] .pl { display: none; } .a-years [aria-pressed="true"] .pa { display: inline; }
+.a-years button:focus-visible, .a-years input:focus-visible { outline: 3px solid var(--live); outline-offset: 3px; }
+.ay-n { display: flex; align-items: baseline; gap: .8rem; min-width: 0; } .ay-n > b { font-family: var(--f-display); font-weight: 400; font-size: 2.3rem; line-height: 1; font-variant-numeric: tabular-nums; } .ay-n span { font-size: .85rem; line-height: 1.4; color: var(--ink-soft); } .ay-n strong { font-size: 1.1rem; color: var(--live); font-variant-numeric: tabular-nums; }
+.a-years input { grid-column: 1 / -1; width: 100%; height: 30px; margin: 0; background: none; -webkit-appearance: none; appearance: none; cursor: grab; }
+.a-years input::-webkit-slider-runnable-track { height: 8px; border-radius: 8px; background: linear-gradient(270deg, var(--live) var(--f, 0%), var(--surface-2) var(--f, 0%)); }
+.a-years input::-moz-range-track { height: 8px; border-radius: 8px; background: linear-gradient(270deg, var(--live) var(--f, 0%), var(--surface-2) var(--f, 0%)); }
+.a-years input::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -7px; border-radius: 50%; background: var(--surface); border: 5px solid var(--live); box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+.a-years input::-moz-range-thumb { width: 13px; height: 13px; border-radius: 50%; background: var(--surface); border: 5px solid var(--live); }
+.a-years small { grid-column: 1 / -1; font-size: .8rem; color: var(--ink-faint); min-height: 1.3em; }
+.tl { position: relative; } .tl-cur { position: absolute; inset: 0; display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) 4.6rem; gap: .6rem; pointer-events: none; z-index: 2; }
+.tl-cur .tl-track { height: auto; background: none; border-color: transparent; } .tl-now { position: absolute; top: -4px; bottom: 16px; width: 2px; background: var(--live); border-radius: 2px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--live) 20%, transparent); }
+.tl-bar { transform-origin: right; animation: a-grow .9s .2s cubic-bezier(.2,.8,.2,1) backwards; } @keyframes a-grow { from { transform: scaleX(0); } }
+.leaflet-interactive { transition: fill-opacity .5s, stroke-opacity .5s, stroke-width .3s; }
+.m-active { animation: a-blink 2.4s ease-in-out infinite; } @keyframes a-blink { 50% { stroke-width: 6; stroke-opacity: .45; } }
+.pls > li { transition: transform .25s, box-shadow .25s; } .pls > li:hover { transform: translateY(-3px); box-shadow: 0 18px 34px -24px rgba(10,30,40,.6); }
+@media (max-width: 860px) { .tl-cur { grid-template-columns: 7.4rem minmax(0, 1fr) 4rem; } .a-pc { margin: 0; } }
+@media (prefers-reduced-motion: reduce) { .a-head, .a-head.has-img::before, .tl-bar, .m-active { animation: none; } }

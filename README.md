@@ -4,6 +4,16 @@
 
 Site: https://devopsdevopshaim-wq.github.io/housing-system/
 
+## V15 — the living layer
+
+- **Hero that follows the real sun** (`assets/alive.js`, `alive.css`): clock and sun elevation for Tel Aviv drive day / golden hour / night over the hero photo, with drifting clouds, traffic lights on the motorway and gulls on a canvas. A slider previews any hour. `hero-night.jpg`, `hero-sky.webp` (sky mask) and `clouds.webp` are derived from the CC BY-SA hero photo.
+- **Weather**: Open-Meteo `current` (no key, free for non-commercial use), fetched by the visitor's browser; if it fails the page simply omits it.
+- **"השוק עכשיו"**: figures and sparklines straight from `live.json`, each with its own month.
+- **Example cards** carry a city photo labelled "צילום של העיר, לא של הנכס", always the "דוגמה" tag, and no publication date.
+- **3D** (`src/p3d/life.js`, `sound.js`): people, parked and moving cars, headlights, street lamps, cloud shadows, swaying leaf-card trees, gulls, sail boats, rain, night sky, and tower cranes at registered active sites. "עכשיו" uses the real hour, date and weather; the play button runs a full day; ambience is synthesised and off by default. People, cars and cranes are illustrative and labelled so. Resolution drops automatically on slow GPUs.
+- **Area file**: city photo header and a year slider that plays the coming 16 years on the map, using the same typical ranges as the outlook chart.
+- Everything honours `prefers-reduced-motion`; `assets/img/3d-day.mp4` is captured from the viewer itself.
+
 ## מבנה
 - `landing.html`: הדף הראשי
 - `assets/site.css`: שכבת העיצוב (V2)

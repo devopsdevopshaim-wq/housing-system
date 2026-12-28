@@ -395,6 +395,7 @@
 <link rel="stylesheet" href="assets/tour.css">
 <link rel="stylesheet" href="assets/live.css">
 <link rel="stylesheet" href="assets/post.css">
+<link rel="stylesheet" href="assets/alive.css">
 <noscript><style>.reveal{opacity:1;transform:none}.dwg .g1,.dwg .g2,.dwg .g3,.dwg .g4{stroke-dashoffset:0}.dwg .anno,.dwg .fill{opacity:1}</style></noscript>
 
 </head>
@@ -410,15 +411,17 @@
       <a href="#search">חיפוש</a>
       <a href="#areas">אזורים</a>
       <a href="area.html">תכנון והתחדשות</a>
-      <a href="#kns">כונס נכסים</a>
+      <a href="projects3d.html" class="nav-3d" title="פרויקטים בתלת־ממד"><b>3D</b></a>
       <a href="#calc">משכנתא</a>
       <a href="#live">נתונים חיים</a>
-      <a href="projects3d.html" class="nav-3d" title="פרויקטים בתלת־ממד"><b>3D</b></a>
-      <a href="#decide">עזרה בהחלטה</a>
       <a href="#post">פרסום נכס</a>
-      <a href="#guide">מדריך קנייה</a>
-      <a href="#faq">שאלות נפוצות</a>
-      <a href="#sources">מקורות</a>
+      <span class="nav-more"><button type="button" id="navMore" aria-expanded="false" aria-controls="navMoreP">עוד</button><span class="nav-more-p" id="navMoreP">
+        <a href="#decide">עזרה בהחלטה</a>
+        <a href="#guide">מדריך קנייה</a>
+        <a href="#kns">כונס נכסים</a>
+        <a href="#faq">שאלות נפוצות</a>
+        <a href="#sources">מקורות</a>
+      </span></span>
     </nav>
     <div class="top-act">
       <a href="#calc" class="btn sm">מחשבון משכנתא</a>
@@ -471,6 +474,8 @@
         <div class="how-i"><span class="how-n">3</span><h3>משווים משכנתאות</h3><p>על אותו סל אחיד בכל בנק, בשקלים לכל התקופה, לא רק לפי החזר ראשון.</p><a href="#calc" data-goto="pane-banks">להשוואה ←</a></div>
         <div class="how-i"><span class="how-n">4</span><h3>קונים נכון</h3><p>מדריך מלא שלב אחר שלב, עם קישורים לשירותים הרשמיים של המדינה.</p><a href="#guide">למדריך ←</a></div>
       </div>
+      <div class="mkt-h" id="pulseH" hidden><h2>השוק עכשיו</h2><p id="pulseU"></p></div>
+      <div class="mkt" id="pulse"></div>
     </div>
   </section>
 
@@ -482,19 +487,17 @@
         <p>כל נושא נפתח בלשונית משלו, עם לשוניות משנה ופירוט מלא. אפשר לקפוץ ישר לחלק שמעניין אתכם.</p>
       </div>
       <div class="hub-grid reveal">
-        <article class="hub-card hub-3d"><a class="hub-main" href="projects3d.html">
-          <svg class="h3d-art" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="h3dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fe2ff"/><stop offset="1" stop-color="#c3b6ff"/></linearGradient></defs>
-            <path d="M60 8 92 24v76L60 116 28 100V24Z" fill="none" stroke="url(#h3dg)" stroke-width="2"/><path d="M60 8v108M28 24l32 16 32-16" fill="none" stroke="url(#h3dg)" stroke-width="1.5" opacity=".6"/>
-            <g fill="#14b47a"><path d="M32 46l26 13v8L32 54Z"/><path d="M62 72l26-13v8L62 80Z"/></g><g fill="#f2a516"><path d="M62 59l26-13v8L62 67Z"/></g><g fill="#fff" opacity=".85"><path d="M32 33l26 13v8L32 41Z"/><path d="M62 46l26-13v8L62 54Z"/></g><path d="M32 67l26 13v8L32 75Z" fill="#6a5cf5"/></svg>
-          <span class="h3d-badge">חדש</span><h3>פרויקטים בתלת־ממד</h3><p>בוחרים קומה ודירה בתוך הבניין, רואים מה פנוי ובכמה, תוכנית, החזר חודשי משוער, ואת הנוף מהדירה בכל שעה ביום.</p><span class="h3d-go">כניסה לתצוגה ←</span></a></article>
-        <article class="hub-card"><a class="hub-main" href="#search"><h3>חיפוש דירות</h3><p>קנייה, שכירות וכונס נכסים, עם השוואה למחיר הממוצע בשכונה.</p></a>
+        <article class="hub-card hub-3d"><video id="hub3d" muted loop playsinline preload="none" poster="assets/img/3d-day.jpg" aria-hidden="true" tabindex="-1"><source src="assets/img/3d-day.mp4" type="video/mp4"></video><a class="hub-main" href="projects3d.html"><span class="h3d-badge">צולם מתוך המערכת</span><h3>פרויקטים ושכונות בתלת־ממד</h3><p>הרחובות, הבניינים מסביב והתבליט נבנים מנתוני מפה אמיתיים. בוחרים קומה ודירה, רואים את הנוף מהחלון, ואת השמש ומזג האוויר כמו שהם ברגע זה.</p><span class="h3d-go">כניסה לתצוגה ←</span></a></article>
+        <article class="hub-card hub-s"><div class="hb-img"><img loading="lazy" src="assets/img/tour/living.jpg" alt=""><span class="hb-cap">תמונת אווירה</span></div><a class="hub-main" href="#search"><h3>חיפוש דירות</h3><p>קנייה, שכירות וכונס נכסים, עם השוואה למחיר הממוצע בשכונה.</p></a>
           <ul class="hub-sub"><li><a href="#search">חיפוש לפי עיר ומחיר</a></li><li><a href="#areas">לפי שכונה</a></li></ul></article>
-        <article class="hub-card"><a class="hub-main" href="#areas"><h3>אזורים ושכונות</h3><p>מחיר למ״ר, מגמה, ואיך בוחרים שכונה שתתאים לכם גם בעוד עשר שנים.</p></a>
+        <article class="hub-card hub-m"><div class="hb-img"><img loading="lazy" src="assets/img/3d-area.jpg" alt=""><span class="hb-cap">לב העיר, תל אביב · מתוך המערכת</span></div><a class="hub-main" href="area.html"><h3>תכנון והתחדשות</h3><p>מה ייבנה סביב הבית בעשור הקרוב: תכניות, פינוי־בינוי, תמ״א 38 ואתרי בנייה, לכל שכונה, על מפה שמתקדמת בזמן.</p></a>
+          <ul class="hub-sub"><li><a href="area.html">תיק שכונה</a></li><li><a href="#ar-renewal">איך עובדת התחדשות</a></li></ul></article>
+        <article class="hub-card hub-m"><div class="hb-img" id="hubCities"><span class="hb-cap"></span></div><a class="hub-main" href="#areas"><h3>אזורים ושכונות</h3><p>מחיר למ״ר, מגמה, ואיך בוחרים שכונה שתתאים לכם גם בעוד עשר שנים.</p></a>
           <ul class="hub-sub"><li><a href="#ar-top">שכונות מובילות</a></li><li><a href="#ar-choose">איך בוחרים שכונה</a></li><li><a href="#ar-renewal">התחדשות עירונית</a></li></ul></article>
-        <article class="hub-card"><a class="hub-main" href="#calc"><h3>משכנתא</h3><p>כמה אפשר לקנות, איזה תמהיל, איזה בנק, וכמה זה יעלה לאורך כל התקופה.</p></a>
-          <ul class="hub-sub"><li><a href="#pane-elig">זכאות ויכולת</a></li><li><a href="#pane-banks">השוואת הצעות בנקים</a></li><li><a href="#ml-tracks">המסלולים בהרחבה</a></li><li><a href="#ml-glossary">מילון מונחים</a></li></ul></article>
-        <article class="hub-card"><a class="hub-main" href="#live"><h3>נתונים חיים <span class="lv-dot" aria-hidden="true"></span></h3><p>ריביות, מדד מחירי הדירות, הגרלות דירה בהנחה, התחדשות עירונית ודיור ציבורי. ישר ממקורות רשמיים, ומתעדכן לבד.</p></a>
+        <article class="hub-card hub-m"><div class="hb-chart" id="hbPrices"></div><a class="hub-main" href="#live"><h3>נתונים חיים <span class="lv-dot" aria-hidden="true"></span></h3><p>ריביות, מדד מחירי הדירות, הגרלות דירה בהנחה, התחדשות עירונית ודיור ציבורי. ישר ממקורות רשמיים, ומתעדכן לבד.</p></a>
           <ul class="hub-sub"><li><a href="#lv-rates">ריביות</a></li><li><a href="#lv-prices">מחירים</a></li><li><a href="#lv-lottery">הגרלות</a></li><li><a href="#lv-renewal">התחדשות עירונית</a></li></ul></article>
+        <article class="hub-card hub-m"><div class="hb-chart" id="hbRates"></div><a class="hub-main" href="#calc"><h3>משכנתא</h3><p>כמה אפשר לקנות, איזה תמהיל, איזה בנק, וכמה זה יעלה לאורך כל התקופה.</p></a>
+          <ul class="hub-sub"><li><a href="#pane-elig">זכאות ויכולת</a></li><li><a href="#pane-banks">השוואת הצעות בנקים</a></li><li><a href="#ml-tracks">המסלולים בהרחבה</a></li><li><a href="#ml-glossary">מילון מונחים</a></li></ul></article>
         <article class="hub-card hub-post"><a class="hub-main" href="#post"><h3>מפרסמים נכס? בחינם</h3><p>בעלים, מתווכים וקבלנים מפרסמים כאן ישירות: תמונות לפי חדר שנבנות לסיור בנכס, מחיר מול ממוצע השכונה, ופניות ישירות בטלפון ובוואטסאפ.</p></a>
           <ul class="hub-sub"><li><a href="#ps-new">פרסום מודעה</a></li><li><a href="#ps-mine">המודעות שלי</a></li><li><a href="#ps-rules">כללי פרסום</a></li></ul></article>
         <article class="hub-card"><a class="hub-main" href="#guide"><h3>מדריך קנייה</h3><p>סדר הפעולות, המסמכים, העלויות והבדיקות, מהחיפוש ועד הרישום בטאבו.</p></a>
@@ -1813,7 +1816,7 @@
     if (d.plot) meta.push("מגרש " + d.plot);
     if (d.floor) meta.push("קומה " + d.floor);
     if (d.deal === "rent") meta.push(d.furn === "y" ? "מרוהט" : d.furn === "p" ? "ריהוט חלקי" : "לא מרוהט");
-    if (d.daysAgo != null) meta.push(d.daysAgo === 0 ? "פורסם היום" : d.daysAgo === 1 ? "פורסם אתמול" : "פורסם לפני " + d.daysAgo + " ימים");
+    if (d.real && d.daysAgo != null) meta.push(d.daysAgo === 0 ? "פורסם היום" : d.daysAgo === 1 ? "פורסם אתמול" : "פורסם לפני " + d.daysAgo + " ימים");
     var pc = gap <= -0.1 ? "ok" : gap >= 0.1 ? "bad" : "";
     var pt = gap ? (gap < 0 ? Math.round(-gap * 100) + "%− מול ממוצע האזור" : Math.round(gap * 100) + "%+ מול ממוצע האזור") : "";
     var pp = Math.max(4, Math.min(96, 50 + gap * 180));
@@ -1868,7 +1871,7 @@
     elCards.innerHTML = shown.length ? shown.map(cardHtml).join("") +
         (left > 0 ? '<div class="more-row"><button type="button" class="btn ghost more-btn" id="moreCards">הצג עוד ' + Math.min(PAGE, left) + ' נכסים <span class="more-left">(' + left + ' נוספים)</span></button></div>' : "")
       : '<div class="empty"><b>לא נמצאו נכסים לסינון הזה.</b> נסו להרחיב את טווח המחיר, להסיר סוג נכס או לבחור ״כל האזורים״.</div>';
-    elCards.querySelectorAll(".card").forEach(function (c) { c.addEventListener("click", function () { openDrawer(+c.dataset.id); }); });
+    elCards.querySelectorAll(".card").forEach(function (c, i) { c.style.setProperty("--i", i % PAGE); c.addEventListener("click", function () { openDrawer(+c.dataset.id); }); });
     var mb = id("moreCards");
     if (mb) mb.addEventListener("click", function () {
       var first = shownN; shownN += PAGE; paintCards();
@@ -2040,6 +2043,7 @@
 <script src="assets/data/tour-demo.js" defer></script>
 <script src="assets/tour.js" defer></script>
 <script src="assets/xsite.js" defer></script>
+<script src="assets/alive.js" defer></script>
 <script src="assets/live.js" defer></script>
 <script src="assets/post-config.js" defer></script>
 <script src="assets/post.js" defer></script>

@@ -1,0 +1,15 @@
+// Optional ambience, synthesised in the browser (no recordings): distant traffic, wind, surf, birds by day, crickets by night.
+let ctx = null, out = null, g = {}, timer = 0, st = { night: 0, sea: false, wind: 8, rain: false };
+function noise(sec, brown) { const b = ctx.createBuffer(1, ctx.sampleRate * sec, ctx.sampleRate), d = b.getChannelData(0); let l = 0; for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; if (brown) { l = (l + 0.02 * w) / 1.02; d[i] = l * 3.4; } else d[i] = w; } const s = ctx.createBufferSource(); s.buffer = b; s.loop = true; s.start(); return s; }
+function chain(src, type, f, q) { const fl = ctx.createBiquadFilter(), ga = ctx.createGain(); fl.type = type; fl.frequency.value = f; fl.Q.value = q || 0.7; ga.gain.value = 0; src.connect(fl); fl.connect(ga); ga.connect(out); return ga; }
+function lfo(p, f, a) { const o = ctx.createOscillator(), k = ctx.createGain(); o.frequency.value = f; k.gain.value = a; o.connect(k); k.connect(p); o.start(); }
+function tone(f0, f1, t, dur, vol) { const o = ctx.createOscillator(), e = ctx.createGain(), p = ctx.createStereoPanner(); o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur); e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(vol, t + dur * 0.3); e.gain.linearRampToValueAtTime(0, t + dur); p.pan.value = Math.random() * 1.6 - 0.8; o.connect(e); e.connect(p); p.connect(out); o.start(t); o.stop(t + dur + 0.05); }
+function calls() { timer = setTimeout(calls, 900 + Math.random() * 3200); if (!ctx || ctx.state !== "running" || st.rain) return; const t = ctx.currentTime + 0.05; if (st.night > 0.6) { for (let i = 0; i < 4; i++) tone(4300, 4350, t + i * 0.07, 0.045, 0.012); } else if (st.night < 0.35) { const f = 2300 + Math.random() * 1800, n = 2 + Math.floor(Math.random() * 4); for (let i = 0; i < n; i++) tone(f * (1 + Math.random() * 0.2), f * (0.75 + Math.random() * 0.5), t + i * 0.13, 0.09, 0.02); } }
+function apply() { if (!ctx) return; const t = ctx.currentTime, s = (p, v) => p.gain.setTargetAtTime(v, t, 0.8); s(g.road, 0.34 * (1 - 0.6 * st.night)); s(g.wind, 0.02 + Math.min(0.09, st.wind / 400)); s(g.sea, st.sea ? 0.11 : 0); s(g.rain, st.rain ? 0.07 : 0); }
+export function set(x) { Object.assign(st, x); apply(); }
+export function toggle(on) {
+  if (on && !ctx) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return false; ctx = new A(); out = ctx.createGain(); out.gain.value = 0; out.connect(ctx.destination); const br = noise(6, true), wh = noise(5, false); g = { road: chain(br, "lowpass", 260), wind: chain(wh, "bandpass", 420, 0.6), sea: chain(wh, "lowpass", 700), rain: chain(wh, "highpass", 3200) }; lfo(g.sea.gain, 0.11, 0.05); lfo(g.wind.gain, 0.07, 0.012); }
+  if (!ctx) return false; clearTimeout(timer);
+  if (on) { ctx.resume(); apply(); calls(); out.gain.setTargetAtTime(0.8, ctx.currentTime, 0.6); } else { out.gain.setTargetAtTime(0, ctx.currentTime, 0.15); setTimeout(() => { if (out.gain.value < 0.05) ctx.suspend(); }, 900); }
+  return true;
+}
